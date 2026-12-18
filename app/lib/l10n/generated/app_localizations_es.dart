@@ -254,4 +254,107 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get unsupportedBody =>
       'Contacta con la administración para activar tu rol.';
+
+  @override
+  String get onboardingTitle => 'Completa tu perfil';
+
+  @override
+  String get onboardingSubtitle =>
+      'Necesitamos estos datos para saber a quién contactar y dónde enviar al enfermero.';
+
+  @override
+  String get onboardingNurseNote =>
+      'Tus datos profesionales (licencia, credenciales, documentos) vienen después en tu cuenta.';
+
+  @override
+  String get onboardingAction => 'Guardar y continuar';
+
+  @override
+  String get settingsTitle => 'Ajustes';
+
+  @override
+  String get settingsAccount => 'Datos de la cuenta';
+
+  @override
+  String get settingsNotifications => 'Notificaciones';
+
+  @override
+  String get settingsHelp => 'Ayuda y soporte';
+
+  @override
+  String get settingsVersion => 'Versión';
+
+  @override
+  String get notificationsTitle => 'Notificaciones';
+
+  @override
+  String get notificationsEmpty => 'No hay notificaciones';
+
+  @override
+  String get notificationsMarkAllRead => 'Marcar todo como leído';
+
+  @override
+  String get notificationsUnread => 'No leído';
+
+  @override
+  String get supportTitle => 'Ayuda y soporte';
+
+  @override
+  String get supportIntro =>
+      'Describe tu problema y lo recibiremos. No incluyas detalles médicos sensibles.';
+
+  @override
+  String get supportSubject => 'Asunto';
+
+  @override
+  String get supportDescription => 'Detalles';
+
+  @override
+  String get supportCategory => 'Tipo';
+
+  @override
+  String get supportSubmit => 'Enviar';
+
+  @override
+  String get supportSent => 'Recibimos tu solicitud. Te contactaremos.';
+
+  @override
+  String get categoryServiceQuality => 'Calidad del servicio';
+
+  @override
+  String get categorySafety => 'Seguridad';
+
+  @override
+  String get categoryBilling => 'Facturación';
+
+  @override
+  String get categoryConduct => 'Conducta';
+
+  @override
+  String get categoryTechnical => 'Problema técnico';
+
+  @override
+  String get categoryOther => 'Otro';
+
+  @override
+  String get accountBlockedTitle => 'Cuenta suspendida';
+
+  @override
+  String get accountBlockedBody =>
+      'Contacta con la administración para saber por qué.';
+
+  @override
+  String get notificationBookingRequested => 'Nueva solicitud de reserva';
+
+  @override
+  String get notificationBookingConfirmed => 'Reserva confirmada';
+
+  @override
+  String get notificationBookingCancelled => 'Reserva cancelada';
+
+  @override
+  String get notificationBookingCompleted => 'Servicio completado';
+
+  @override
+  String get notificationAccountVerified => 'Tu cuenta está verificada';
 }

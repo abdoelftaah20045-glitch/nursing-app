@@ -1,0 +1,37 @@
+import '../../data/models/user_role.dart';
+
+/// مسارات التطبيق في مكان واحد. لا مسار مكتوب داخل شاشة.
+abstract final class Routes {
+  static const String splash = '/splash';
+  static const String signIn = '/sign-in';
+  static const String signUp = '/sign-up';
+  static const String forgotPassword = '/forgot-password';
+  static const String onboarding = '/onboarding';
+  static const String profile = '/profile';
+  static const String settings = '/settings';
+  static const String notifications = '/notifications';
+  static const String support = '/support';
+  static const String blocked = '/blocked';
+  static const String unsupported = '/unsupported';
+  static const String error = '/error';
+
+  static const String patientHome = '/home/patient';
+  static const String nurseHome = '/home/nurse';
+  static const String agencyHome = '/home/agency';
+  static const String hospitalHome = '/home/hospital';
+  static const String adminHome = '/home/admin';
+
+  static const List<String> authRoutes = <String>[
+    signIn,
+    signUp,
+    forgotPassword,
+  ];
+
+  static String homeFor(UserRole role) => switch (role) {
+    UserRole.patient => patientHome,
+    UserRole.nurse => nurseHome,
+    UserRole.agencyStaff => agencyHome,
+    UserRole.hospitalStaff => hospitalHome,
+    UserRole.superAdmin => adminHome,
+  };
+}

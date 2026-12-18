@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/localization/l10n_messages.dart';
+import '../../core/router/routes.dart';
+import '../../data/models/account.dart';
+import '../../data/models/user_role.dart';
+import '../../data/repositories/profile_repository.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../auth/auth_messages.dart';
+import '../session/session_controller.dart';
+import '../shell/app_scaffold.dart';
+
+/// الشاشة الرئيسية لكل دور. المحتوى الحقيقي (الحجز والخدمات) في المرحلة القادمة،
+/// وما هنا أساس ثابت: الدور، الحالات الأربع، والتنقل إلى الحساب.
+class HomePage extends ConsumerWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final session = ref.watch(sessionProvider);
+
+    return session.when(
+      loading: () => Scaffold(body: Center(child: Text(l10n.splashLoading))),
+      error: (error, _) => Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  error is ProfileFailure
+                      ? profileFailureText(l10n, error.kind)
+                      : l10n.errorUnexpected,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                OutlinedButton(
+                  onPressed: () => ref.invalidate(sessionProvider),
+                  child: Text(l10n.commonRetry),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      data: (account) {
+        final role = account.primaryRole;
+        if (role == null) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(l10n.errorNoRole, textAlign: TextAlign.center),
+              ),
+            ),
+          );
+        }
+        return AppScaffold(
+          title: homeTitleText(l10n, role),
+          actions: [
+            IconButton(
+              tooltip: l10n.notificationsTitle,
+              icon: const Icon(Icons.notifications_none),
+              onPressed: () => context.go(Routes.notifications),
+            ),
+            IconButton(
+              tooltip: l10n.profileTitle,
+              icon: const Icon(Icons.account_circle_outlined),
+              onPressed: () => context.go(Routes.profile),
+            ),
+            IconButton(
+              tooltip: l10n.settingsTitle,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => context.go(Routes.settings),
+            ),
+          ],
+          body: _RoleBody(account: account, role: role),
+        );
+      },
+    );
+  }
+}
+
+class _RoleBody extends StatelessWidget {
+  const _RoleBody({required this.account, required this.role});
+
+  final AccountState account;
+  final UserRole role;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.homeWelcome(account.displayName),
+                  style: theme.textTheme.titleLarge,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  roleText(l10n, role),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.construction_outlined,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: Text(l10n.homePlaceholderNotice)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 24),
+        SizedBox(
+          height: 220,
+          child: Card(
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.event_note_outlined,
+                    size: 40,
+                    color: theme.colorScheme.primary,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.homeEmptyBookings,
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

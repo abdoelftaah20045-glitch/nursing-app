@@ -1,6 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../data/repositories/auth_repository.dart';
+import '../data/repositories/complaints_repository.dart';
+import '../data/repositories/notifications_repository.dart';
+import '../data/repositories/supabase_complaints_repository.dart';
+import '../data/repositories/supabase_notifications_repository.dart';
+import '../data/repositories/profile_repository.dart';
+import '../data/repositories/supabase_auth_repository.dart';
+import '../data/repositories/supabase_profile_repository.dart';
 import 'config/app_environment.dart';
 import 'connectivity/connectivity_service.dart';
 
@@ -11,10 +20,33 @@ final appEnvironmentProvider = Provider<AppEnvironment>(
   ),
 );
 
+/// عميل Supabase الوحيد في التطبيق. تُستبدل في الاختبارات ببديل محلي.
+final supabaseClientProvider = Provider<SupabaseClient>(
+  (ref) => throw UnimplementedError(
+    'supabaseClientProvider must be overridden',
+  ),
+);
+
+final authRepositoryProvider = Provider<AuthRepository>(
+  (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider)),
+);
+
+final profileRepositoryProvider = Provider<ProfileRepository>(
+  (ref) => SupabaseProfileRepository(ref.watch(supabaseClientProvider)),
+);
+
 final sharedPreferencesProvider = FutureProvider<SharedPreferences>(
   (ref) => SharedPreferences.getInstance(),
 );
 
 final connectivityServiceProvider = Provider<ConnectivityService>(
   (ref) => PluginConnectivityService(),
+);
+
+final notificationsRepositoryProvider = Provider<NotificationsRepository>(
+  (ref) => SupabaseNotificationsRepository(ref.watch(supabaseClientProvider)),
+);
+
+final complaintsRepositoryProvider = Provider<ComplaintsRepository>(
+  (ref) => SupabaseComplaintsRepository(ref.watch(supabaseClientProvider)),
 );

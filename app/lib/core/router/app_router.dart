@@ -1,0 +1,175 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/forgot_password_page.dart';
+import '../../features/auth/sign_in_page.dart';
+import '../../features/auth/sign_up_page.dart';
+import '../../features/home/home_page.dart';
+import '../../features/notifications/notifications_page.dart';
+import '../../features/onboarding/onboarding_page.dart';
+import '../../features/session/blocked_page.dart';
+import '../../features/settings/settings_page.dart';
+import '../../features/support/support_page.dart';
+import '../../features/profile/profile_page.dart';
+import '../../data/repositories/profile_repository.dart';
+import '../../features/auth/auth_messages.dart';
+import '../../features/session/session_controller.dart';
+import '../../features/session/splash_page.dart';
+import '../../features/session/unsupported_page.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../widgets/state_views.dart';
+import 'routes.dart';
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<AsyncValue<Object?>>(ref.read(sessionProvider));
+  ref.listen<AsyncValue<Object?>>(
+    sessionProvider,
+    (_, next) => refresh.value = next,
+  );
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final session = ref.read(sessionProvider);
+      final location = state.matchedLocation;
+      final onAuthRoute = Routes.authRoutes.contains(location);
+
+      // لا نعرف بعد من المستخدم: شاشة الإقلاع.
+      if (session.isLoading && !session.hasValue) {
+        return location == Routes.splash ? null : Routes.splash;
+      }
+
+      // فشل قراءة الحساب: شاشة خطأ قابلة لإعادة المحاولة.
+      if (session.hasError) {
+        return location == Routes.error ? null : Routes.error;
+      }
+
+      final account = session.value;
+      final signedIn = account?.isSignedIn ?? false;
+
+      if (!signedIn) {
+        return onAuthRoute ? null : Routes.signIn;
+      }
+
+      if (account!.isBlocked) {
+        return location == Routes.blocked ? null : Routes.blocked;
+      }
+
+      final role = account.primaryRole;
+      if (role == null) {
+        return location == Routes.unsupported ? null : Routes.unsupported;
+      }
+
+      if (account.needsProfileCompletion) {
+        return location == Routes.onboarding ? null : Routes.onboarding;
+      }
+
+      final home = Routes.homeFor(role);
+      if (onAuthRoute ||
+          location == Routes.splash ||
+          location == Routes.unsupported ||
+          location == Routes.onboarding ||
+          location == Routes.blocked) {
+        return home;
+      }
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: Routes.splash,
+        builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: Routes.signIn,
+        builder: (context, state) => const SignInPage(),
+      ),
+      GoRoute(
+        path: Routes.signUp,
+        builder: (context, state) => const SignUpPage(),
+      ),
+      GoRoute(
+        path: Routes.forgotPassword,
+        builder: (context, state) => const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: Routes.patientHome,
+        builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: Routes.nurseHome,
+        builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: Routes.agencyHome,
+        builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: Routes.hospitalHome,
+        builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: Routes.adminHome,
+        builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (context, state) => const OnboardingPage(),
+      ),
+      GoRoute(
+        path: Routes.profile,
+        builder: (context, state) => const ProfilePage(),
+      ),
+      GoRoute(
+        path: Routes.settings,
+        builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        builder: (context, state) => const NotificationsPage(),
+      ),
+      GoRoute(
+        path: Routes.support,
+        builder: (context, state) => const SupportPage(),
+      ),
+      GoRoute(
+        path: Routes.blocked,
+        builder: (context, state) => const BlockedPage(),
+      ),
+      GoRoute(
+        path: Routes.unsupported,
+        builder: (context, state) => const UnsupportedPage(),
+      ),
+      GoRoute(
+        path: Routes.error,
+        builder: (context, state) => const _SessionErrorPage(),
+      ),
+    ],
+  );
+
+  ref.onDispose(router.dispose);
+  return router;
+});
+
+class _SessionErrorPage extends ConsumerWidget {
+  const _SessionErrorPage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final error = ref.watch(sessionProvider).error;
+    return Scaffold(
+      body: SafeArea(
+        child: ErrorView(
+          message: error is ProfileFailure
+              ? profileFailureText(l10n, error.kind)
+              : l10n.errorUnexpected,
+          retryLabel: l10n.commonRetry,
+          onRetry: () => ref.invalidate(sessionProvider),
+        ),
+      ),
+    );
+  }
+}

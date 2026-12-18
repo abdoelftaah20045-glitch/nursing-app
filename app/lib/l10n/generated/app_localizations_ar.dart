@@ -248,4 +248,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get unsupportedBody => 'تواصل مع إدارة المنصة لتفعيل دورك.';
+
+  @override
+  String get onboardingTitle => 'أكمل بياناتك';
+
+  @override
+  String get onboardingSubtitle =>
+      'نحتاج هذه البيانات لنعرف من نتحدث إليه ومن نرسل إليه الممرض.';
+
+  @override
+  String get onboardingNurseNote =>
+      'بياناتك المهنية (الترخيص والمؤهلات والمستندات) في الخطوة التالية داخل حسابك.';
+
+  @override
+  String get onboardingAction => 'حفظ ومتابعة';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsAccount => 'بيانات الحساب';
+
+  @override
+  String get settingsNotifications => 'الإشعارات';
+
+  @override
+  String get settingsHelp => 'المساعدة والدعم';
+
+  @override
+  String get settingsVersion => 'الإصدار';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsEmpty => 'لا توجد إشعارات';
+
+  @override
+  String get notificationsMarkAllRead => 'تعليم الكل كمقروء';
+
+  @override
+  String get notificationsUnread => 'غير مقروء';
+
+  @override
+  String get supportTitle => 'المساعدة والدعم';
+
+  @override
+  String get supportIntro =>
+      'اكتب مشكلتك وسيصلنا طلبك. لا تكتب تفاصيل طبية حساسة هنا.';
+
+  @override
+  String get supportSubject => 'الموضوع';
+
+  @override
+  String get supportDescription => 'التفاصيل';
+
+  @override
+  String get supportCategory => 'النوع';
+
+  @override
+  String get supportSubmit => 'إرسال';
+
+  @override
+  String get supportSent => 'وصلنا طلبك. سنتواصل معك.';
+
+  @override
+  String get categoryServiceQuality => 'جودة الخدمة';
+
+  @override
+  String get categorySafety => 'سلامة';
+
+  @override
+  String get categoryBilling => 'فاتورة';
+
+  @override
+  String get categoryConduct => 'سلوك';
+
+  @override
+  String get categoryTechnical => 'مشكلة تقنية';
+
+  @override
+  String get categoryOther => 'أخرى';
+
+  @override
+  String get accountBlockedTitle => 'الحساب موقوف';
+
+  @override
+  String get accountBlockedBody => 'تواصل مع إدارة المنصة لمعرفة السبب.';
+
+  @override
+  String get notificationBookingRequested => 'طلب حجز جديد';
+
+  @override
+  String get notificationBookingConfirmed => 'تم تأكيد الحجز';
+
+  @override
+  String get notificationBookingCancelled => 'تم إلغاء الحجز';
+
+  @override
+  String get notificationBookingCompleted => 'اكتملت الخدمة';
+
+  @override
+  String get notificationAccountVerified => 'تم توثيق حسابك';
 }

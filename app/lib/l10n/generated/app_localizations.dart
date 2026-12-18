@@ -562,6 +562,204 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تواصل مع إدارة المنصة لتفعيل دورك.'**
   String get unsupportedBody;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل بياناتك'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج هذه البيانات لنعرف من نتحدث إليه ومن نرسل إليه الممرض.'**
+  String get onboardingSubtitle;
+
+  /// No description provided for @onboardingNurseNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتك المهنية (الترخيص والمؤهلات والمستندات) في الخطوة التالية داخل حسابك.'**
+  String get onboardingNurseNote;
+
+  /// No description provided for @onboardingAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ ومتابعة'**
+  String get onboardingAction;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات الحساب'**
+  String get settingsAccount;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والدعم'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإصدار'**
+  String get settingsVersion;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات'**
+  String get notificationsEmpty;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليم الكل كمقروء'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsUnread.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مقروء'**
+  String get notificationsUnread;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة والدعم'**
+  String get supportTitle;
+
+  /// No description provided for @supportIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب مشكلتك وسيصلنا طلبك. لا تكتب تفاصيل طبية حساسة هنا.'**
+  String get supportIntro;
+
+  /// No description provided for @supportSubject.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموضوع'**
+  String get supportSubject;
+
+  /// No description provided for @supportDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفاصيل'**
+  String get supportDescription;
+
+  /// No description provided for @supportCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get supportCategory;
+
+  /// No description provided for @supportSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get supportSubmit;
+
+  /// No description provided for @supportSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلنا طلبك. سنتواصل معك.'**
+  String get supportSent;
+
+  /// No description provided for @categoryServiceQuality.
+  ///
+  /// In ar, this message translates to:
+  /// **'جودة الخدمة'**
+  String get categoryServiceQuality;
+
+  /// No description provided for @categorySafety.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلامة'**
+  String get categorySafety;
+
+  /// No description provided for @categoryBilling.
+  ///
+  /// In ar, this message translates to:
+  /// **'فاتورة'**
+  String get categoryBilling;
+
+  /// No description provided for @categoryConduct.
+  ///
+  /// In ar, this message translates to:
+  /// **'سلوك'**
+  String get categoryConduct;
+
+  /// No description provided for @categoryTechnical.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشكلة تقنية'**
+  String get categoryTechnical;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخرى'**
+  String get categoryOther;
+
+  /// No description provided for @accountBlockedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب موقوف'**
+  String get accountBlockedTitle;
+
+  /// No description provided for @accountBlockedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع إدارة المنصة لمعرفة السبب.'**
+  String get accountBlockedBody;
+
+  /// No description provided for @notificationBookingRequested.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب حجز جديد'**
+  String get notificationBookingRequested;
+
+  /// No description provided for @notificationBookingConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد الحجز'**
+  String get notificationBookingConfirmed;
+
+  /// No description provided for @notificationBookingCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الحجز'**
+  String get notificationBookingCancelled;
+
+  /// No description provided for @notificationBookingCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتملت الخدمة'**
+  String get notificationBookingCompleted;
+
+  /// No description provided for @notificationAccountVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم توثيق حسابك'**
+  String get notificationAccountVerified;
 }
 
 class _AppLocalizationsDelegate

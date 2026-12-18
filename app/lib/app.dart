@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/localization/locale_controller.dart';
 import 'core/providers.dart';
+import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
-import 'features/home/placeholder_home_page.dart';
 import 'l10n/generated/app_localizations.dart';
 
 class NursingApp extends ConsumerWidget {
@@ -15,13 +15,14 @@ class NursingApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final environment = ref.watch(appEnvironmentProvider);
     if (!environment.isValid) {
-      return _ConfigErrorApp(reason: environment.validationError ?? '');
+      return _MissingConfigApp(reason: environment.validationError ?? '');
     }
 
+    final router = ref.watch(routerProvider);
     final locale = ref.watch(localeControllerProvider);
     final themeMode = ref.watch(themeControllerProvider);
 
-    return MaterialApp(
+    return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
@@ -30,14 +31,14 @@ class NursingApp extends ConsumerWidget {
       locale: locale,
       supportedLocales: supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
-      home: const PlaceholderHomePage(),
+      routerConfig: router,
     );
   }
 }
 
-/// نسخة بإعدادات خاطئة تقول ذلك بوضوح بدل أن تتعطل عند الإقلاع.
-class _ConfigErrorApp extends StatelessWidget {
-  const _ConfigErrorApp({required this.reason});
+/// نسخة بإعدادات ناقصة: تقول ذلك بوضوح بدل أن تتعطل عند الإقلاع.
+class _MissingConfigApp extends StatelessWidget {
+  const _MissingConfigApp({required this.reason});
 
   final String reason;
 
