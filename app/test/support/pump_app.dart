@@ -24,6 +24,7 @@ import '../fakes/fake_matching_repository.dart';
 import '../fakes/fake_media_picker.dart';
 import '../fakes/fake_storage_repository.dart';
 import '../fakes/fake_profile_repository.dart';
+import '../fakes/fake_reviews_repository.dart';
 
 const AppEnvironment testEnvironment = AppEnvironment(
   flavor: AppFlavor.development,
@@ -51,6 +52,7 @@ Future<void> pumpApp(
   FakeCommissionRepository? commission,
   FakeDirectoryRepository? directory,
   FakeCatalogAdminRepository? catalogAdmin,
+  FakeReviewsRepository? reviews,
   FakeLocationService? location,
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
@@ -108,6 +110,9 @@ Future<void> pumpApp(
         ),
         directoryRepositoryProvider.overrideWithValue(
           directory ?? FakeDirectoryRepository(),
+        ),
+        reviewsRepositoryProvider.overrideWithValue(
+          reviews ?? FakeReviewsRepository(),
         ),
         catalogAdminRepositoryProvider.overrideWithValue(
           catalogAdmin ?? FakeCatalogAdminRepository(),

@@ -289,4 +289,79 @@ select pg_temp.assert_count(1,
        and assigned_staff_profile_id = 'f0000000-0000-4000-8000-000000000003'$$,
   'الإسناد المرفوض لم يغيّر الصف');
 
+-- ---------------------------------------------------------------------------
+-- 8) البيانات الطبية تبقى محفوظة بعد انتهاء الحجز؛ اللي يتقفل هو الوصول
+-- ---------------------------------------------------------------------------
+reset role;
+select pg_temp.assert_count(1,
+  $$select count(*) from public.patient_profiles
+     where profile_id = 'f0000000-0000-4000-8000-000000000005'
+       and allergies is not null
+       and chronic_conditions is not null$$,
+  'البيانات الطبية محفوظة بعد انتهاء الحجز ولا تُمسح');
+
+set role authenticated;
+
+-- المريضة تقرأ ملفها في أي وقت، قبل الحجز وبعده.
+select pg_temp.act_as('f0000000-0000-4000-8000-000000000005');
+select pg_temp.assert_count(1, $$select count(*) from public.patient_profiles$$,
+  'المريضة تقرأ ملفها الطبي بعد انتهاء الحجز');
+
+-- الإدارة تقرأ الملف كاملًا.
+select pg_temp.act_as('a0000000-0000-4000-8000-000000000001');
+select pg_temp.assert_count(1,
+  $$select count(*) from public.patient_profiles
+     where profile_id = 'f0000000-0000-4000-8000-000000000005'$$,
+  'الإدارة تقرأ الملف الطبي بعد انتهاء الحجز');
+
+-- حجز متابعة للمريضة نفسها: يفتح الوصول من جديد أثناء الحجز الجديد فقط.
+reset role;
+insert into public.bookings (
+  id, patient_id, provider_id, provider_service_id, booking_type, status,
+  scheduled_start, scheduled_end, patient_address_line
+) values (
+  'f4000000-0000-4000-8000-000000000002',
+  'f0000000-0000-4000-8000-000000000005',
+  'f2000000-0000-4000-8000-000000000001',
+  'f3000000-0000-4000-8000-000000000001',
+  'scheduled', 'requested',
+  now() + interval '3 days', now() + interval '3 days 45 minutes',
+  'شارع النيل 9'
+)
+on conflict (id) do nothing;
+
+update public.bookings set status = 'confirmed'
+where id = 'f4000000-0000-4000-8000-000000000002';
+
+set role authenticated;
+
+select pg_temp.act_as('f0000000-0000-4000-8000-000000000004');
+select pg_temp.assert_count(1,
+  $$select count(*) from public.booking_patient_medical('f4000000-0000-4000-8000-000000000002')$$,
+  'حجز المتابعة يفتح الحقول الطبية للممرضة من جديد');
+
+select pg_temp.act_as('f0000000-0000-4000-8000-000000000002');
+select pg_temp.assert_count(0,
+  $$select count(*) from public.booking_patient_medical('f4000000-0000-4000-8000-000000000002')$$,
+  'الإسناد على حجز قديم لا يفتح الوصول على حجز جديد');
+
+-- انتهاء حجز المتابعة: الوصول يتقفل والبيانات تبقى.
+reset role;
+update public.bookings set status = 'in_progress'
+where id = 'f4000000-0000-4000-8000-000000000002';
+update public.bookings set status = 'completed'
+where id = 'f4000000-0000-4000-8000-000000000002';
+
+set role authenticated;
+select pg_temp.act_as('f0000000-0000-4000-8000-000000000004');
+select pg_temp.assert_count(0,
+  $$select count(*) from public.booking_patient_medical('f4000000-0000-4000-8000-000000000002')$$,
+  'بانتهاء حجز المتابعة يتقفل الوصول الطبي');
+
+reset role;
+select pg_temp.assert_count(1,
+  $$select count(*) from public.patient_profiles
+     where profile_id = 'f0000000-0000-4000-8000-000000000005'$$,
+  'البيانات الطبية باقية بعد كل الحجوزات — الوصول هو اللي يتقفل لا التخزين');
+
 select 'SECURITY HARDENING TESTS PASSED' as result;

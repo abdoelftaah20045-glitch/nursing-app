@@ -6,8 +6,10 @@ import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/booking_summary.dart';
+import '../../data/models/review.dart';
 import '../../data/models/user_role.dart';
 import '../../data/repositories/bookings_repository.dart';
+import '../../data/repositories/reviews_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
@@ -22,6 +24,9 @@ class BookingsPage extends ConsumerStatefulWidget {
 
 class _BookingsPageState extends ConsumerState<BookingsPage> {
   Future<List<BookingSummary>>? _future;
+
+  /// تقييمات المريض على حجوزاته، مفتاحها معرّف الحجز.
+  Map<String, Review> _reviews = const <String, Review>{};
 
   @override
   void initState() {
@@ -41,7 +46,12 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
         if (userId == null) return <BookingSummary>[];
         switch (role) {
           case UserRole.patient:
-            return bookings.fetchForPatient(userId);
+            final items = await bookings.fetchForPatient(userId);
+            final reviews = await ref
+                .read(reviewsRepositoryProvider)
+                .fetchForPatient(userId);
+            _reviews = {for (final review in reviews) review.bookingId: review};
+            return items;
           case UserRole.nurse:
             // الحجوزات مرتبطة بمقدّم الخدمة، لا بالملف الشخصي.
             final providerId = await nurses.fetchProviderId(userId);
@@ -68,6 +78,38 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(AppLocalizations.of(context).errorUnexpected)),
         );
+      }
+    }
+  }
+
+  /// تقييم زيارة مكتملة: نجوم + ملاحظة اختيارية. القاعدة ترفض التقييم قبل الاكتمال.
+  Future<void> _rate(BookingSummary booking) async {
+    final l10n = AppLocalizations.of(context);
+    final result = await showDialog<({int rating, String? comment})>(
+      context: context,
+      builder: (context) => const _RatingDialog(),
+    );
+    if (result == null) return;
+
+    try {
+      await ref
+          .read(reviewsRepositoryProvider)
+          .create(
+            bookingId: booking.id,
+            rating: result.rating,
+            comment: result.comment,
+          );
+      _load();
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.reviewsSaved)));
+      }
+    } on ReviewsFailure {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.errorUnexpected)));
       }
     }
   }
@@ -138,12 +180,15 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
                         emptyLabel: l10n.bookingsEmpty,
                         canAct: canAct,
                         onAction: _changeStatus,
+                        reviews: _reviews,
                       ),
                       _BookingList(
                         items: history,
                         emptyLabel: l10n.bookingsEmpty,
                         canAct: false,
                         onAction: _changeStatus,
+                        reviews: _reviews,
+                        onRate: role == UserRole.patient ? _rate : null,
                       ),
                     ],
                   ),
@@ -163,12 +208,16 @@ class _BookingList extends StatelessWidget {
     required this.emptyLabel,
     this.canAct = false,
     this.onAction,
+    this.reviews = const <String, Review>{},
+    this.onRate,
   });
 
   final List<BookingSummary> items;
   final String emptyLabel;
   final bool canAct;
   final void Function(BookingSummary, String)? onAction;
+  final Map<String, Review> reviews;
+  final void Function(BookingSummary)? onRate;
 
   @override
   Widget build(BuildContext context) {
@@ -183,6 +232,8 @@ class _BookingList extends StatelessWidget {
         booking: items[index],
         canAct: canAct,
         onAction: onAction,
+        review: reviews[items[index].id],
+        onRate: onRate,
       ),
     );
   }
@@ -193,11 +244,15 @@ class _BookingCard extends StatelessWidget {
     required this.booking,
     this.canAct = false,
     this.onAction,
+    this.review,
+    this.onRate,
   });
 
   final BookingSummary booking;
   final bool canAct;
   final void Function(BookingSummary, String)? onAction;
+  final Review? review;
+  final void Function(BookingSummary)? onRate;
 
   @override
   Widget build(BuildContext context) {
@@ -291,6 +346,34 @@ class _BookingCard extends StatelessWidget {
                   ),
                 ),
               ),
+            if (review != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Row(
+                  children: [
+                    for (var star = 1; star <= 5; star++)
+                      Icon(
+                        star <= review!.rating ? Icons.star : Icons.star_border,
+                        size: 18,
+                        color: theme.colorScheme.primary,
+                      ),
+                  ],
+                ),
+              ),
+            if (review == null &&
+                onRate != null &&
+                booking.status == 'completed')
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: () => onRate!(booking),
+                    icon: const Icon(Icons.rate_review_outlined),
+                    label: Text(l10n.reviewsAction),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -316,3 +399,67 @@ String bookingStatusText(AppLocalizations l10n, String status) =>
       'no_show' => l10n.bookingStatusNoShow,
       _ => status,
     };
+
+/// نافذة التقييم: خمس نجوم وملاحظة اختيارية. تحتفظ بحالتها بنفسها.
+class _RatingDialog extends StatefulWidget {
+  const _RatingDialog();
+
+  @override
+  State<_RatingDialog> createState() => _RatingDialogState();
+}
+
+class _RatingDialogState extends State<_RatingDialog> {
+  final TextEditingController _comment = TextEditingController();
+  int _rating = 5;
+
+  @override
+  void dispose() {
+    _comment.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.reviewsDialogTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var star = 1; star <= 5; star++)
+                IconButton(
+                  tooltip: l10n.reviewsYourRating(star),
+                  onPressed: () => setState(() => _rating = star),
+                  icon: Icon(star <= _rating ? Icons.star : Icons.star_border),
+                ),
+            ],
+          ),
+          TextField(
+            controller: _comment,
+            maxLines: 3,
+            maxLength: 2000,
+            decoration: InputDecoration(labelText: l10n.reviewsComment),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            final text = _comment.text.trim();
+            Navigator.of(
+              context,
+            ).pop((rating: _rating, comment: text.isEmpty ? null : text));
+          },
+          child: Text(l10n.commonSave),
+        ),
+      ],
+    );
+  }
+}

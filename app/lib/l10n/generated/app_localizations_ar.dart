@@ -461,6 +461,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingStatusCompleted => 'مكتمل';
 
   @override
+  String get reviewsAction => 'قيّم الزيارة';
+
+  @override
+  String get reviewsDialogTitle => 'تقييم الزيارة';
+
+  @override
+  String get reviewsComment => 'ملاحظات (اختياري)';
+
+  @override
+  String get reviewsSaved => 'تم إرسال التقييم، شكرًا لك';
+
+  @override
+  String reviewsYourRating(Object rating) {
+    return 'تقييم $rating من 5';
+  }
+
+  @override
   String get bookingStatusCancelled => 'ملغي';
 
   @override

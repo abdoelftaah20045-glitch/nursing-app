@@ -977,6 +977,36 @@ abstract class AppLocalizations {
   /// **'مكتمل'**
   String get bookingStatusCompleted;
 
+  /// No description provided for @reviewsAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيّم الزيارة'**
+  String get reviewsAction;
+
+  /// No description provided for @reviewsDialogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم الزيارة'**
+  String get reviewsDialogTitle;
+
+  /// No description provided for @reviewsComment.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات (اختياري)'**
+  String get reviewsComment;
+
+  /// No description provided for @reviewsSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال التقييم، شكرًا لك'**
+  String get reviewsSaved;
+
+  /// No description provided for @reviewsYourRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم {rating} من 5'**
+  String reviewsYourRating(Object rating);
+
   /// No description provided for @bookingStatusCancelled.
   ///
   /// In ar, this message translates to:

@@ -468,6 +468,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookingStatusCompleted => 'Abgeschlossen';
 
   @override
+  String get reviewsAction => 'Besuch bewerten';
+
+  @override
+  String get reviewsDialogTitle => 'Besuch bewerten';
+
+  @override
+  String get reviewsComment => 'Anmerkungen (optional)';
+
+  @override
+  String get reviewsSaved => 'Bewertung gesendet, danke';
+
+  @override
+  String reviewsYourRating(Object rating) {
+    return 'Bewertung $rating von 5';
+  }
+
+  @override
   String get bookingStatusCancelled => 'Storniert';
 
   @override
