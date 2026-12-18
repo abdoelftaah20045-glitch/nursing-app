@@ -125,6 +125,7 @@ jobs:
             # الفشل الحقيقي هو انهيار تطبيقنا، وده بنفحصه من pidof ومن الـlogcat.
             adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }} || echo "monkey exit: $?"
             sleep 5
+            adb logcat -d -v brief > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt
             echo "== عملية التطبيق بعد الجولة =="
             PID=$(adb shell pidof com.nursingapp.nursing_app | tr -d '\r')
             echo "pid: $PID"
@@ -132,7 +133,6 @@ jobs:
             echo "== آخر ظهور للتطبيق في اللوج =="
             grep -E "Displayed com.nursingapp.nursing_app|Force finishing.*nursing_app" artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt | tail -5 || true
             adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/02-after-monkey.png
-            adb logcat -d -v brief > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt
             awk '/FATAL EXCEPTION/{inb=1;c=0;buf=$0 ORS;mine=0;next} inb{buf=buf $0 ORS;c++;if($0~/Process: com\.nursingapp\.nursing_app/)mine=1;if(c>=12){if(mine){printf "%s",buf;bad=1}inb=0}} END{if(inb&&mine){printf "%s",buf;bad=1}exit(bad?1:0)}' artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/fatal.txt || { echo 'FATAL EXCEPTION during launch:' >&2; cat artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/fatal.txt >&2; exit 1; }
 
       - name: Upload screenshots and log
