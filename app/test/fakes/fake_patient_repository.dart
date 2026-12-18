@@ -3,8 +3,10 @@ import 'package:nursing_app/data/models/patient_profile.dart';
 import 'package:nursing_app/data/repositories/patient_repository.dart';
 
 class FakePatientRepository implements PatientRepository {
-  FakePatientRepository({PatientProfile? profile, List<PatientAddress>? addresses})
-    : addresses = addresses ?? <PatientAddress>[] {
+  FakePatientRepository({
+    PatientProfile? profile,
+    List<PatientAddress>? addresses,
+  }) : addresses = addresses ?? <PatientAddress>[] {
     _profile = profile;
   }
 

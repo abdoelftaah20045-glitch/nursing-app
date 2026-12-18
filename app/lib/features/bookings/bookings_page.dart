@@ -59,7 +59,9 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
 
   Future<void> _changeStatus(BookingSummary booking, String status) async {
     try {
-      await ref.read(bookingsRepositoryProvider).updateStatus(booking.id, status);
+      await ref
+          .read(bookingsRepositoryProvider)
+          .updateStatus(booking.id, status);
       _load();
     } on BookingsFailure {
       if (mounted) {
@@ -187,7 +189,11 @@ class _BookingList extends StatelessWidget {
 }
 
 class _BookingCard extends StatelessWidget {
-  const _BookingCard({required this.booking, this.canAct = false, this.onAction});
+  const _BookingCard({
+    required this.booking,
+    this.canAct = false,
+    this.onAction,
+  });
 
   final BookingSummary booking;
   final bool canAct;
@@ -299,13 +305,14 @@ String formatMinor(int minor, String currency) {
   return '$whole.$fraction $currency';
 }
 
-String bookingStatusText(AppLocalizations l10n, String status) => switch (status) {
-  'requested' => l10n.bookingStatusRequested,
-  'confirmed' => l10n.bookingStatusConfirmed,
-  'in_progress' => l10n.bookingStatusInProgress,
-  'completed' => l10n.bookingStatusCompleted,
-  'cancelled' => l10n.bookingStatusCancelled,
-  'declined' => l10n.bookingStatusDeclined,
-  'no_show' => l10n.bookingStatusNoShow,
-  _ => status,
-};
+String bookingStatusText(AppLocalizations l10n, String status) =>
+    switch (status) {
+      'requested' => l10n.bookingStatusRequested,
+      'confirmed' => l10n.bookingStatusConfirmed,
+      'in_progress' => l10n.bookingStatusInProgress,
+      'completed' => l10n.bookingStatusCompleted,
+      'cancelled' => l10n.bookingStatusCancelled,
+      'declined' => l10n.bookingStatusDeclined,
+      'no_show' => l10n.bookingStatusNoShow,
+      _ => status,
+    };

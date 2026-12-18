@@ -37,7 +37,8 @@ abstract class MediaPicker {
 }
 
 class ImagePickerMediaPicker implements MediaPicker {
-  ImagePickerMediaPicker([ImagePicker? picker]) : _picker = picker ?? ImagePicker();
+  ImagePickerMediaPicker([ImagePicker? picker])
+    : _picker = picker ?? ImagePicker();
 
   final ImagePicker _picker;
 

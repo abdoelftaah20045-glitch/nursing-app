@@ -52,9 +52,7 @@ class _NurseEarningsCardState extends ConsumerState<NurseEarningsCard> {
             0,
             (sum, booking) => sum + (booking.providerNetMinor ?? 0),
           );
-          final currency = completed.isEmpty
-              ? 'EGP'
-              : completed.first.currency;
+          final currency = completed.isEmpty ? 'EGP' : completed.first.currency;
 
           return Padding(
             padding: const EdgeInsets.all(16),

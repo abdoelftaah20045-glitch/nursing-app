@@ -54,8 +54,7 @@ class AppEnvironment {
     supabaseAnonKey: supabaseAnonKey.trim(),
   );
 
-  bool get hasSupabase =>
-      supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
+  bool get hasSupabase => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 
   /// سبب رفض الإعدادات، أو null إذا كانت صالحة.
   String? get validationError {

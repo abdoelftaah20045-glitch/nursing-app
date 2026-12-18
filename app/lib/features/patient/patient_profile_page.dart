@@ -94,27 +94,31 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
       _error = null;
     });
     try {
-      await ref.read(patientRepositoryProvider).saveMedicalProfile(
-        PatientProfile(
-          profileId: userId,
-          gender: _gender,
-          allergies: _allergies.text,
-          chronicConditions: _chronic.text,
-          currentMedications: _medications.text,
-          mobilityNotes: _mobility.text,
-          notesForProvider: _notes.text,
-          emergencyContactName: _emergencyName.text,
-          emergencyContactPhone: _emergencyPhone.text,
-          medicalShareConsent: _consent,
-        ),
-      );
+      await ref
+          .read(patientRepositoryProvider)
+          .saveMedicalProfile(
+            PatientProfile(
+              profileId: userId,
+              gender: _gender,
+              allergies: _allergies.text,
+              chronicConditions: _chronic.text,
+              currentMedications: _medications.text,
+              mobilityNotes: _mobility.text,
+              notesForProvider: _notes.text,
+              emergencyContactName: _emergencyName.text,
+              emergencyContactPhone: _emergencyPhone.text,
+              medicalShareConsent: _consent,
+            ),
+          );
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.profileSaved)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.profileSaved)));
       }
     } on PatientFailure catch (failure) {
-      if (mounted) setState(() => _error = failure.detail ?? l10n.errorUnexpected);
+      if (mounted) {
+        setState(() => _error = failure.detail ?? l10n.errorUnexpected);
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -163,7 +167,8 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
                         Card(
                           child: SwitchListTile(
                             value: _consent,
-                            onChanged: (value) => setState(() => _consent = value),
+                            onChanged: (value) =>
+                                setState(() => _consent = value),
                             title: Text(l10n.medicalConsentSwitch),
                             subtitle: Text(l10n.medicalConsentBody),
                             secondary: const Icon(Icons.privacy_tip_outlined),
@@ -177,7 +182,9 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
                         const SizedBox(height: 12),
                         DropdownButtonFormField<String>(
                           initialValue: _gender,
-                          decoration: InputDecoration(labelText: l10n.fieldGender),
+                          decoration: InputDecoration(
+                            labelText: l10n.fieldGender,
+                          ),
                           items: [
                             DropdownMenuItem(
                               value: 'female',
@@ -198,25 +205,33 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
                         const SizedBox(height: 12),
                         TextFormField(
                           controller: _allergies,
-                          decoration: InputDecoration(labelText: l10n.fieldAllergies),
+                          decoration: InputDecoration(
+                            labelText: l10n.fieldAllergies,
+                          ),
                           maxLines: 2,
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
                           controller: _chronic,
-                          decoration: InputDecoration(labelText: l10n.fieldChronic),
+                          decoration: InputDecoration(
+                            labelText: l10n.fieldChronic,
+                          ),
                           maxLines: 2,
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
                           controller: _medications,
-                          decoration: InputDecoration(labelText: l10n.fieldMedications),
+                          decoration: InputDecoration(
+                            labelText: l10n.fieldMedications,
+                          ),
                           maxLines: 2,
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
                           controller: _mobility,
-                          decoration: InputDecoration(labelText: l10n.fieldMobility),
+                          decoration: InputDecoration(
+                            labelText: l10n.fieldMobility,
+                          ),
                           maxLines: 2,
                         ),
                         const SizedBox(height: 12),
@@ -264,7 +279,9 @@ class _PatientProfilePageState extends ConsumerState<PatientProfilePage> {
                               ? const SizedBox(
                                   height: 22,
                                   width: 22,
-                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
                                 )
                               : Text(l10n.commonSave),
                         ),

@@ -55,15 +55,27 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
     setState(() {
       _future = () async {
         if (userId == null) {
-          return (providerId: null, profile: null, credentials: <NurseCredential>[]);
+          return (
+            providerId: null,
+            profile: null,
+            credentials: <NurseCredential>[],
+          );
         }
         final providerId = await repository.fetchProviderId(userId);
         if (providerId == null) {
-          return (providerId: null, profile: null, credentials: <NurseCredential>[]);
+          return (
+            providerId: null,
+            profile: null,
+            credentials: <NurseCredential>[],
+          );
         }
         final profile = await repository.fetchProfile(providerId);
         final credentials = await repository.fetchCredentials(providerId);
-        return (providerId: providerId, profile: profile, credentials: credentials);
+        return (
+          providerId: providerId,
+          profile: profile,
+          credentials: credentials,
+        );
       }();
     });
   }
@@ -159,7 +171,8 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
           .read(mediaPickerProvider)
           .pickImage(fromCamera: fromCamera);
       if (media == null) return;
-      final path = '$userId/avatar-${DateTime.now().millisecondsSinceEpoch}.'
+      final path =
+          '$userId/avatar-${DateTime.now().millisecondsSinceEpoch}.'
           '${media.extension}';
       await ref
           .read(storageRepositoryProvider)
@@ -396,7 +409,9 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                       Card(
                         child: ListTile(
                           leading: Icon(
-                            verified ? Icons.verified_user : Icons.hourglass_bottom,
+                            verified
+                                ? Icons.verified_user
+                                : Icons.hourglass_bottom,
                             color: verified
                                 ? theme.colorScheme.primary
                                 : theme.colorScheme.outline,
@@ -421,8 +436,12 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                                 labelText: l10n.fieldYearsExperience,
                               ),
                               validator: (value) {
-                                final number = int.tryParse((value ?? '').trim());
-                                if (number == null || number < 0 || number > 60) {
+                                final number = int.tryParse(
+                                  (value ?? '').trim(),
+                                );
+                                if (number == null ||
+                                    number < 0 ||
+                                    number > 60) {
                                   return l10n.validationRequired;
                                 }
                                 return null;
@@ -510,7 +529,8 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                             title: Text(credential.title),
                             subtitle: Text(
                               [
-                                if (credential.issuer != null) credential.issuer!,
+                                if (credential.issuer != null)
+                                  credential.issuer!,
                                 if (credential.referenceNumber != null)
                                   credential.referenceNumber!,
                               ].join(' — '),

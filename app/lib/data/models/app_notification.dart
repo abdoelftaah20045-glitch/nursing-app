@@ -30,7 +30,8 @@ class AppNotification {
         DateTime.fromMillisecondsSinceEpoch(0),
     readAt: DateTime.tryParse((map['read_at'] as String?) ?? '')?.toLocal(),
     bookingId: map['booking_id'] as String?,
-    params: (map['body_params'] as Map?)?.cast<String, dynamic>() ??
+    params:
+        (map['body_params'] as Map?)?.cast<String, dynamic>() ??
         const <String, dynamic>{},
   );
 }

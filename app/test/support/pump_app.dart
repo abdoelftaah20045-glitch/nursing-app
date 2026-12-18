@@ -79,9 +79,7 @@ Future<void> pumpApp(
         documentsRepositoryProvider.overrideWithValue(
           documents ?? FakeDocumentsRepository(),
         ),
-        mediaPickerProvider.overrideWithValue(
-          mediaPicker ?? FakeMediaPicker(),
-        ),
+        mediaPickerProvider.overrideWithValue(mediaPicker ?? FakeMediaPicker()),
       ],
       child: const NursingApp(),
     ),

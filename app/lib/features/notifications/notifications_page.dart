@@ -35,18 +35,14 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
       return;
     }
     setState(() {
-      _future = ref
-          .read(notificationsRepositoryProvider)
-          .fetchForUser(userId);
+      _future = ref.read(notificationsRepositoryProvider).fetchForUser(userId);
     });
   }
 
   Future<void> _markRead(AppNotification notification) async {
     if (notification.isRead) return;
     try {
-      await ref
-          .read(notificationsRepositoryProvider)
-          .markRead(notification.id);
+      await ref.read(notificationsRepositoryProvider).markRead(notification.id);
       _load();
     } on NotificationsFailure {
       if (mounted) {

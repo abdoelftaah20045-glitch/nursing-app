@@ -28,18 +28,11 @@ class BookingSummary {
   /// صافي مستحق مقدّم الخدمة كما حُفظ في اللقطة المالية.
   final int? providerNetMinor;
 
-  bool get isActive => const {
-    'requested',
-    'confirmed',
-    'in_progress',
-  }.contains(status);
+  bool get isActive =>
+      const {'requested', 'confirmed', 'in_progress'}.contains(status);
 
-  bool get isFinished => const {
-    'completed',
-    'cancelled',
-    'declined',
-    'no_show',
-  }.contains(status);
+  bool get isFinished =>
+      const {'completed', 'cancelled', 'declined', 'no_show'}.contains(status);
 
   static int? _netFromFinancials(Object? financials) {
     final row = financials is List && financials.isNotEmpty

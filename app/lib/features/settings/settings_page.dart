@@ -77,7 +77,9 @@ class SettingsPage extends ConsumerWidget {
             ],
             selected: {themeMode},
             onSelectionChanged: (selection) {
-              ref.read(themeControllerProvider.notifier).setMode(selection.first);
+              ref
+                  .read(themeControllerProvider.notifier)
+                  .setMode(selection.first);
             },
           ),
           const Divider(height: 40),

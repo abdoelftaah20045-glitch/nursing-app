@@ -60,7 +60,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           );
       ref.read(sessionProvider.notifier).refresh();
     } on ProfileFailure catch (failure) {
-      if (mounted) setState(() => _error = profileFailureText(l10n, failure.kind));
+      if (mounted) {
+        setState(() => _error = profileFailureText(l10n, failure.kind));
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -138,7 +140,9 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                                     color: theme.colorScheme.primary,
                                   ),
                                   const SizedBox(width: 12),
-                                  Expanded(child: Text(l10n.onboardingNurseNote)),
+                                  Expanded(
+                                    child: Text(l10n.onboardingNurseNote),
+                                  ),
                                 ],
                               ),
                             ),
@@ -168,7 +172,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         TextButton(
                           onPressed: _saving
                               ? null
-                              : () => ref.read(authRepositoryProvider).signOut(),
+                              : () =>
+                                    ref.read(authRepositoryProvider).signOut(),
                           child: Text(l10n.profileSignOut),
                         ),
                         const SizedBox(height: 8),

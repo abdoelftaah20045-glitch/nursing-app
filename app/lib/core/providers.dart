@@ -33,9 +33,8 @@ final appEnvironmentProvider = Provider<AppEnvironment>(
 
 /// عميل Supabase الوحيد في التطبيق. تُستبدل في الاختبارات ببديل محلي.
 final supabaseClientProvider = Provider<SupabaseClient>(
-  (ref) => throw UnimplementedError(
-    'supabaseClientProvider must be overridden',
-  ),
+  (ref) =>
+      throw UnimplementedError('supabaseClientProvider must be overridden'),
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(

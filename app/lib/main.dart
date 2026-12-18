@@ -26,7 +26,5 @@ Future<void> main() async {
     );
   }
 
-  runApp(
-    ProviderScope(overrides: overrides, child: const NursingApp()),
-  );
+  runApp(ProviderScope(overrides: overrides, child: const NursingApp()));
 }

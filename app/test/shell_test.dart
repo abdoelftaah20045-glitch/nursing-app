@@ -11,7 +11,10 @@ import 'fakes/fake_profile_repository.dart';
 import 'support/pump_app.dart';
 
 const String userId = 'user-1';
-const AuthSession session = AuthSession(userId: userId, email: 'user@example.com');
+const AuthSession session = AuthSession(
+  userId: userId,
+  email: 'user@example.com',
+);
 
 Profile profile(String name) => Profile(
   id: userId,

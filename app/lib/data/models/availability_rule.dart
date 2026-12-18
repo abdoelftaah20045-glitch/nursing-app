@@ -37,12 +37,13 @@ class AvailabilityRule {
     return int.parse(parts[0]) * 60 + int.parse(parts[1]);
   }
 
-  factory AvailabilityRule.fromMap(Map<String, dynamic> map) => AvailabilityRule(
-    id: map['id'] as String,
-    providerId: map['provider_id'] as String,
-    weekday: (map['weekday'] as num).toInt(),
-    startMinutes: parseMinutes(map['start_time'] as String),
-    endMinutes: parseMinutes(map['end_time'] as String),
-    isActive: (map['is_active'] as bool?) ?? true,
-  );
+  factory AvailabilityRule.fromMap(Map<String, dynamic> map) =>
+      AvailabilityRule(
+        id: map['id'] as String,
+        providerId: map['provider_id'] as String,
+        weekday: (map['weekday'] as num).toInt(),
+        startMinutes: parseMinutes(map['start_time'] as String),
+        endMinutes: parseMinutes(map['end_time'] as String),
+        isActive: (map['is_active'] as bool?) ?? true,
+      );
 }

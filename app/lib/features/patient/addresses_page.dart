@@ -126,9 +126,7 @@ class _AddressesPageState extends ConsumerState<AddressesPage> {
               return Card(
                 child: ListTile(
                   leading: Icon(
-                    address.isDefault
-                        ? Icons.home_filled
-                        : Icons.home_outlined,
+                    address.isDefault ? Icons.home_filled : Icons.home_outlined,
                   ),
                   title: Text(address.label),
                   subtitle: Text(

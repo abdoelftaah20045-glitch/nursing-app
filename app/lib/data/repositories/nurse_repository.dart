@@ -20,7 +20,10 @@ abstract class NurseRepository {
 
   Future<List<NurseCredential>> fetchCredentials(String providerId);
 
-  Future<void> addCredential(NurseCredential credential, {required String providerId});
+  Future<void> addCredential(
+    NurseCredential credential, {
+    required String providerId,
+  });
 
   Future<List<NurseServiceItem>> fetchServices(String providerId);
 
@@ -32,7 +35,10 @@ abstract class NurseRepository {
   });
 
   /// يحفظ مسار الصورة الشخصية في مخزن avatars.
-  Future<void> setAvatarPath({required String providerId, required String path});
+  Future<void> setAvatarPath({
+    required String providerId,
+    required String path,
+  });
 
   Future<List<AvailabilityRule>> fetchAvailability(String providerId);
 

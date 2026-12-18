@@ -25,8 +25,7 @@ class NurseAvailabilityPage extends ConsumerStatefulWidget {
       _NurseAvailabilityPageState();
 }
 
-class _NurseAvailabilityPageState
-    extends ConsumerState<NurseAvailabilityPage> {
+class _NurseAvailabilityPageState extends ConsumerState<NurseAvailabilityPage> {
   Future<AvailabilityBundle>? _future;
 
   @override

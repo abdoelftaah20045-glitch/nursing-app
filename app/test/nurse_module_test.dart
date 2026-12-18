@@ -46,7 +46,10 @@ void main() {
     expect(find.text('قيد التحقق'), findsWidgets);
 
     await tester.enterText(find.byType(TextFormField).at(0), '8');
-    await tester.enterText(find.byType(TextFormField).at(1), 'خبرة في العناية بالجروح');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'خبرة في العناية بالجروح',
+    );
     await tester.tap(find.widgetWithText(FilledButton, 'حفظ').first);
     await tester.pumpAndSettle();
 

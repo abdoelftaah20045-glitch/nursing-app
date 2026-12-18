@@ -33,7 +33,9 @@ FakeProfileRepository nurseProfileRepo() => FakeProfileRepository(
 );
 
 void main() {
-  testWidgets('الممرض يرفع صورة شخصية إلى مخزن خاص ويحفظ مسارها', (tester) async {
+  testWidgets('الممرض يرفع صورة شخصية إلى مخزن خاص ويحفظ مسارها', (
+    tester,
+  ) async {
     final auth = FakeAuthRepository(initialSession: session);
     addTearDown(auth.dispose);
     final nurse = FakeNurseRepository(
@@ -192,10 +194,12 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(
-      find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.byType(TextField),
-      ).first,
+      find
+          .descendant(
+            of: find.byType(AlertDialog),
+            matching: find.byType(TextField),
+          )
+          .first,
       'ترخيص التمريض',
     );
     await tester.tap(find.widgetWithText(OutlinedButton, 'إرفاق صورة المستند'));

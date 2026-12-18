@@ -83,10 +83,14 @@ class SupabaseNurseRepository implements NurseRepository {
     try {
       final rows = await _client
           .from('provider_services')
-          .select('id, service_id, approval_status, is_active, service:services(name_ar, name_en), provider_pricing(amount_minor, currency, effective_to)')
+          .select(
+            'id, service_id, approval_status, is_active, service:services(name_ar, name_en), provider_pricing(amount_minor, currency, effective_to)',
+          )
           .eq('provider_id', providerId);
       return rows
-          .map((row) => NurseServiceItem.fromMap(Map<String, dynamic>.from(row)))
+          .map(
+            (row) => NurseServiceItem.fromMap(Map<String, dynamic>.from(row)),
+          )
           .toList(growable: false);
     } catch (error) {
       throw NurseFailure(detail: error.toString());
@@ -143,7 +147,9 @@ class SupabaseNurseRepository implements NurseRepository {
           .order('weekday')
           .order('start_time');
       return rows
-          .map((row) => AvailabilityRule.fromMap(Map<String, dynamic>.from(row)))
+          .map(
+            (row) => AvailabilityRule.fromMap(Map<String, dynamic>.from(row)),
+          )
           .toList(growable: false);
     } catch (error) {
       throw NurseFailure(detail: error.toString());

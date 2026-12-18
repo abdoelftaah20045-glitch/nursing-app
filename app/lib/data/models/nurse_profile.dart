@@ -140,7 +140,9 @@ class NurseServiceItem {
       providerServiceId: map['id'] as String,
       serviceId: (map['service_id'] as String?) ?? '',
       serviceName: service is Map
-          ? ((service['name_ar'] as String?) ?? (service['name_en'] as String?) ?? '')
+          ? ((service['name_ar'] as String?) ??
+                (service['name_en'] as String?) ??
+                '')
           : '',
       approvalStatus: (map['approval_status'] as String?) ?? 'pending',
       priceMinor: (activePrice?['amount_minor'] as num?)?.toInt(),
