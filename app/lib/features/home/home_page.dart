@@ -142,6 +142,18 @@ class _RoleBody extends StatelessWidget {
             ),
           ),
         ),
+        if (role == UserRole.nurse)
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.badge_outlined,
+                color: theme.colorScheme.primary,
+              ),
+              title: Text(l10n.nurseProfileTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go(Routes.nurseProfile),
+            ),
+          ),
         if (role == UserRole.patient) ...[
           const SizedBox(height: 16),
           Card(

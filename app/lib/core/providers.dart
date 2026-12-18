@@ -4,7 +4,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/repositories/auth_repository.dart';
 import '../data/repositories/bookings_repository.dart';
+import '../data/repositories/nurse_repository.dart';
 import '../data/repositories/patient_repository.dart';
+import '../data/repositories/supabase_nurse_repository.dart';
 import '../data/repositories/supabase_bookings_repository.dart';
 import '../data/repositories/supabase_patient_repository.dart';
 import '../data/repositories/complaints_repository.dart';
@@ -61,4 +63,8 @@ final patientRepositoryProvider = Provider<PatientRepository>(
 
 final bookingsRepositoryProvider = Provider<BookingsRepository>(
   (ref) => SupabaseBookingsRepository(ref.watch(supabaseClientProvider)),
+);
+
+final nurseRepositoryProvider = Provider<NurseRepository>(
+  (ref) => SupabaseNurseRepository(ref.watch(supabaseClientProvider)),
 );

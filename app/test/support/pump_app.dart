@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../fakes/fake_auth_repository.dart';
 import '../fakes/fake_bookings_repository.dart';
 import '../fakes/fake_complaints_repository.dart';
+import '../fakes/fake_nurse_repository.dart';
 import '../fakes/fake_patient_repository.dart';
 import '../fakes/fake_notifications_repository.dart';
 import '../fakes/fake_connectivity_service.dart';
@@ -30,6 +31,7 @@ Future<void> pumpApp(
   FakeComplaintsRepository? complaints,
   FakePatientRepository? patient,
   FakeBookingsRepository? bookings,
+  FakeNurseRepository? nurse,
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
 }) async {
@@ -61,6 +63,9 @@ Future<void> pumpApp(
         ),
         bookingsRepositoryProvider.overrideWithValue(
           bookings ?? FakeBookingsRepository(),
+        ),
+        nurseRepositoryProvider.overrideWithValue(
+          nurse ?? FakeNurseRepository(),
         ),
       ],
       child: const NursingApp(),

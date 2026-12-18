@@ -1036,6 +1036,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'بياناتي الصحية'**
   String get patientHomeHealthProfile;
+
+  /// No description provided for @nurseProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفي المهني'**
+  String get nurseProfileTitle;
+
+  /// No description provided for @nurseNoProviderTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ملف مهني بعد'**
+  String get nurseNoProviderTitle;
+
+  /// No description provided for @nurseNoProviderBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحساب ليس مرتبطًا بمقدّم خدمة من نوع ممرض. تواصل مع الإدارة.'**
+  String get nurseNoProviderBody;
+
+  /// No description provided for @verificationVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثّق'**
+  String get verificationVerified;
+
+  /// No description provided for @verificationPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التحقق'**
+  String get verificationPending;
+
+  /// No description provided for @verificationHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحقق تراجعه الإدارة بعد فحص المؤهلات والمستندات.'**
+  String get verificationHint;
+
+  /// No description provided for @fieldYearsExperience.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنوات الخبرة'**
+  String get fieldYearsExperience;
+
+  /// No description provided for @fieldAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عنك'**
+  String get fieldAbout;
+
+  /// No description provided for @fieldServiceRadius.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطاق التغطية (كم)'**
+  String get fieldServiceRadius;
+
+  /// No description provided for @fieldHomeVisits.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارات منزلية'**
+  String get fieldHomeVisits;
+
+  /// No description provided for @fieldCenterVisits.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارات في مركز'**
+  String get fieldCenterVisits;
+
+  /// No description provided for @credentialsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤهلات والتراخيص'**
+  String get credentialsTitle;
+
+  /// No description provided for @credentialsAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مؤهل'**
+  String get credentialsAdd;
+
+  /// No description provided for @credentialsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُضف أي مؤهل بعد'**
+  String get credentialsEmpty;
+
+  /// No description provided for @credentialTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المؤهل'**
+  String get credentialTitle;
+
+  /// No description provided for @credentialIssuer.
+  ///
+  /// In ar, this message translates to:
+  /// **'جهة الإصدار'**
+  String get credentialIssuer;
+
+  /// No description provided for @credentialReference.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم المرجع'**
+  String get credentialReference;
 }
 
 class _AppLocalizationsDelegate

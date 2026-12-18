@@ -498,4 +498,57 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get patientHomeHealthProfile => 'Mis datos de salud';
+
+  @override
+  String get nurseProfileTitle => 'Mi perfil profesional';
+
+  @override
+  String get nurseNoProviderTitle => 'Aún no hay perfil profesional';
+
+  @override
+  String get nurseNoProviderBody =>
+      'Esta cuenta no está vinculada a un enfermero. Contacta con la administración.';
+
+  @override
+  String get verificationVerified => 'Verificado';
+
+  @override
+  String get verificationPending => 'Verificación pendiente';
+
+  @override
+  String get verificationHint =>
+      'La administración revisa tus credenciales y documentos.';
+
+  @override
+  String get fieldYearsExperience => 'Años de experiencia';
+
+  @override
+  String get fieldAbout => 'Sobre ti';
+
+  @override
+  String get fieldServiceRadius => 'Radio de cobertura (km)';
+
+  @override
+  String get fieldHomeVisits => 'Visitas a domicilio';
+
+  @override
+  String get fieldCenterVisits => 'Visitas en centro';
+
+  @override
+  String get credentialsTitle => 'Credenciales y licencias';
+
+  @override
+  String get credentialsAdd => 'Añadir credencial';
+
+  @override
+  String get credentialsEmpty => 'Aún no hay credenciales';
+
+  @override
+  String get credentialTitle => 'Nombre de la credencial';
+
+  @override
+  String get credentialIssuer => 'Emitido por';
+
+  @override
+  String get credentialReference => 'Número de referencia';
 }

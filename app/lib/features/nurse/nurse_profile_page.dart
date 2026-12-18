@@ -1,0 +1,351 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/providers.dart';
+import '../../core/widgets/state_views.dart';
+import '../../data/models/nurse_profile.dart';
+import '../../data/repositories/nurse_repository.dart';
+import '../../l10n/generated/app_localizations.dart';
+import '../session/session_controller.dart';
+import '../shell/app_scaffold.dart';
+
+/// بيانات الملف المهني بعد تحميلها من قاعدة البيانات.
+typedef NurseBundle = ({
+  String? providerId,
+  NurseProfile? profile,
+  List<NurseCredential> credentials,
+});
+
+/// الملف المهني للممرض: الخبرة، نوع الزيارة، نطاق التغطية، المؤهلات، وحالة التحقق.
+class NurseProfilePage extends ConsumerStatefulWidget {
+  const NurseProfilePage({super.key});
+
+  @override
+  ConsumerState<NurseProfilePage> createState() => _NurseProfilePageState();
+}
+
+class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
+  final _formKey = GlobalKey<FormState>();
+  final _about = TextEditingController();
+  final _years = TextEditingController();
+  final _radius = TextEditingController();
+
+  Future<NurseBundle>? _future;
+  bool _loaded = false;
+  bool _saving = false;
+  bool _homeVisits = true;
+  bool _centerVisits = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  void _load() {
+    final userId = ref.read(sessionProvider).value?.session?.userId;
+    final repository = ref.read(nurseRepositoryProvider);
+    setState(() {
+      _future = () async {
+        if (userId == null) {
+          return (providerId: null, profile: null, credentials: <NurseCredential>[]);
+        }
+        final providerId = await repository.fetchProviderId(userId);
+        if (providerId == null) {
+          return (providerId: null, profile: null, credentials: <NurseCredential>[]);
+        }
+        final profile = await repository.fetchProfile(providerId);
+        final credentials = await repository.fetchCredentials(providerId);
+        return (providerId: providerId, profile: profile, credentials: credentials);
+      }();
+    });
+  }
+
+  void _fill(NurseProfile? profile) {
+    if (_loaded) return;
+    _loaded = true;
+    if (profile == null) return;
+    _about.text = profile.about ?? '';
+    _years.text = profile.yearsExperience.toString();
+    _radius.text = profile.serviceRadiusKm?.toString() ?? '';
+    _homeVisits = profile.homeVisits;
+    _centerVisits = profile.centerVisits;
+  }
+
+  @override
+  void dispose() {
+    _about.dispose();
+    _years.dispose();
+    _radius.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save(String providerId) async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    final l10n = AppLocalizations.of(context);
+    setState(() => _saving = true);
+    try {
+      await ref
+          .read(nurseRepositoryProvider)
+          .saveProfile(
+            NurseProfile(
+              providerId: providerId,
+              yearsExperience: int.tryParse(_years.text.trim()) ?? 0,
+              about: _about.text,
+              homeVisits: _homeVisits,
+              centerVisits: _centerVisits,
+              serviceRadiusKm: int.tryParse(_radius.text.trim()),
+            ),
+          );
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.profileSaved)));
+      }
+    } on NurseFailure {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.errorUnexpected)));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _addCredential(String providerId) async {
+    final l10n = AppLocalizations.of(context);
+    final title = TextEditingController();
+    final issuer = TextEditingController();
+    final reference = TextEditingController();
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.credentialsAdd),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: title,
+              decoration: InputDecoration(labelText: l10n.credentialTitle),
+            ),
+            TextField(
+              controller: issuer,
+              decoration: InputDecoration(labelText: l10n.credentialIssuer),
+            ),
+            TextField(
+              controller: reference,
+              decoration: InputDecoration(labelText: l10n.credentialReference),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.commonCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true || title.text.trim().isEmpty) return;
+    try {
+      await ref
+          .read(nurseRepositoryProvider)
+          .addCredential(
+            NurseCredential(
+              id: '',
+              kind: 'license',
+              title: title.text,
+              issuer: issuer.text,
+              referenceNumber: reference.text,
+            ),
+            providerId: providerId,
+          );
+      _loaded = false;
+      _load();
+    } on NurseFailure {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.errorUnexpected)));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return AppScaffold(
+      title: l10n.nurseProfileTitle,
+      body: FutureBuilder<NurseBundle>(
+        future: _future,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return LoadingView(message: l10n.commonLoading);
+          }
+          if (snapshot.hasError) {
+            return ErrorView(
+              message: l10n.errorNetwork,
+              retryLabel: l10n.commonRetry,
+              onRetry: _load,
+            );
+          }
+          final bundle = snapshot.data;
+          if (bundle?.providerId == null) {
+            return EmptyView(
+              icon: Icons.badge_outlined,
+              title: l10n.nurseNoProviderTitle,
+              message: l10n.nurseNoProviderBody,
+            );
+          }
+          _fill(bundle!.profile);
+          final verified = bundle.profile?.isVerified ?? false;
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Card(
+                        child: ListTile(
+                          leading: Icon(
+                            verified ? Icons.verified_user : Icons.hourglass_bottom,
+                            color: verified
+                                ? theme.colorScheme.primary
+                                : theme.colorScheme.outline,
+                          ),
+                          title: Text(
+                            verified
+                                ? l10n.verificationVerified
+                                : l10n.verificationPending,
+                          ),
+                          subtitle: Text(l10n.verificationHint),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            TextFormField(
+                              controller: _years,
+                              keyboardType: TextInputType.number,
+                              decoration: InputDecoration(
+                                labelText: l10n.fieldYearsExperience,
+                              ),
+                              validator: (value) {
+                                final number = int.tryParse((value ?? '').trim());
+                                if (number == null || number < 0 || number > 60) {
+                                  return l10n.validationRequired;
+                                }
+                                return null;
+                              },
+                            ),
+                            const SizedBox(height: 12),
+                            TextFormField(
+                              controller: _about,
+                              maxLines: 3,
+                              decoration: InputDecoration(
+                                labelText: l10n.fieldAbout,
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            TextFormField(
+                              controller: _radius,
+                              keyboardType: TextInputType.number,
+                              decoration: InputDecoration(
+                                labelText: l10n.fieldServiceRadius,
+                              ),
+                            ),
+                            SwitchListTile(
+                              value: _homeVisits,
+                              onChanged: (value) =>
+                                  setState(() => _homeVisits = value),
+                              title: Text(l10n.fieldHomeVisits),
+                              contentPadding: EdgeInsets.zero,
+                            ),
+                            SwitchListTile(
+                              value: _centerVisits,
+                              onChanged: (value) =>
+                                  setState(() => _centerVisits = value),
+                              title: Text(l10n.fieldCenterVisits),
+                              contentPadding: EdgeInsets.zero,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: _saving
+                            ? null
+                            : () => _save(bundle.providerId!),
+                        child: Text(l10n.commonSave),
+                      ),
+                      const Divider(height: 40),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.credentialsTitle,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                          ),
+                          TextButton.icon(
+                            onPressed: () => _addCredential(bundle.providerId!),
+                            icon: const Icon(Icons.add),
+                            label: Text(l10n.credentialsAdd),
+                          ),
+                        ],
+                      ),
+                      if (bundle.credentials.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          child: Text(l10n.credentialsEmpty),
+                        ),
+                      for (final credential in bundle.credentials)
+                        Card(
+                          child: ListTile(
+                            leading: Icon(
+                              credential.isVerified
+                                  ? Icons.verified
+                                  : Icons.pending_outlined,
+                            ),
+                            title: Text(credential.title),
+                            subtitle: Text(
+                              [
+                                if (credential.issuer != null) credential.issuer!,
+                                if (credential.referenceNumber != null)
+                                  credential.referenceNumber!,
+                              ].join(' — '),
+                            ),
+                            trailing: Text(
+                              credential.isVerified
+                                  ? l10n.verificationVerified
+                                  : l10n.verificationPending,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

@@ -11,6 +11,7 @@ class BookingSummary {
     this.scheduledEnd,
     this.providerName,
     this.serviceName,
+    this.providerNetMinor,
   });
 
   final String id;
@@ -24,6 +25,9 @@ class BookingSummary {
   final String? providerName;
   final String? serviceName;
 
+  /// صافي مستحق مقدّم الخدمة كما حُفظ في اللقطة المالية.
+  final int? providerNetMinor;
+
   bool get isActive => const {
     'requested',
     'confirmed',
@@ -36,6 +40,16 @@ class BookingSummary {
     'declined',
     'no_show',
   }.contains(status);
+
+  static int? _netFromFinancials(Object? financials) {
+    final row = financials is List && financials.isNotEmpty
+        ? financials.first
+        : financials;
+    if (row is Map) {
+      return (row['provider_net_minor'] as num?)?.toInt();
+    }
+    return null;
+  }
 
   factory BookingSummary.fromMap(Map<String, dynamic> map) {
     final provider = map['provider'];
@@ -58,6 +72,7 @@ class BookingSummary {
       providerName: provider is Map
           ? provider['display_name'] as String?
           : null,
+      providerNetMinor: _netFromFinancials(map['booking_financials']),
       serviceName: service is Map
           ? (service['name_ar'] as String?) ?? (service['name_en'] as String?)
           : null,

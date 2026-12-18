@@ -12,7 +12,8 @@ class SupabaseBookingsRepository implements BookingsRepository {
     id, booking_number, status, booking_type, scheduled_start, scheduled_end,
     price_minor, currency,
     provider:providers(display_name),
-    provider_service:provider_services(service:services(name_ar, name_en))
+    provider_service:provider_services(service:services(name_ar, name_en)),
+    booking_financials(provider_net_minor)
   ''';
 
   @override

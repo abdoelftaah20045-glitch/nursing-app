@@ -166,5 +166,22 @@
   "bookingTypeRecurring": "Wiederkehrend",
   "patientHomeRequestService": "Pflege anfordern",
   "patientHomeRequestServiceBody": "Wähle Leistung, Zeit und Ort aus dem Katalog.",
-  "patientHomeHealthProfile": "Meine Gesundheitsdaten"
+  "patientHomeHealthProfile": "Meine Gesundheitsdaten",
+  "nurseProfileTitle": "Mein berufliches Profil",
+  "nurseNoProviderTitle": "Noch kein berufliches Profil",
+  "nurseNoProviderBody": "Dieses Konto ist keiner Pflegekraft zugeordnet. Kontaktiere die Verwaltung.",
+  "verificationVerified": "Verifiziert",
+  "verificationPending": "Verifizierung ausstehend",
+  "verificationHint": "Die Verwaltung prüft deine Nachweise und Dokumente.",
+  "fieldYearsExperience": "Berufserfahrung in Jahren",
+  "fieldAbout": "Über dich",
+  "fieldServiceRadius": "Einsatzradius (km)",
+  "fieldHomeVisits": "Hausbesuche",
+  "fieldCenterVisits": "Besuche im Zentrum",
+  "credentialsTitle": "Nachweise und Lizenzen",
+  "credentialsAdd": "Nachweis hinzufügen",
+  "credentialsEmpty": "Noch keine Nachweise",
+  "credentialTitle": "Bezeichnung",
+  "credentialIssuer": "Ausgestellt von",
+  "credentialReference": "Referenznummer"
 }

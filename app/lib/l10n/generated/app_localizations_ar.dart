@@ -490,4 +490,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get patientHomeHealthProfile => 'بياناتي الصحية';
+
+  @override
+  String get nurseProfileTitle => 'ملفي المهني';
+
+  @override
+  String get nurseNoProviderTitle => 'لا يوجد ملف مهني بعد';
+
+  @override
+  String get nurseNoProviderBody =>
+      'هذا الحساب ليس مرتبطًا بمقدّم خدمة من نوع ممرض. تواصل مع الإدارة.';
+
+  @override
+  String get verificationVerified => 'موثّق';
+
+  @override
+  String get verificationPending => 'قيد التحقق';
+
+  @override
+  String get verificationHint =>
+      'التحقق تراجعه الإدارة بعد فحص المؤهلات والمستندات.';
+
+  @override
+  String get fieldYearsExperience => 'سنوات الخبرة';
+
+  @override
+  String get fieldAbout => 'نبذة عنك';
+
+  @override
+  String get fieldServiceRadius => 'نطاق التغطية (كم)';
+
+  @override
+  String get fieldHomeVisits => 'زيارات منزلية';
+
+  @override
+  String get fieldCenterVisits => 'زيارات في مركز';
+
+  @override
+  String get credentialsTitle => 'المؤهلات والتراخيص';
+
+  @override
+  String get credentialsAdd => 'إضافة مؤهل';
+
+  @override
+  String get credentialsEmpty => 'لم تُضف أي مؤهل بعد';
+
+  @override
+  String get credentialTitle => 'اسم المؤهل';
+
+  @override
+  String get credentialIssuer => 'جهة الإصدار';
+
+  @override
+  String get credentialReference => 'رقم المرجع';
 }

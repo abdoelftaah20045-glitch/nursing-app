@@ -166,5 +166,22 @@
   "bookingTypeRecurring": "Recurrente",
   "patientHomeRequestService": "Solicitar cuidados",
   "patientHomeRequestServiceBody": "Elige el servicio, la hora y el lugar del catálogo.",
-  "patientHomeHealthProfile": "Mis datos de salud"
+  "patientHomeHealthProfile": "Mis datos de salud",
+  "nurseProfileTitle": "Mi perfil profesional",
+  "nurseNoProviderTitle": "Aún no hay perfil profesional",
+  "nurseNoProviderBody": "Esta cuenta no está vinculada a un enfermero. Contacta con la administración.",
+  "verificationVerified": "Verificado",
+  "verificationPending": "Verificación pendiente",
+  "verificationHint": "La administración revisa tus credenciales y documentos.",
+  "fieldYearsExperience": "Años de experiencia",
+  "fieldAbout": "Sobre ti",
+  "fieldServiceRadius": "Radio de cobertura (km)",
+  "fieldHomeVisits": "Visitas a domicilio",
+  "fieldCenterVisits": "Visitas en centro",
+  "credentialsTitle": "Credenciales y licencias",
+  "credentialsAdd": "Añadir credencial",
+  "credentialsEmpty": "Aún no hay credenciales",
+  "credentialTitle": "Nombre de la credencial",
+  "credentialIssuer": "Emitido por",
+  "credentialReference": "Número de referencia"
 }

@@ -166,5 +166,22 @@
   "bookingTypeRecurring": "متكرر",
   "patientHomeRequestService": "اطلب خدمة تمريضية",
   "patientHomeRequestServiceBody": "اختر الخدمة والوقت والمكان من كتالوج الخدمات.",
-  "patientHomeHealthProfile": "بياناتي الصحية"
+  "patientHomeHealthProfile": "بياناتي الصحية",
+  "nurseProfileTitle": "ملفي المهني",
+  "nurseNoProviderTitle": "لا يوجد ملف مهني بعد",
+  "nurseNoProviderBody": "هذا الحساب ليس مرتبطًا بمقدّم خدمة من نوع ممرض. تواصل مع الإدارة.",
+  "verificationVerified": "موثّق",
+  "verificationPending": "قيد التحقق",
+  "verificationHint": "التحقق تراجعه الإدارة بعد فحص المؤهلات والمستندات.",
+  "fieldYearsExperience": "سنوات الخبرة",
+  "fieldAbout": "نبذة عنك",
+  "fieldServiceRadius": "نطاق التغطية (كم)",
+  "fieldHomeVisits": "زيارات منزلية",
+  "fieldCenterVisits": "زيارات في مركز",
+  "credentialsTitle": "المؤهلات والتراخيص",
+  "credentialsAdd": "إضافة مؤهل",
+  "credentialsEmpty": "لم تُضف أي مؤهل بعد",
+  "credentialTitle": "اسم المؤهل",
+  "credentialIssuer": "جهة الإصدار",
+  "credentialReference": "رقم المرجع"
 }

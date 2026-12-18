@@ -166,5 +166,22 @@
   "bookingTypeRecurring": "Recurring",
   "patientHomeRequestService": "Request nursing care",
   "patientHomeRequestServiceBody": "Choose the service, time and place from the catalog.",
-  "patientHomeHealthProfile": "My health details"
+  "patientHomeHealthProfile": "My health details",
+  "nurseProfileTitle": "My professional profile",
+  "nurseNoProviderTitle": "No professional profile yet",
+  "nurseNoProviderBody": "This account is not linked to a nurse provider. Contact the administration.",
+  "verificationVerified": "Verified",
+  "verificationPending": "Verification pending",
+  "verificationHint": "The administration reviews your credentials and documents.",
+  "fieldYearsExperience": "Years of experience",
+  "fieldAbout": "About you",
+  "fieldServiceRadius": "Service radius (km)",
+  "fieldHomeVisits": "Home visits",
+  "fieldCenterVisits": "Center visits",
+  "credentialsTitle": "Credentials and licenses",
+  "credentialsAdd": "Add credential",
+  "credentialsEmpty": "No credentials added yet",
+  "credentialTitle": "Credential name",
+  "credentialIssuer": "Issued by",
+  "credentialReference": "Reference number"
 }

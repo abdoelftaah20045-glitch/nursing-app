@@ -498,4 +498,57 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get patientHomeHealthProfile => 'Mes informations de santé';
+
+  @override
+  String get nurseProfileTitle => 'Mon profil professionnel';
+
+  @override
+  String get nurseNoProviderTitle => 'Pas encore de profil professionnel';
+
+  @override
+  String get nurseNoProviderBody =>
+      'Ce compte n\'est pas lié à un prestataire infirmier. Contactez l\'administration.';
+
+  @override
+  String get verificationVerified => 'Vérifié';
+
+  @override
+  String get verificationPending => 'Vérification en cours';
+
+  @override
+  String get verificationHint =>
+      'L\'administration vérifie vos diplômes et documents.';
+
+  @override
+  String get fieldYearsExperience => 'Années d\'expérience';
+
+  @override
+  String get fieldAbout => 'À propos de vous';
+
+  @override
+  String get fieldServiceRadius => 'Rayon d\'intervention (km)';
+
+  @override
+  String get fieldHomeVisits => 'Visites à domicile';
+
+  @override
+  String get fieldCenterVisits => 'Visites au centre';
+
+  @override
+  String get credentialsTitle => 'Diplômes et licences';
+
+  @override
+  String get credentialsAdd => 'Ajouter un diplôme';
+
+  @override
+  String get credentialsEmpty => 'Aucun diplôme ajouté';
+
+  @override
+  String get credentialTitle => 'Nom du diplôme';
+
+  @override
+  String get credentialIssuer => 'Délivré par';
+
+  @override
+  String get credentialReference => 'Numéro de référence';
 }
