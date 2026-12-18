@@ -991,6 +991,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reasonAvailability => 'لديه أوقات متاحة';
 
   @override
+  String get searchBookAction => 'احجز الزيارة';
+
+  @override
+  String get bookingCreateTitle => 'حجز زيارة';
+
+  @override
+  String get bookingCreateService => 'الخدمة';
+
+  @override
+  String get bookingCreateTime => 'الموعد';
+
+  @override
+  String get bookingCreateAddress => 'العنوان';
+
+  @override
+  String get bookingCreateNotes => 'ملاحظات للممرض (اختياري)';
+
+  @override
+  String get bookingCreateSubmit => 'إرسال طلب الحجز';
+
+  @override
+  String get bookingCreateNoServices =>
+      'مقدّم الخدمة ده مش بيقدّم خدمات متاحة للحجز حاليًا';
+
+  @override
+  String get bookingCreated => 'تم إرسال طلب الحجز، وفي انتظار قبول الممرض';
+
+  @override
   String get reasonRated => 'له تقييمات';
 
   @override

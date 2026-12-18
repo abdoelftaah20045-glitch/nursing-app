@@ -999,6 +999,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reasonAvailability => 'Has available hours';
 
   @override
+  String get searchBookAction => 'Book the visit';
+
+  @override
+  String get bookingCreateTitle => 'Book a visit';
+
+  @override
+  String get bookingCreateService => 'Service';
+
+  @override
+  String get bookingCreateTime => 'Time';
+
+  @override
+  String get bookingCreateAddress => 'Address';
+
+  @override
+  String get bookingCreateNotes => 'Notes for the nurse (optional)';
+
+  @override
+  String get bookingCreateSubmit => 'Send booking request';
+
+  @override
+  String get bookingCreateNoServices =>
+      'This provider has no services open for booking right now';
+
+  @override
+  String get bookingCreated =>
+      'Booking request sent, waiting for the nurse to accept';
+
+  @override
   String get reasonRated => 'Has reviews';
 
   @override

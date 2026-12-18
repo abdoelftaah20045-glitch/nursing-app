@@ -1010,6 +1010,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reasonAvailability => 'Tiene horarios disponibles';
 
   @override
+  String get searchBookAction => 'Reservar la visita';
+
+  @override
+  String get bookingCreateTitle => 'Reservar una visita';
+
+  @override
+  String get bookingCreateService => 'Servicio';
+
+  @override
+  String get bookingCreateTime => 'Hora';
+
+  @override
+  String get bookingCreateAddress => 'Dirección';
+
+  @override
+  String get bookingCreateNotes => 'Notas para el enfermero (opcional)';
+
+  @override
+  String get bookingCreateSubmit => 'Enviar solicitud de reserva';
+
+  @override
+  String get bookingCreateNoServices =>
+      'Este proveedor no tiene servicios disponibles ahora';
+
+  @override
+  String get bookingCreated =>
+      'Solicitud enviada, esperando confirmación del enfermero';
+
+  @override
   String get reasonRated => 'Tiene reseñas';
 
   @override

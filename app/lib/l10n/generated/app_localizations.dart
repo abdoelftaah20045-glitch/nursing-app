@@ -2003,6 +2003,60 @@ abstract class AppLocalizations {
   /// **'لديه أوقات متاحة'**
   String get reasonAvailability;
 
+  /// No description provided for @searchBookAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز الزيارة'**
+  String get searchBookAction;
+
+  /// No description provided for @bookingCreateTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجز زيارة'**
+  String get bookingCreateTitle;
+
+  /// No description provided for @bookingCreateService.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمة'**
+  String get bookingCreateService;
+
+  /// No description provided for @bookingCreateTime.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموعد'**
+  String get bookingCreateTime;
+
+  /// No description provided for @bookingCreateAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get bookingCreateAddress;
+
+  /// No description provided for @bookingCreateNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات للممرض (اختياري)'**
+  String get bookingCreateNotes;
+
+  /// No description provided for @bookingCreateSubmit.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب الحجز'**
+  String get bookingCreateSubmit;
+
+  /// No description provided for @bookingCreateNoServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدّم الخدمة ده مش بيقدّم خدمات متاحة للحجز حاليًا'**
+  String get bookingCreateNoServices;
+
+  /// No description provided for @bookingCreated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب الحجز، وفي انتظار قبول الممرض'**
+  String get bookingCreated;
+
   /// No description provided for @reasonRated.
   ///
   /// In ar, this message translates to:

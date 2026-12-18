@@ -1010,6 +1010,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get reasonAvailability => 'Hat verfügbare Zeiten';
 
   @override
+  String get searchBookAction => 'Besuch buchen';
+
+  @override
+  String get bookingCreateTitle => 'Besuch buchen';
+
+  @override
+  String get bookingCreateService => 'Leistung';
+
+  @override
+  String get bookingCreateTime => 'Zeit';
+
+  @override
+  String get bookingCreateAddress => 'Adresse';
+
+  @override
+  String get bookingCreateNotes => 'Hinweise für die Pflegekraft (optional)';
+
+  @override
+  String get bookingCreateSubmit => 'Buchungsanfrage senden';
+
+  @override
+  String get bookingCreateNoServices =>
+      'Dieser Anbieter hat derzeit keine buchbaren Leistungen';
+
+  @override
+  String get bookingCreated =>
+      'Buchungsanfrage gesendet, wartet auf Bestätigung';
+
+  @override
   String get reasonRated => 'Hat Bewertungen';
 
   @override
