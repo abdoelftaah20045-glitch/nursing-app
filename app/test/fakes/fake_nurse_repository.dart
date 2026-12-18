@@ -25,6 +25,7 @@ class FakeNurseRepository implements NurseRepository {
   NurseServiceArea? serviceArea;
   ({double latitude, double longitude, String? city})? sharedLocation;
   int clearLocationCalls = 0;
+  bool trackingShared = false;
   NurseProfile? lastSaved;
   int priceUpdates = 0;
   bool fail = false;
@@ -155,5 +156,20 @@ class FakeNurseRepository implements NurseRepository {
   Future<bool> isLocationShared(String providerId) async {
     if (fail) throw const NurseFailure();
     return sharedLocation != null;
+  }
+
+  @override
+  Future<bool> isTrackingShared(String providerId) async {
+    if (fail) throw const NurseFailure();
+    return trackingShared;
+  }
+
+  @override
+  Future<void> setTrackingShared({
+    required String providerId,
+    required bool shared,
+  }) async {
+    if (fail) throw const NurseFailure();
+    trackingShared = shared;
   }
 }

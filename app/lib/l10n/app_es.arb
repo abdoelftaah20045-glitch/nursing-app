@@ -383,5 +383,9 @@
   "catalogEligible": "Puedes ofrecer este servicio",
   "catalogNeedsCredential": "Requiere una cualificación que no tienes",
   "catalogPendingApproval": "Visible cuando se apruebe tu cuenta",
-  "searchDistanceBand": "Distancia aproximada: {band} km"
+  "searchDistanceBand": "Distancia aproximada: {band} km",
+  "areaShareTracking": "Compartir puntos de seguimiento durante una reserva",
+  "areaShareTrackingHint": "Si está activo, el paciente ve tu ubicación solo durante una reserva confirmada. Los puntos se borran al terminar la reserva.",
+  "areaTrackingOn": "Seguimiento compartido activado",
+  "areaTrackingOff": "Seguimiento compartido desactivado"
 }

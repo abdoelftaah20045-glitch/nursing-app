@@ -2338,6 +2338,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'المسافة التقريبية: {band} كم'**
   String searchDistanceBand(Object band);
+
+  /// No description provided for @areaShareTracking.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة نقاط التتبع أثناء الحجز'**
+  String get areaShareTracking;
+
+  /// No description provided for @areaShareTrackingHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لو شغّلتها، المريض يشوف موقعك أثناء الحجز المؤكد فقط. أي حجز ينتهي تُمسح نقاطه فورًا.'**
+  String get areaShareTrackingHint;
+
+  /// No description provided for @areaTrackingOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تشغيل مشاركة التتبع'**
+  String get areaTrackingOn;
+
+  /// No description provided for @areaTrackingOff.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف مشاركة التتبع'**
+  String get areaTrackingOff;
 }
 
 class _AppLocalizationsDelegate

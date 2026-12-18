@@ -383,5 +383,9 @@
   "catalogEligible": "يمكنك تقديمها",
   "catalogNeedsCredential": "تحتاج مؤهلًا غير مسجّل عندك",
   "catalogPendingApproval": "تظهر بعد اعتماد حسابك",
-  "searchDistanceBand": "المسافة التقريبية: {band} كم"
+  "searchDistanceBand": "المسافة التقريبية: {band} كم",
+  "areaShareTracking": "مشاركة نقاط التتبع أثناء الحجز",
+  "areaShareTrackingHint": "لو شغّلتها، المريض يشوف موقعك أثناء الحجز المؤكد فقط. أي حجز ينتهي تُمسح نقاطه فورًا.",
+  "areaTrackingOn": "تم تشغيل مشاركة التتبع",
+  "areaTrackingOff": "تم إيقاف مشاركة التتبع"
 }

@@ -383,5 +383,9 @@
   "catalogEligible": "Du kannst das anbieten",
   "catalogNeedsCredential": "Erfordert eine Qualifikation, die dir fehlt",
   "catalogPendingApproval": "Sichtbar nach Freigabe deines Kontos",
-  "searchDistanceBand": "Ungefähre Entfernung: {band} km"
+  "searchDistanceBand": "Ungefähre Entfernung: {band} km",
+  "areaShareTracking": "Tracking-Punkte während einer Buchung teilen",
+  "areaShareTrackingHint": "Wenn aktiv, sieht der Patient deinen Standort nur während einer bestätigten Buchung. Punkte werden beim Ende der Buchung gelöscht.",
+  "areaTrackingOn": "Tracking-Freigabe aktiviert",
+  "areaTrackingOff": "Tracking-Freigabe deaktiviert"
 }

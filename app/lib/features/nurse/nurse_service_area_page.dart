@@ -26,7 +26,7 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
   final _governorate = TextEditingController();
   final _city = TextEditingController();
   final _neighborhoods = TextEditingController();
-  Future<({String? providerId, bool shared})>? _future;
+  Future<({String? providerId, bool shared, bool tracking})>? _future;
   bool _saving = false;
   bool _busy = false;
   bool _loaded = false;
@@ -50,18 +50,23 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
     final repository = ref.read(nurseRepositoryProvider);
     setState(() {
       _future = () async {
-        if (profileId == null) return (providerId: null, shared: false);
+        if (profileId == null) {
+          return (providerId: null, shared: false, tracking: false);
+        }
         final providerId = await repository.fetchProviderId(profileId);
-        if (providerId == null) return (providerId: null, shared: false);
+        if (providerId == null) {
+          return (providerId: null, shared: false, tracking: false);
+        }
         final area = await repository.fetchServiceArea(providerId);
         final shared = await repository.isLocationShared(providerId);
+        final tracking = await repository.isTrackingShared(providerId);
         if (area != null && !_loaded) {
           _loaded = true;
           _governorate.text = area.governorate;
           _city.text = area.city;
           _neighborhoods.text = area.neighborhoods.join(', ');
         }
-        return (providerId: providerId, shared: shared);
+        return (providerId: providerId, shared: shared, tracking: tracking);
       }();
     });
   }
@@ -144,6 +149,22 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
     }
   }
 
+  Future<void> _toggleTracking(String providerId, bool value) async {
+    final l10n = AppLocalizations.of(context);
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(nurseRepositoryProvider)
+          .setTrackingShared(providerId: providerId, shared: value);
+      _notify(value ? l10n.areaTrackingOn : l10n.areaTrackingOff);
+      _load();
+    } on NurseFailure {
+      _notify(l10n.errorUnexpected);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -161,7 +182,7 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
           },
         ),
       ],
-      body: FutureBuilder<({String? providerId, bool shared})>(
+      body: FutureBuilder<({String? providerId, bool shared, bool tracking})>(
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState != ConnectionState.done) {
@@ -232,6 +253,15 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
                             : (value) => _toggleSharing(providerId, value),
                         title: Text(l10n.areaShareLocation),
                         subtitle: Text(l10n.areaShareHint),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      SwitchListTile(
+                        value: data.tracking,
+                        onChanged: _busy
+                            ? null
+                            : (value) => _toggleTracking(providerId, value),
+                        title: Text(l10n.areaShareTracking),
+                        subtitle: Text(l10n.areaShareTrackingHint),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ],

@@ -71,4 +71,12 @@ abstract class NurseRepository {
 
   /// هل الممرض يشارك موقعه الآن؟
   Future<bool> isLocationShared(String providerId);
+
+  /// مشاركة نقاط التتبع أثناء الحجز (مطفأة افتراضيًا).
+  Future<bool> isTrackingShared(String providerId);
+
+  Future<void> setTrackingShared({
+    required String providerId,
+    required bool shared,
+  });
 }

@@ -263,4 +263,33 @@ class SupabaseNurseRepository implements NurseRepository {
       throw NurseFailure(detail: error.toString());
     }
   }
+
+  @override
+  Future<bool> isTrackingShared(String providerId) async {
+    try {
+      final row = await _client
+          .from('providers')
+          .select('share_tracking')
+          .eq('id', providerId)
+          .maybeSingle();
+      return (row?['share_tracking'] as bool?) ?? false;
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> setTrackingShared({
+    required String providerId,
+    required bool shared,
+  }) async {
+    try {
+      await _client
+          .from('providers')
+          .update({'share_tracking': shared})
+          .eq('id', providerId);
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
 }

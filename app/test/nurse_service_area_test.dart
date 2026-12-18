@@ -91,7 +91,7 @@ void main() {
     );
     await openArea(tester);
 
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(find.byType(SwitchListTile).first);
     await tester.pumpAndSettle();
 
     expect(location.calls, 1);
@@ -116,7 +116,7 @@ void main() {
     );
     await openArea(tester);
 
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(find.byType(SwitchListTile).first);
     await tester.pumpAndSettle();
 
     expect(nurse.sharedLocation, isNull);
@@ -139,10 +139,34 @@ void main() {
     );
     await openArea(tester);
 
-    await tester.tap(find.byType(SwitchListTile));
+    await tester.tap(find.byType(SwitchListTile).first);
     await tester.pumpAndSettle();
 
     expect(nurse.clearLocationCalls, 1);
     expect(nurse.sharedLocation, isNull);
+  });
+
+  testWidgets('مشاركة التتبع مطفأة افتراضيًا ويشغّلها الممرض بنفسه', (
+    tester,
+  ) async {
+    final auth = FakeAuthRepository(initialSession: session);
+    addTearDown(auth.dispose);
+    final nurse = FakeNurseRepository(
+      profile: const NurseProfile(providerId: 'provider-1'),
+    );
+
+    await pumpApp(
+      tester,
+      auth: auth,
+      profiles: nurseProfileRepo(),
+      nurse: nurse,
+    );
+    await openArea(tester);
+
+    expect(nurse.trackingShared, isFalse);
+    await tester.tap(find.text('مشاركة نقاط التتبع أثناء الحجز'));
+    await tester.pumpAndSettle();
+
+    expect(nurse.trackingShared, isTrue);
   });
 }

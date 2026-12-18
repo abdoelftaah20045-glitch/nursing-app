@@ -383,5 +383,9 @@
   "catalogEligible": "You can provide this",
   "catalogNeedsCredential": "Needs a credential you have not added",
   "catalogPendingApproval": "Visible after your account is approved",
-  "searchDistanceBand": "Approximate distance: {band} km"
+  "searchDistanceBand": "Approximate distance: {band} km",
+  "areaShareTracking": "Share tracking points during a booking",
+  "areaShareTrackingHint": "If on, the patient sees your location only during a confirmed booking. Points are deleted as soon as a booking ends.",
+  "areaTrackingOn": "Tracking sharing turned on",
+  "areaTrackingOff": "Tracking sharing turned off"
 }

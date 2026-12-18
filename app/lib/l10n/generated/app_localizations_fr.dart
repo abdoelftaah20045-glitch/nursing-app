@@ -1183,4 +1183,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String searchDistanceBand(Object band) {
     return 'Distance approximative : $band km';
   }
+
+  @override
+  String get areaShareTracking =>
+      'Partager les points de suivi pendant une réservation';
+
+  @override
+  String get areaShareTrackingHint =>
+      'Si activé, le patient voit ta position uniquement pendant une réservation confirmée. Les points sont supprimés dès la fin de la réservation.';
+
+  @override
+  String get areaTrackingOn => 'Partage du suivi activé';
+
+  @override
+  String get areaTrackingOff => 'Partage du suivi désactivé';
 }

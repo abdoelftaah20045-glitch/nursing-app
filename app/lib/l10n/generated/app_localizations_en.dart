@@ -1169,4 +1169,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String searchDistanceBand(Object band) {
     return 'Approximate distance: $band km';
   }
+
+  @override
+  String get areaShareTracking => 'Share tracking points during a booking';
+
+  @override
+  String get areaShareTrackingHint =>
+      'If on, the patient sees your location only during a confirmed booking. Points are deleted as soon as a booking ends.';
+
+  @override
+  String get areaTrackingOn => 'Tracking sharing turned on';
+
+  @override
+  String get areaTrackingOff => 'Tracking sharing turned off';
 }

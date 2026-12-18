@@ -1162,4 +1162,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String searchDistanceBand(Object band) {
     return 'المسافة التقريبية: $band كم';
   }
+
+  @override
+  String get areaShareTracking => 'مشاركة نقاط التتبع أثناء الحجز';
+
+  @override
+  String get areaShareTrackingHint =>
+      'لو شغّلتها، المريض يشوف موقعك أثناء الحجز المؤكد فقط. أي حجز ينتهي تُمسح نقاطه فورًا.';
+
+  @override
+  String get areaTrackingOn => 'تم تشغيل مشاركة التتبع';
+
+  @override
+  String get areaTrackingOff => 'تم إيقاف مشاركة التتبع';
 }
