@@ -59,7 +59,7 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
           _loaded = true;
           _governorate.text = area.governorate;
           _city.text = area.city;
-          _neighborhoods.text = area.neighborhoods.join('، ');
+          _neighborhoods.text = area.neighborhoods.join(', ');
         }
         return (providerId: providerId, shared: shared);
       }();
@@ -89,7 +89,7 @@ class _NurseServiceAreaPageState extends ConsumerState<NurseServiceAreaPage> {
               governorate: _governorate.text,
               city: _city.text,
               neighborhoods: _neighborhoods.text
-                  .split(RegExp(r'[,،]'))
+                  .split(RegExp('[,\u060C]'))
                   .map((value) => value.trim())
                   .where((value) => value.isNotEmpty)
                   .toList(growable: false),
