@@ -6,7 +6,10 @@ import '../../features/auth/forgot_password_page.dart';
 import '../../features/auth/sign_in_page.dart';
 import '../../features/auth/sign_up_page.dart';
 import '../../features/home/home_page.dart';
+import '../../features/bookings/bookings_page.dart';
 import '../../features/notifications/notifications_page.dart';
+import '../../features/patient/addresses_page.dart';
+import '../../features/patient/patient_profile_page.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/session/blocked_page.dart';
 import '../../features/settings/settings_page.dart';
@@ -133,6 +136,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.support,
         builder: (context, state) => const SupportPage(),
+      ),
+      GoRoute(
+        path: Routes.bookings,
+        builder: (context, state) => const BookingsPage(),
+      ),
+      GoRoute(
+        path: Routes.patientProfile,
+        builder: (context, state) => const PatientProfilePage(),
+      ),
+      GoRoute(
+        path: Routes.addresses,
+        builder: (context, state) => const AddressesPage(),
       ),
       GoRoute(
         path: Routes.blocked,

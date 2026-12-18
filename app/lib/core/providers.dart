@@ -3,6 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../data/repositories/auth_repository.dart';
+import '../data/repositories/bookings_repository.dart';
+import '../data/repositories/patient_repository.dart';
+import '../data/repositories/supabase_bookings_repository.dart';
+import '../data/repositories/supabase_patient_repository.dart';
 import '../data/repositories/complaints_repository.dart';
 import '../data/repositories/notifications_repository.dart';
 import '../data/repositories/supabase_complaints_repository.dart';
@@ -49,4 +53,12 @@ final notificationsRepositoryProvider = Provider<NotificationsRepository>(
 
 final complaintsRepositoryProvider = Provider<ComplaintsRepository>(
   (ref) => SupabaseComplaintsRepository(ref.watch(supabaseClientProvider)),
+);
+
+final patientRepositoryProvider = Provider<PatientRepository>(
+  (ref) => SupabasePatientRepository(ref.watch(supabaseClientProvider)),
+);
+
+final bookingsRepositoryProvider = Provider<BookingsRepository>(
+  (ref) => SupabaseBookingsRepository(ref.watch(supabaseClientProvider)),
 );

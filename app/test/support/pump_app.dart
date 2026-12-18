@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nursing_app/app.dart';
@@ -6,7 +7,9 @@ import 'package:nursing_app/core/providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../fakes/fake_auth_repository.dart';
+import '../fakes/fake_bookings_repository.dart';
 import '../fakes/fake_complaints_repository.dart';
+import '../fakes/fake_patient_repository.dart';
 import '../fakes/fake_notifications_repository.dart';
 import '../fakes/fake_connectivity_service.dart';
 import '../fakes/fake_profile_repository.dart';
@@ -25,10 +28,18 @@ Future<void> pumpApp(
   FakeConnectivityService? connectivity,
   FakeNotificationsRepository? notifications,
   FakeComplaintsRepository? complaints,
+  FakePatientRepository? patient,
+  FakeBookingsRepository? bookings,
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
 }) async {
   SharedPreferences.setMockInitialValues(preferences);
+
+  // مقاس هاتف حقيقي بدل 800x600 الافتراضي، فتُبنى الشاشات الطويلة كاملة.
+  tester.view.physicalSize = const Size(1080, 2400);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
 
   await tester.pumpWidget(
     ProviderScope(
@@ -44,6 +55,12 @@ Future<void> pumpApp(
         ),
         complaintsRepositoryProvider.overrideWithValue(
           complaints ?? FakeComplaintsRepository(),
+        ),
+        patientRepositoryProvider.overrideWithValue(
+          patient ?? FakePatientRepository(),
+        ),
+        bookingsRepositoryProvider.overrideWithValue(
+          bookings ?? FakeBookingsRepository(),
         ),
       ],
       child: const NursingApp(),

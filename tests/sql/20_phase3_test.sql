@@ -133,10 +133,18 @@ select pg_temp.assert_count(0,
   $$select count(*) from public.nurse_credentials$$,
   'المريضة لا ترى ترخيص الممرضة');
 
--- الممرضة: ترى ملف المريضة الطبي لأنها معالجة في حجز قائم، وتؤكد الحجز
+-- الممرضة: لا ترى الملف الطبي قبل موافقة المريضة، ثم تراه بعد الموافقة
+select pg_temp.act3('c1000000-0000-4000-8000-000000000003');
+select pg_temp.assert_count(0, $$select count(*) from public.patient_profiles$$,
+  'لا تُكشف البيانات الطبية للممرضة قبل موافقة المريضة');
+
+select pg_temp.act3('c1000000-0000-4000-8000-000000000004');
+update public.patient_profiles set medical_share_consent = true
+where profile_id = 'c1000000-0000-4000-8000-000000000004';
+
 select pg_temp.act3('c1000000-0000-4000-8000-000000000003');
 select pg_temp.assert_count(1, $$select count(*) from public.patient_profiles$$,
-  'الممرضة المعالجة ترى الملف الطبي للمريضة');
+  'الممرضة المعالجة ترى الملف الطبي بعد موافقة المريضة');
 select pg_temp.assert_count(1, $$select count(*) from public.nurse_credentials$$,
   'الممرضة ترى ترخيصها');
 

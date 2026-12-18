@@ -350,4 +350,144 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notificationAccountVerified => 'تم توثيق حسابك';
+
+  @override
+  String get patientMedicalTitle => 'بياناتي الصحية';
+
+  @override
+  String get medicalConsentTitle => 'مشاركة المعلومات الطبية';
+
+  @override
+  String get medicalConsentBody => 'بدون موافقتك، يرى الممرض اسمك وموعدك فقط.';
+
+  @override
+  String get medicalConsentSwitch =>
+      'أوافق على إظهار معلوماتي الطبية للممرض المعالج';
+
+  @override
+  String get medicalSectionTitle => 'المعلومات الطبية';
+
+  @override
+  String get fieldDateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get fieldGender => 'النوع';
+
+  @override
+  String get genderFemale => 'أنثى';
+
+  @override
+  String get genderMale => 'ذكر';
+
+  @override
+  String get genderUnspecified => 'غير محدد';
+
+  @override
+  String get fieldBloodType => 'فصيلة الدم';
+
+  @override
+  String get fieldAllergies => 'الحساسية';
+
+  @override
+  String get fieldChronic => 'أمراض مزمنة';
+
+  @override
+  String get fieldMedications => 'أدوية حالية';
+
+  @override
+  String get fieldMobility => 'ملاحظات الحركة';
+
+  @override
+  String get fieldNotesForProvider => 'ملاحظات للممرض';
+
+  @override
+  String get fieldEmergencyName => 'اسم شخص للطوارئ';
+
+  @override
+  String get fieldEmergencyPhone => 'هاتف الطوارئ';
+
+  @override
+  String get addressesTitle => 'عناوين الخدمة';
+
+  @override
+  String get addressEmpty => 'لا توجد عناوين بعد';
+
+  @override
+  String get addressAdd => 'إضافة عنوان';
+
+  @override
+  String get addressLabel => 'اسم العنوان';
+
+  @override
+  String get addressLine => 'العنوان';
+
+  @override
+  String get addressCity => 'المدينة';
+
+  @override
+  String get addressDistrict => 'الحي';
+
+  @override
+  String get addressAccessNotes => 'ملاحظات الوصول';
+
+  @override
+  String get addressDefault => 'اجعله العنوان الافتراضي';
+
+  @override
+  String get addressDelete => 'حذف';
+
+  @override
+  String get bookingsTitle => 'حجوزاتي';
+
+  @override
+  String get bookingsUpcoming => 'القادمة';
+
+  @override
+  String get bookingsHistory => 'السابقة';
+
+  @override
+  String get bookingsEmpty => 'لا توجد حجوزات';
+
+  @override
+  String get bookingStatusRequested => 'بانتظار الموافقة';
+
+  @override
+  String get bookingStatusConfirmed => 'مؤكد';
+
+  @override
+  String get bookingStatusInProgress => 'جارٍ التنفيذ';
+
+  @override
+  String get bookingStatusCompleted => 'مكتمل';
+
+  @override
+  String get bookingStatusCancelled => 'ملغي';
+
+  @override
+  String get bookingStatusDeclined => 'مرفوض';
+
+  @override
+  String get bookingStatusNoShow => 'لم يحضر';
+
+  @override
+  String get bookingTypeImmediate => 'فوري';
+
+  @override
+  String get bookingTypeScheduled => 'مجدول';
+
+  @override
+  String get bookingTypeShift => 'شيفت';
+
+  @override
+  String get bookingTypeRecurring => 'متكرر';
+
+  @override
+  String get patientHomeRequestService => 'اطلب خدمة تمريضية';
+
+  @override
+  String get patientHomeRequestServiceBody =>
+      'اختر الخدمة والوقت والمكان من كتالوج الخدمات.';
+
+  @override
+  String get patientHomeHealthProfile => 'بياناتي الصحية';
 }

@@ -73,6 +73,11 @@ class HomePage extends ConsumerWidget {
               onPressed: () => context.go(Routes.profile),
             ),
             IconButton(
+              tooltip: l10n.bookingsTitle,
+              icon: const Icon(Icons.event_note_outlined),
+              onPressed: () => context.go(Routes.bookings),
+            ),
+            IconButton(
               tooltip: l10n.settingsTitle,
               icon: const Icon(Icons.settings_outlined),
               onPressed: () => context.go(Routes.settings),
@@ -137,29 +142,55 @@ class _RoleBody extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 24),
-        SizedBox(
-          height: 220,
-          child: Card(
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.event_note_outlined,
-                    size: 40,
-                    color: theme.colorScheme.primary,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.homeEmptyBookings,
-                    style: theme.textTheme.titleMedium,
-                  ),
-                ],
+        if (role == UserRole.patient) ...[
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.medical_information_outlined,
+                color: theme.colorScheme.primary,
+              ),
+              title: Text(l10n.patientHomeHealthProfile),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go(Routes.patientProfile),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.event_note_outlined,
+                color: theme.colorScheme.primary,
+              ),
+              title: Text(l10n.bookingsTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go(Routes.bookings),
+            ),
+          ),
+        ] else ...[
+          const SizedBox(height: 24),
+          SizedBox(
+            height: 200,
+            child: Card(
+              child: Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.event_note_outlined,
+                      size: 40,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.homeEmptyBookings,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ],
     );
   }

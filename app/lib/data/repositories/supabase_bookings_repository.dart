@@ -1,0 +1,49 @@
+import 'package:supabase_flutter/supabase_flutter.dart' as sb;
+
+import '../models/booking_summary.dart';
+import 'bookings_repository.dart';
+
+class SupabaseBookingsRepository implements BookingsRepository {
+  SupabaseBookingsRepository(this._client);
+
+  final sb.SupabaseClient _client;
+
+  static const String _select = '''
+    id, booking_number, status, booking_type, scheduled_start, scheduled_end,
+    price_minor, currency,
+    provider:providers(display_name),
+    provider_service:provider_services(service:services(name_ar, name_en))
+  ''';
+
+  @override
+  Future<List<BookingSummary>> fetchForPatient(String patientId) async {
+    try {
+      final rows = await _client
+          .from('bookings')
+          .select(_select)
+          .eq('patient_id', patientId)
+          .order('scheduled_start', ascending: false);
+      return rows
+          .map((row) => BookingSummary.fromMap(Map<String, dynamic>.from(row)))
+          .toList(growable: false);
+    } catch (error) {
+      throw BookingsFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<List<BookingSummary>> fetchForProvider(String providerId) async {
+    try {
+      final rows = await _client
+          .from('bookings')
+          .select(_select)
+          .eq('provider_id', providerId)
+          .order('scheduled_start', ascending: true);
+      return rows
+          .map((row) => BookingSummary.fromMap(Map<String, dynamic>.from(row)))
+          .toList(growable: false);
+    } catch (error) {
+      throw BookingsFailure(detail: error.toString());
+    }
+  }
+}

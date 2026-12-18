@@ -357,4 +357,145 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationAccountVerified => 'Tu cuenta está verificada';
+
+  @override
+  String get patientMedicalTitle => 'Mis datos de salud';
+
+  @override
+  String get medicalConsentTitle => 'Compartir información médica';
+
+  @override
+  String get medicalConsentBody =>
+      'Sin tu consentimiento, el enfermero solo ve tu nombre y tu cita.';
+
+  @override
+  String get medicalConsentSwitch =>
+      'Acepto compartir mis datos médicos con el enfermero tratante';
+
+  @override
+  String get medicalSectionTitle => 'Información médica';
+
+  @override
+  String get fieldDateOfBirth => 'Fecha de nacimiento';
+
+  @override
+  String get fieldGender => 'Género';
+
+  @override
+  String get genderFemale => 'Femenino';
+
+  @override
+  String get genderMale => 'Masculino';
+
+  @override
+  String get genderUnspecified => 'Sin especificar';
+
+  @override
+  String get fieldBloodType => 'Grupo sanguíneo';
+
+  @override
+  String get fieldAllergies => 'Alergias';
+
+  @override
+  String get fieldChronic => 'Enfermedades crónicas';
+
+  @override
+  String get fieldMedications => 'Medicamentos actuales';
+
+  @override
+  String get fieldMobility => 'Notas de movilidad';
+
+  @override
+  String get fieldNotesForProvider => 'Notas para el enfermero';
+
+  @override
+  String get fieldEmergencyName => 'Nombre del contacto de emergencia';
+
+  @override
+  String get fieldEmergencyPhone => 'Teléfono de emergencia';
+
+  @override
+  String get addressesTitle => 'Direcciones de servicio';
+
+  @override
+  String get addressEmpty => 'Todavía no hay direcciones';
+
+  @override
+  String get addressAdd => 'Añadir dirección';
+
+  @override
+  String get addressLabel => 'Etiqueta de la dirección';
+
+  @override
+  String get addressLine => 'Dirección';
+
+  @override
+  String get addressCity => 'Ciudad';
+
+  @override
+  String get addressDistrict => 'Distrito';
+
+  @override
+  String get addressAccessNotes => 'Notas de acceso';
+
+  @override
+  String get addressDefault => 'Marcar como dirección predeterminada';
+
+  @override
+  String get addressDelete => 'Eliminar';
+
+  @override
+  String get bookingsTitle => 'Mis reservas';
+
+  @override
+  String get bookingsUpcoming => 'Próximas';
+
+  @override
+  String get bookingsHistory => 'Historial';
+
+  @override
+  String get bookingsEmpty => 'No hay reservas';
+
+  @override
+  String get bookingStatusRequested => 'Pendiente de aprobación';
+
+  @override
+  String get bookingStatusConfirmed => 'Confirmada';
+
+  @override
+  String get bookingStatusInProgress => 'En curso';
+
+  @override
+  String get bookingStatusCompleted => 'Completada';
+
+  @override
+  String get bookingStatusCancelled => 'Cancelada';
+
+  @override
+  String get bookingStatusDeclined => 'Rechazada';
+
+  @override
+  String get bookingStatusNoShow => 'No asistió';
+
+  @override
+  String get bookingTypeImmediate => 'Inmediato';
+
+  @override
+  String get bookingTypeScheduled => 'Programado';
+
+  @override
+  String get bookingTypeShift => 'Turno';
+
+  @override
+  String get bookingTypeRecurring => 'Recurrente';
+
+  @override
+  String get patientHomeRequestService => 'Solicitar cuidados';
+
+  @override
+  String get patientHomeRequestServiceBody =>
+      'Elige el servicio, la hora y el lugar del catálogo.';
+
+  @override
+  String get patientHomeHealthProfile => 'Mis datos de salud';
 }

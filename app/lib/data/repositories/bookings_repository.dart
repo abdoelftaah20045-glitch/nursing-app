@@ -1,0 +1,18 @@
+import '../models/booking_summary.dart';
+
+class BookingsFailure implements Exception {
+  const BookingsFailure({this.detail});
+
+  final String? detail;
+
+  @override
+  String toString() => 'BookingsFailure(${detail ?? ''})';
+}
+
+abstract class BookingsRepository {
+  /// حجوزات المريض، الأحدث موعدًا أولًا.
+  Future<List<BookingSummary>> fetchForPatient(String patientId);
+
+  /// الحجوزات الموجهة لمقدّم خدمة (للممرض أو المؤسسة).
+  Future<List<BookingSummary>> fetchForProvider(String providerId);
+}

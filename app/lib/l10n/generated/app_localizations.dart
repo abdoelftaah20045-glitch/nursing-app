@@ -760,6 +760,282 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم توثيق حسابك'**
   String get notificationAccountVerified;
+
+  /// No description provided for @patientMedicalTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتي الصحية'**
+  String get patientMedicalTitle;
+
+  /// No description provided for @medicalConsentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة المعلومات الطبية'**
+  String get medicalConsentTitle;
+
+  /// No description provided for @medicalConsentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون موافقتك، يرى الممرض اسمك وموعدك فقط.'**
+  String get medicalConsentBody;
+
+  /// No description provided for @medicalConsentSwitch.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق على إظهار معلوماتي الطبية للممرض المعالج'**
+  String get medicalConsentSwitch;
+
+  /// No description provided for @medicalSectionTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعلومات الطبية'**
+  String get medicalSectionTitle;
+
+  /// No description provided for @fieldDateOfBirth.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ الميلاد'**
+  String get fieldDateOfBirth;
+
+  /// No description provided for @fieldGender.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get fieldGender;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنثى'**
+  String get genderFemale;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In ar, this message translates to:
+  /// **'ذكر'**
+  String get genderMale;
+
+  /// No description provided for @genderUnspecified.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير محدد'**
+  String get genderUnspecified;
+
+  /// No description provided for @fieldBloodType.
+  ///
+  /// In ar, this message translates to:
+  /// **'فصيلة الدم'**
+  String get fieldBloodType;
+
+  /// No description provided for @fieldAllergies.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساسية'**
+  String get fieldAllergies;
+
+  /// No description provided for @fieldChronic.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمراض مزمنة'**
+  String get fieldChronic;
+
+  /// No description provided for @fieldMedications.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوية حالية'**
+  String get fieldMedications;
+
+  /// No description provided for @fieldMobility.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات الحركة'**
+  String get fieldMobility;
+
+  /// No description provided for @fieldNotesForProvider.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات للممرض'**
+  String get fieldNotesForProvider;
+
+  /// No description provided for @fieldEmergencyName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم شخص للطوارئ'**
+  String get fieldEmergencyName;
+
+  /// No description provided for @fieldEmergencyPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاتف الطوارئ'**
+  String get fieldEmergencyPhone;
+
+  /// No description provided for @addressesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'عناوين الخدمة'**
+  String get addressesTitle;
+
+  /// No description provided for @addressEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد عناوين بعد'**
+  String get addressEmpty;
+
+  /// No description provided for @addressAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة عنوان'**
+  String get addressAdd;
+
+  /// No description provided for @addressLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم العنوان'**
+  String get addressLabel;
+
+  /// No description provided for @addressLine.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get addressLine;
+
+  /// No description provided for @addressCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدينة'**
+  String get addressCity;
+
+  /// No description provided for @addressDistrict.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحي'**
+  String get addressDistrict;
+
+  /// No description provided for @addressAccessNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات الوصول'**
+  String get addressAccessNotes;
+
+  /// No description provided for @addressDefault.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجعله العنوان الافتراضي'**
+  String get addressDefault;
+
+  /// No description provided for @addressDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get addressDelete;
+
+  /// No description provided for @bookingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزاتي'**
+  String get bookingsTitle;
+
+  /// No description provided for @bookingsUpcoming.
+  ///
+  /// In ar, this message translates to:
+  /// **'القادمة'**
+  String get bookingsUpcoming;
+
+  /// No description provided for @bookingsHistory.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابقة'**
+  String get bookingsHistory;
+
+  /// No description provided for @bookingsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات'**
+  String get bookingsEmpty;
+
+  /// No description provided for @bookingStatusRequested.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الموافقة'**
+  String get bookingStatusRequested;
+
+  /// No description provided for @bookingStatusConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكد'**
+  String get bookingStatusConfirmed;
+
+  /// No description provided for @bookingStatusInProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التنفيذ'**
+  String get bookingStatusInProgress;
+
+  /// No description provided for @bookingStatusCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get bookingStatusCompleted;
+
+  /// No description provided for @bookingStatusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get bookingStatusCancelled;
+
+  /// No description provided for @bookingStatusDeclined.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get bookingStatusDeclined;
+
+  /// No description provided for @bookingStatusNoShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحضر'**
+  String get bookingStatusNoShow;
+
+  /// No description provided for @bookingTypeImmediate.
+  ///
+  /// In ar, this message translates to:
+  /// **'فوري'**
+  String get bookingTypeImmediate;
+
+  /// No description provided for @bookingTypeScheduled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجدول'**
+  String get bookingTypeScheduled;
+
+  /// No description provided for @bookingTypeShift.
+  ///
+  /// In ar, this message translates to:
+  /// **'شيفت'**
+  String get bookingTypeShift;
+
+  /// No description provided for @bookingTypeRecurring.
+  ///
+  /// In ar, this message translates to:
+  /// **'متكرر'**
+  String get bookingTypeRecurring;
+
+  /// No description provided for @patientHomeRequestService.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب خدمة تمريضية'**
+  String get patientHomeRequestService;
+
+  /// No description provided for @patientHomeRequestServiceBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الخدمة والوقت والمكان من كتالوج الخدمات.'**
+  String get patientHomeRequestServiceBody;
+
+  /// No description provided for @patientHomeHealthProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'بياناتي الصحية'**
+  String get patientHomeHealthProfile;
 }
 
 class _AppLocalizationsDelegate
