@@ -84,7 +84,7 @@ class ServiceDetailPage extends ConsumerWidget {
                     subtitle: Text(
                       service.locations
                           .map((location) => _locationLabel(l10n, location))
-                          .join('، '),
+                          .join(' · '),
                     ),
                   ),
                 if (service.requiresDocument)
@@ -102,7 +102,7 @@ class ServiceDetailPage extends ConsumerWidget {
                   ListTile(
                     leading: const Icon(Icons.inventory_2_outlined),
                     title: Text(l10n.serviceSupplies),
-                    subtitle: Text(service.suppliesRequired.join('، ')),
+                    subtitle: Text(service.suppliesRequired.join(' · ')),
                   ),
                 const SizedBox(height: 20),
                 FilledButton.icon(

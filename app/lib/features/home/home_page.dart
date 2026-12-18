@@ -155,7 +155,7 @@ class _RoleBody extends StatelessWidget {
         const SizedBox(height: 12),
         Card(
           child: ListTile(
-            leading: const Icon(Icons.medical_services_outlined),
+            leading: const Icon(Icons.category_outlined),
             title: Text(l10n.catalogTitle),
             subtitle: Text(l10n.catalogSearchHint),
             trailing: const Icon(Icons.chevron_left),

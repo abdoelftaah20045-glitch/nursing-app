@@ -132,7 +132,7 @@ void main() {
     expect(find.text('30 دقيقة'), findsOneWidget);
     expect(find.text('المنزل'), findsOneWidget);
     expect(find.text('يتطلب مستندًا طبيًا'), findsOneWidget);
-    expect(find.text('شاش، قفازات'), findsOneWidget);
+    expect(find.text('شاش · قفازات'), findsOneWidget);
     expect(find.text('nursing_license'), findsOneWidget);
   });
 }
