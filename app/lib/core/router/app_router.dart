@@ -9,6 +9,7 @@ import '../../features/home/home_page.dart';
 import '../../features/bookings/bookings_page.dart';
 import '../../features/notifications/notifications_page.dart';
 import '../../features/nurse/nurse_profile_page.dart';
+import '../../features/admin/commission_rules_page.dart';
 import '../../features/catalog/catalog_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/catalog/service_detail_page.dart';
@@ -215,6 +216,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.search,
         builder: (context, state) =>
             SearchPage(serviceId: state.uri.queryParameters['service']),
+      ),
+      GoRoute(
+        path: Routes.commissionRules,
+        builder: (context, state) => const CommissionRulesPage(),
       ),
       GoRoute(
         path: Routes.blocked,

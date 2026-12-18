@@ -925,4 +925,75 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reasonHasPrice => 'له سعر محدد';
+
+  @override
+  String get commissionRulesTitle => 'قواعد العمولة';
+
+  @override
+  String get commissionRulesEmpty => 'لا توجد قواعد عمولة سارية';
+
+  @override
+  String get commissionRulesEmptyHint =>
+      'بلا قاعدة سارية تكون العمولة صفرًا. أضف قاعدة لتحديد النسبة.';
+
+  @override
+  String get commissionAddRule => 'إضافة قاعدة';
+
+  @override
+  String get commissionCloseRule => 'إغلاق';
+
+  @override
+  String get commissionScope => 'النطاق';
+
+  @override
+  String get commissionScopePlatform => 'كل المنصة';
+
+  @override
+  String get commissionScopeKind => 'نوع مقدّم الخدمة';
+
+  @override
+  String get commissionScopeInstitution => 'مؤسسة';
+
+  @override
+  String get commissionScopeProvider => 'اتفاق خاص';
+
+  @override
+  String get commissionProviderKind => 'نوع مقدّم الخدمة';
+
+  @override
+  String get commissionKindNurse => 'ممرض';
+
+  @override
+  String get commissionKindInstitution => 'مؤسسة';
+
+  @override
+  String get commissionRatePercent => 'النسبة %';
+
+  @override
+  String get commissionRateHint =>
+      'مثال: 12.5 — تُحفظ كما تُدخل، بلا نسبة افتراضية';
+
+  @override
+  String get commissionFixedFee => 'رسم ثابت (بالقروش)';
+
+  @override
+  String get commissionLabel => 'وصف القاعدة';
+
+  @override
+  String get commissionRateInvalid => 'النسبة يجب أن تكون بين 0 و100';
+
+  @override
+  String get commissionRuleSaved => 'تمت إضافة قاعدة العمولة';
+
+  @override
+  String get commissionRuleClosed => 'تم إغلاق القاعدة';
+
+  @override
+  String commissionRateValue(Object rate) {
+    return 'النسبة $rate%';
+  }
+
+  @override
+  String get commissionAdminOnly =>
+      'إدارة قواعد العمولة متاحة للمشرف العام فقط';
 }

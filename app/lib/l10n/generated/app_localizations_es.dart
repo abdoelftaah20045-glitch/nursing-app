@@ -941,4 +941,75 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reasonHasPrice => 'Tiene precio';
+
+  @override
+  String get commissionRulesTitle => 'Reglas de comisión';
+
+  @override
+  String get commissionRulesEmpty => 'No hay reglas de comisión activas';
+
+  @override
+  String get commissionRulesEmptyHint =>
+      'Sin regla activa la comisión es cero. Añade una regla para fijar un porcentaje.';
+
+  @override
+  String get commissionAddRule => 'Añadir regla';
+
+  @override
+  String get commissionCloseRule => 'Cerrar';
+
+  @override
+  String get commissionScope => 'Ámbito';
+
+  @override
+  String get commissionScopePlatform => 'Toda la plataforma';
+
+  @override
+  String get commissionScopeKind => 'Tipo de proveedor';
+
+  @override
+  String get commissionScopeInstitution => 'Institución';
+
+  @override
+  String get commissionScopeProvider => 'Acuerdo especial';
+
+  @override
+  String get commissionProviderKind => 'Tipo de proveedor';
+
+  @override
+  String get commissionKindNurse => 'Enfermero';
+
+  @override
+  String get commissionKindInstitution => 'Institución';
+
+  @override
+  String get commissionRatePercent => 'Porcentaje %';
+
+  @override
+  String get commissionRateHint =>
+      'Ejemplo: 12,5 — se guarda tal cual, sin porcentaje por defecto';
+
+  @override
+  String get commissionFixedFee => 'Tarifa fija (unidades menores)';
+
+  @override
+  String get commissionLabel => 'Descripción de la regla';
+
+  @override
+  String get commissionRateInvalid => 'El porcentaje debe estar entre 0 y 100';
+
+  @override
+  String get commissionRuleSaved => 'Regla de comisión añadida';
+
+  @override
+  String get commissionRuleClosed => 'Regla cerrada';
+
+  @override
+  String commissionRateValue(Object rate) {
+    return 'Porcentaje $rate%';
+  }
+
+  @override
+  String get commissionAdminOnly =>
+      'Las reglas de comisión las gestiona solo el admin de la plataforma';
 }

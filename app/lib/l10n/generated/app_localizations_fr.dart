@@ -941,4 +941,75 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reasonHasPrice => 'A un prix';
+
+  @override
+  String get commissionRulesTitle => 'Règles de commission';
+
+  @override
+  String get commissionRulesEmpty => 'Aucune règle de commission active';
+
+  @override
+  String get commissionRulesEmptyHint =>
+      'Sans règle active, la commission est nulle. Ajoute une règle pour fixer un taux.';
+
+  @override
+  String get commissionAddRule => 'Ajouter une règle';
+
+  @override
+  String get commissionCloseRule => 'Clôturer';
+
+  @override
+  String get commissionScope => 'Portée';
+
+  @override
+  String get commissionScopePlatform => 'Toute la plateforme';
+
+  @override
+  String get commissionScopeKind => 'Type de prestataire';
+
+  @override
+  String get commissionScopeInstitution => 'Établissement';
+
+  @override
+  String get commissionScopeProvider => 'Accord particulier';
+
+  @override
+  String get commissionProviderKind => 'Type de prestataire';
+
+  @override
+  String get commissionKindNurse => 'Infirmier';
+
+  @override
+  String get commissionKindInstitution => 'Établissement';
+
+  @override
+  String get commissionRatePercent => 'Taux %';
+
+  @override
+  String get commissionRateHint =>
+      'Exemple : 12,5 — enregistré tel quel, aucun taux par défaut';
+
+  @override
+  String get commissionFixedFee => 'Frais fixes (unités mineures)';
+
+  @override
+  String get commissionLabel => 'Libellé de la règle';
+
+  @override
+  String get commissionRateInvalid => 'Le taux doit être entre 0 et 100';
+
+  @override
+  String get commissionRuleSaved => 'Règle de commission ajoutée';
+
+  @override
+  String get commissionRuleClosed => 'Règle clôturée';
+
+  @override
+  String commissionRateValue(Object rate) {
+    return 'Taux $rate%';
+  }
+
+  @override
+  String get commissionAdminOnly =>
+      'Les règles de commission sont gérées par l\'admin de la plateforme';
 }

@@ -931,4 +931,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reasonHasPrice => 'Has a price';
+
+  @override
+  String get commissionRulesTitle => 'Commission rules';
+
+  @override
+  String get commissionRulesEmpty => 'No active commission rules';
+
+  @override
+  String get commissionRulesEmptyHint =>
+      'With no active rule the commission is zero. Add a rule to set a rate.';
+
+  @override
+  String get commissionAddRule => 'Add rule';
+
+  @override
+  String get commissionCloseRule => 'Close';
+
+  @override
+  String get commissionScope => 'Scope';
+
+  @override
+  String get commissionScopePlatform => 'Whole platform';
+
+  @override
+  String get commissionScopeKind => 'Provider type';
+
+  @override
+  String get commissionScopeInstitution => 'Institution';
+
+  @override
+  String get commissionScopeProvider => 'Special agreement';
+
+  @override
+  String get commissionProviderKind => 'Provider type';
+
+  @override
+  String get commissionKindNurse => 'Nurse';
+
+  @override
+  String get commissionKindInstitution => 'Institution';
+
+  @override
+  String get commissionRatePercent => 'Rate %';
+
+  @override
+  String get commissionRateHint =>
+      'Example: 12.5 — stored as entered, no default rate';
+
+  @override
+  String get commissionFixedFee => 'Fixed fee (minor units)';
+
+  @override
+  String get commissionLabel => 'Rule label';
+
+  @override
+  String get commissionRateInvalid => 'The rate must be between 0 and 100';
+
+  @override
+  String get commissionRuleSaved => 'Commission rule added';
+
+  @override
+  String get commissionRuleClosed => 'Rule closed';
+
+  @override
+  String commissionRateValue(Object rate) {
+    return 'Rate $rate%';
+  }
+
+  @override
+  String get commissionAdminOnly =>
+      'Commission rules are managed by the platform admin only';
 }

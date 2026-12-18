@@ -1882,6 +1882,138 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'له سعر محدد'**
   String get reasonHasPrice;
+
+  /// No description provided for @commissionRulesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قواعد العمولة'**
+  String get commissionRulesTitle;
+
+  /// No description provided for @commissionRulesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد قواعد عمولة سارية'**
+  String get commissionRulesEmpty;
+
+  /// No description provided for @commissionRulesEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا قاعدة سارية تكون العمولة صفرًا. أضف قاعدة لتحديد النسبة.'**
+  String get commissionRulesEmptyHint;
+
+  /// No description provided for @commissionAddRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة قاعدة'**
+  String get commissionAddRule;
+
+  /// No description provided for @commissionCloseRule.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get commissionCloseRule;
+
+  /// No description provided for @commissionScope.
+  ///
+  /// In ar, this message translates to:
+  /// **'النطاق'**
+  String get commissionScope;
+
+  /// No description provided for @commissionScopePlatform.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل المنصة'**
+  String get commissionScopePlatform;
+
+  /// No description provided for @commissionScopeKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع مقدّم الخدمة'**
+  String get commissionScopeKind;
+
+  /// No description provided for @commissionScopeInstitution.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤسسة'**
+  String get commissionScopeInstitution;
+
+  /// No description provided for @commissionScopeProvider.
+  ///
+  /// In ar, this message translates to:
+  /// **'اتفاق خاص'**
+  String get commissionScopeProvider;
+
+  /// No description provided for @commissionProviderKind.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع مقدّم الخدمة'**
+  String get commissionProviderKind;
+
+  /// No description provided for @commissionKindNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممرض'**
+  String get commissionKindNurse;
+
+  /// No description provided for @commissionKindInstitution.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤسسة'**
+  String get commissionKindInstitution;
+
+  /// No description provided for @commissionRatePercent.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسبة %'**
+  String get commissionRatePercent;
+
+  /// No description provided for @commissionRateHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 12.5 — تُحفظ كما تُدخل، بلا نسبة افتراضية'**
+  String get commissionRateHint;
+
+  /// No description provided for @commissionFixedFee.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسم ثابت (بالقروش)'**
+  String get commissionFixedFee;
+
+  /// No description provided for @commissionLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف القاعدة'**
+  String get commissionLabel;
+
+  /// No description provided for @commissionRateInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسبة يجب أن تكون بين 0 و100'**
+  String get commissionRateInvalid;
+
+  /// No description provided for @commissionRuleSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة قاعدة العمولة'**
+  String get commissionRuleSaved;
+
+  /// No description provided for @commissionRuleClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق القاعدة'**
+  String get commissionRuleClosed;
+
+  /// No description provided for @commissionRateValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'النسبة {rate}%'**
+  String commissionRateValue(Object rate);
+
+  /// No description provided for @commissionAdminOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة قواعد العمولة متاحة للمشرف العام فقط'**
+  String get commissionAdminOnly;
 }
 
 class _AppLocalizationsDelegate

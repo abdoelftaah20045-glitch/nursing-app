@@ -18,6 +18,8 @@ import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
 import 'config/app_environment.dart';
 import '../data/repositories/catalog_repository.dart';
+import '../data/repositories/commission_repository.dart';
+import '../data/repositories/supabase_commission_repository.dart';
 import '../data/repositories/matching_repository.dart';
 import '../data/repositories/supabase_matching_repository.dart';
 import '../data/repositories/documents_repository.dart';
@@ -104,4 +106,8 @@ final catalogRepositoryProvider = Provider<CatalogRepository>(
 
 final matchingRepositoryProvider = Provider<MatchingRepository>(
   (ref) => SupabaseMatchingRepository(ref.watch(supabaseClientProvider)),
+);
+
+final commissionRepositoryProvider = Provider<CommissionRepository>(
+  (ref) => SupabaseCommissionRepository(ref.watch(supabaseClientProvider)),
 );

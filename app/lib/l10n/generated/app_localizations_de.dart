@@ -941,4 +941,75 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reasonHasPrice => 'Hat einen Preis';
+
+  @override
+  String get commissionRulesTitle => 'Provisionsregeln';
+
+  @override
+  String get commissionRulesEmpty => 'Keine aktiven Provisionsregeln';
+
+  @override
+  String get commissionRulesEmptyHint =>
+      'Ohne aktive Regel ist die Provision null. Füge eine Regel hinzu, um einen Satz festzulegen.';
+
+  @override
+  String get commissionAddRule => 'Regel hinzufügen';
+
+  @override
+  String get commissionCloseRule => 'Schließen';
+
+  @override
+  String get commissionScope => 'Geltungsbereich';
+
+  @override
+  String get commissionScopePlatform => 'Gesamte Plattform';
+
+  @override
+  String get commissionScopeKind => 'Anbietertyp';
+
+  @override
+  String get commissionScopeInstitution => 'Einrichtung';
+
+  @override
+  String get commissionScopeProvider => 'Sondervereinbarung';
+
+  @override
+  String get commissionProviderKind => 'Anbietertyp';
+
+  @override
+  String get commissionKindNurse => 'Pflegekraft';
+
+  @override
+  String get commissionKindInstitution => 'Einrichtung';
+
+  @override
+  String get commissionRatePercent => 'Satz %';
+
+  @override
+  String get commissionRateHint =>
+      'Beispiel: 12,5 — wird so gespeichert, kein Standardwert';
+
+  @override
+  String get commissionFixedFee => 'Fixgebühr (Minor Units)';
+
+  @override
+  String get commissionLabel => 'Bezeichnung der Regel';
+
+  @override
+  String get commissionRateInvalid => 'Der Satz muss zwischen 0 und 100 liegen';
+
+  @override
+  String get commissionRuleSaved => 'Provisionsregel hinzugefügt';
+
+  @override
+  String get commissionRuleClosed => 'Regel geschlossen';
+
+  @override
+  String commissionRateValue(Object rate) {
+    return 'Satz $rate%';
+  }
+
+  @override
+  String get commissionAdminOnly =>
+      'Provisionsregeln verwaltet nur der Plattform-Admin';
 }

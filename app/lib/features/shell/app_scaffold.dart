@@ -12,11 +12,13 @@ class AppScaffold extends ConsumerWidget {
     required this.title,
     required this.body,
     this.actions,
+    this.floatingActionButton,
   });
 
   final String title;
   final Widget body;
   final List<Widget>? actions;
+  final Widget? floatingActionButton;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,6 +27,7 @@ class AppScaffold extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(title), actions: actions),
+      floatingActionButton: floatingActionButton,
       body: Column(
         children: [
           if (!online)

@@ -163,6 +163,18 @@ class _RoleBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
+        if (role == UserRole.superAdmin) ...[
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.percent_outlined),
+              title: Text(l10n.commissionRulesTitle),
+              subtitle: Text(l10n.commissionRulesEmptyHint),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(Routes.commissionRules),
+            ),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (role == UserRole.agencyStaff || role == UserRole.hospitalStaff) ...[
           const InstitutionEntryCard(),
           const SizedBox(height: 12),
