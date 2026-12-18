@@ -1470,4 +1470,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areaTrackingOff => 'Tracking sharing turned off';
+
+  @override
+  String get adminOverviewTitle => 'Admin panel';
+
+  @override
+  String get adminStatProviders => 'Providers';
+
+  @override
+  String get adminStatPendingVerification => 'Documents awaiting review';
+
+  @override
+  String get adminStatBookings => 'Total bookings';
+
+  @override
+  String get adminStatGmv => 'Booking value';
+
+  @override
+  String get adminStatRevenue => 'Platform revenue';
+
+  @override
+  String get adminStatTickets => 'Open support tickets';
+
+  @override
+  String get adminPendingDocuments => 'Documents awaiting review';
+
+  @override
+  String get adminPendingDocumentsEmpty => 'No documents awaiting review';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminRejectReason => 'Reason for rejection';
+
+  @override
+  String get adminApproveDone => 'Document approved';
+
+  @override
+  String get adminRejectDone => 'Document rejected';
+
+  @override
+  String get adminActionFailed => 'The action could not be completed';
+
+  @override
+  String get documentTypeNationalId => 'National ID';
+
+  @override
+  String get documentTypeNursingLicense => 'Nursing license';
+
+  @override
+  String get documentTypeMedicalReport => 'Medical report';
+
+  @override
+  String get documentTypePrescription => 'Prescription';
+
+  @override
+  String get documentTypeOther => 'Other document';
+
+  @override
+  String get adminCurrencySuffix => 'EGP';
 }

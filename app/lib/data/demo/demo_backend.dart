@@ -31,6 +31,8 @@ import 'fake_storage_repository.dart';
 /// وضع العرض التجريبي: نفس شاشات التطبيق، ببيانات محلية في الذاكرة.
 /// يُستخدم فقط لما إعدادات Supabase مش موجودة، وكل شيء يرجع لحاله بمجرد
 /// ضبط `SUPABASE_URL` و`SUPABASE_ANON_KEY` وقت البناء.
+import 'demo_admin_console_repository.dart';
+
 class DemoBackend {
   DemoBackend._();
 
@@ -39,6 +41,9 @@ class DemoBackend {
   /// حساب العرض الثابت: أي بريد وكلمة مرور يفتحونه.
   static const String userId = 'user-1';
   static const String email = 'demo@nursing.app';
+
+  late final DemoAdminConsoleRepository adminConsole =
+      DemoAdminConsoleRepository();
 
   late final FakeAuthRepository auth = FakeAuthRepository();
   late final FakeProfileRepository profiles = FakeProfileRepository(

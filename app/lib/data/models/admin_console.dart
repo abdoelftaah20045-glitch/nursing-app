@@ -1,0 +1,107 @@
+/// أرقام لوحة الأدمن كما تُقرأ من العرض `admin_platform_stats`.
+/// لا تحمل أي بيانات طبية: مجرد عدادات ومبالغ.
+class AdminOverview {
+  const AdminOverview({
+    required this.providersTotal,
+    required this.providersApproved,
+    required this.providersPending,
+    required this.providersSuspended,
+    required this.institutionsTotal,
+    required this.institutionsPending,
+    required this.documentsPending,
+    required this.bookingsTotal,
+    required this.bookingsCompleted,
+    required this.bookingsEndedEarly,
+    required this.gmvMinor,
+    required this.platformRevenueMinor,
+    required this.ticketsOpen,
+  });
+
+  final int providersTotal;
+  final int providersApproved;
+  final int providersPending;
+  final int providersSuspended;
+  final int institutionsTotal;
+  final int institutionsPending;
+  final int documentsPending;
+  final int bookingsTotal;
+  final int bookingsCompleted;
+  final int bookingsEndedEarly;
+  final int gmvMinor;
+  final int platformRevenueMinor;
+  final int ticketsOpen;
+
+  factory AdminOverview.fromMap(Map<String, dynamic> map) {
+    int asInt(String key) => (map[key] as num?)?.toInt() ?? 0;
+    return AdminOverview(
+      providersTotal: asInt('providers_total'),
+      providersApproved: asInt('providers_approved'),
+      providersPending: asInt('providers_pending'),
+      providersSuspended: asInt('providers_suspended'),
+      institutionsTotal: asInt('institutions_total'),
+      institutionsPending: asInt('institutions_pending'),
+      documentsPending: asInt('documents_pending'),
+      bookingsTotal: asInt('bookings_total'),
+      bookingsCompleted: asInt('bookings_completed'),
+      bookingsEndedEarly: asInt('bookings_ended_early'),
+      gmvMinor: asInt('gmv_minor'),
+      platformRevenueMinor: asInt('platform_revenue_minor'),
+      ticketsOpen: asInt('tickets_open'),
+    );
+  }
+}
+
+/// مستند في قائمة انتظار التوثيق. الملف نفسه لا يُقرأ هنا: الشاشة تطلب
+/// رابطًا موقّعًا قصير العمر عند الحاجة فقط.
+class AdminPendingDocument {
+  const AdminPendingDocument({
+    required this.id,
+    required this.ownerName,
+    required this.documentType,
+    required this.createdAt,
+    this.status = 'pending',
+  });
+
+  final String id;
+  final String ownerName;
+  final String documentType;
+  final DateTime createdAt;
+  final String status;
+
+  factory AdminPendingDocument.fromMap(Map<String, dynamic> map) {
+    final owner = map['owner'];
+    final ownerMap = owner is Map ? Map<String, dynamic>.from(owner) : null;
+    return AdminPendingDocument(
+      id: map['id'] as String,
+      ownerName: (ownerMap?['full_name'] as String?) ?? '—',
+      documentType: (map['document_type'] as String?) ?? 'other',
+      createdAt:
+          DateTime.tryParse((map['created_at'] as String?) ?? '')?.toLocal() ??
+          DateTime.fromMillisecondsSinceEpoch(0),
+      status: (map['status'] as String?) ?? 'pending',
+    );
+  }
+}
+
+/// مقدّم خدمة في قائمة مراجعة الأدمن.
+class AdminProviderRow {
+  const AdminProviderRow({
+    required this.id,
+    required this.displayName,
+    required this.kind,
+    required this.status,
+  });
+
+  final String id;
+  final String displayName;
+  final String kind;
+  final String status;
+
+  factory AdminProviderRow.fromMap(Map<String, dynamic> map) =>
+      AdminProviderRow(
+        id: map['id'] as String,
+        displayName: (map['display_name'] as String?) ?? '—',
+        kind: (map['kind'] as String?) ?? 'nurse',
+        status: (map['status'] as String?) ?? 'draft',
+      );
+}

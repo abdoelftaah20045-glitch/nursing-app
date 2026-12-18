@@ -1,0 +1,111 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nursing_app/core/providers.dart';
+import 'package:nursing_app/data/demo/demo_admin_console_repository.dart';
+import 'package:nursing_app/data/models/admin_console.dart';
+import 'package:nursing_app/features/admin/admin_overview_page.dart';
+import 'package:nursing_app/l10n/generated/app_localizations.dart';
+
+Widget _wrap(Widget child, {Locale locale = const Locale('ar')}) =>
+    ProviderScope(
+      overrides: [
+        adminConsoleRepositoryProvider.overrideWithValue(
+          DemoAdminConsoleRepository(),
+        ),
+      ],
+      child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: child,
+      ),
+    );
+
+void main() {
+  testWidgets('لوحة الأدمن تعرض الأرقام وقائمة انتظار التوثيق', (tester) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminOverviewPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminOverviewPage)),
+    )!;
+
+    expect(find.text(l10n.adminOverviewTitle), findsOneWidget);
+    expect(find.text(l10n.adminPendingDocuments), findsOneWidget);
+    expect(find.text('أمل حسن'), findsOneWidget);
+    expect(find.text('سارة منير'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('قبول مستند يزيله من القائمة ويظهر تأكيد', (tester) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminOverviewPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminOverviewPage)),
+    )!;
+
+    await tester.tap(
+      find.widgetWithText(FilledButton, l10n.adminApprove).first,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.adminApproveDone), findsOneWidget);
+    expect(find.text('أمل حسن'), findsNothing);
+    expect(find.text('سارة منير'), findsOneWidget);
+  });
+
+  testWidgets('الرفض بلا سبب لا يُرسل القرار', (tester) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminOverviewPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminOverviewPage)),
+    )!;
+
+    await tester.tap(
+      find.widgetWithText(OutlinedButton, l10n.adminReject).first,
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.adminRejectReason), findsOneWidget);
+
+    // إغلاق الحوار بلا سبب: المستند يبقى في القائمة.
+    await tester.tap(
+      find.text(
+        MaterialLocalizations.of(
+          tester.element(find.byType(AlertDialog)),
+        ).cancelButtonLabel,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('أمل حسن'), findsOneWidget);
+  });
+
+  test('نسخة العرض ترجع أرقامًا متسقة', () async {
+    final repo = DemoAdminConsoleRepository();
+    final overview = await repo.fetchOverview();
+    expect(overview.providersTotal, 3);
+    expect(overview.providersApproved, 1);
+    expect(overview.documentsPending, 2);
+    final docs = await repo.fetchPendingDocuments();
+    expect(docs.map((d) => d.id), containsAll(<String>['doc-1', 'doc-2']));
+    expect(overview, isA<AdminOverview>());
+  });
+}

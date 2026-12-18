@@ -198,6 +198,16 @@ class _RoleBody extends StatelessWidget {
         if (role == UserRole.superAdmin) ...[
           Card(
             child: ListTile(
+              leading: const Icon(Icons.admin_panel_settings_outlined),
+              title: Text(l10n.adminOverviewTitle),
+              subtitle: Text(l10n.adminPendingDocuments),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(Routes.adminOverview),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
               leading: const Icon(Icons.category_outlined),
               title: Text(l10n.adminCatalogTitle),
               subtitle: Text(l10n.adminAddService),

@@ -2878,6 +2878,132 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إيقاف مشاركة التتبع'**
   String get areaTrackingOff;
+
+  /// No description provided for @adminOverviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة الأدمن'**
+  String get adminOverviewTitle;
+
+  /// No description provided for @adminStatProviders.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدّمو الخدمة'**
+  String get adminStatProviders;
+
+  /// No description provided for @adminStatPendingVerification.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستندات بانتظار التوثيق'**
+  String get adminStatPendingVerification;
+
+  /// No description provided for @adminStatBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي الحجوزات'**
+  String get adminStatBookings;
+
+  /// No description provided for @adminStatGmv.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيمة الحجوزات'**
+  String get adminStatGmv;
+
+  /// No description provided for @adminStatRevenue.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيراد المنصة'**
+  String get adminStatRevenue;
+
+  /// No description provided for @adminStatTickets.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذاكر دعم مفتوحة'**
+  String get adminStatTickets;
+
+  /// No description provided for @adminPendingDocuments.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستندات بانتظار المراجعة'**
+  String get adminPendingDocuments;
+
+  /// No description provided for @adminPendingDocumentsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مستندات بانتظار المراجعة'**
+  String get adminPendingDocumentsEmpty;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول'**
+  String get adminApprove;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get adminReject;
+
+  /// No description provided for @adminRejectReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الرفض'**
+  String get adminRejectReason;
+
+  /// No description provided for @adminApproveDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم قبول المستند'**
+  String get adminApproveDone;
+
+  /// No description provided for @adminRejectDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم رفض المستند'**
+  String get adminRejectDone;
+
+  /// No description provided for @adminActionFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تنفيذ العملية'**
+  String get adminActionFailed;
+
+  /// No description provided for @documentTypeNationalId.
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقة رقم قومي'**
+  String get documentTypeNationalId;
+
+  /// No description provided for @documentTypeNursingLicense.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترخيص تمريض'**
+  String get documentTypeNursingLicense;
+
+  /// No description provided for @documentTypeMedicalReport.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير طبي'**
+  String get documentTypeMedicalReport;
+
+  /// No description provided for @documentTypePrescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'روشتة'**
+  String get documentTypePrescription;
+
+  /// No description provided for @documentTypeOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستند آخر'**
+  String get documentTypeOther;
+
+  /// No description provided for @adminCurrencySuffix.
+  ///
+  /// In ar, this message translates to:
+  /// **'ج.م'**
+  String get adminCurrencySuffix;
 }
 
 class _AppLocalizationsDelegate

@@ -21,10 +21,12 @@ import '../data/demo/demo_public_profile_repository.dart';
 import '../data/repositories/public_profile_repository.dart';
 import '../data/repositories/supabase_public_profile_repository.dart';
 import 'config/app_environment.dart';
+import '../data/repositories/admin_console_repository.dart';
 import '../data/repositories/catalog_admin_repository.dart';
 import '../data/repositories/catalog_repository.dart';
 import '../data/repositories/reviews_repository.dart';
 import '../data/repositories/supabase_reviews_repository.dart';
+import '../data/repositories/supabase_admin_console_repository.dart';
 import '../data/repositories/supabase_catalog_admin_repository.dart';
 import '../data/repositories/commission_repository.dart';
 import '../data/repositories/supabase_commission_repository.dart';
@@ -186,6 +188,12 @@ final reviewsRepositoryProvider = Provider<ReviewsRepository>(
   (ref) => ref.watch(demoModeProvider)
       ? DemoBackend.instance.reviews
       : SupabaseReviewsRepository(ref.watch(supabaseClientProvider)),
+);
+
+final adminConsoleRepositoryProvider = Provider<AdminConsoleRepository>(
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.adminConsole
+      : SupabaseAdminConsoleRepository(ref.watch(supabaseClientProvider)),
 );
 
 final catalogAdminRepositoryProvider = Provider<CatalogAdminRepository>(

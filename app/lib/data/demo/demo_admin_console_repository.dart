@@ -1,0 +1,107 @@
+import '../models/admin_console.dart';
+import '../repositories/admin_console_repository.dart';
+
+/// نسخة العرض: أرقام ومستندات وهمية، وكل قرار يُطبَّق في الذاكرة فقط.
+class DemoAdminConsoleRepository implements AdminConsoleRepository {
+  DemoAdminConsoleRepository();
+
+  final List<AdminPendingDocument> _documents = [
+    AdminPendingDocument(
+      id: 'doc-1',
+      ownerName: 'أمل حسن',
+      documentType: 'nursing_license',
+      createdAt: DateTime.utc(2026, 12, 17, 9, 30),
+    ),
+    AdminPendingDocument(
+      id: 'doc-2',
+      ownerName: 'سارة منير',
+      documentType: 'national_id',
+      createdAt: DateTime.utc(2026, 12, 16, 18, 5),
+    ),
+  ];
+
+  final List<AdminProviderRow> _providers = [
+    const AdminProviderRow(
+      id: 'p1',
+      displayName: 'أمل حسن',
+      kind: 'nurse',
+      status: 'pending_review',
+    ),
+    const AdminProviderRow(
+      id: 'p2',
+      displayName: 'سارة منير',
+      kind: 'nurse',
+      status: 'approved',
+    ),
+    const AdminProviderRow(
+      id: 'p3',
+      displayName: 'هدى فتحي',
+      kind: 'nurse',
+      status: 'suspended',
+    ),
+  ];
+
+  @override
+  Future<AdminOverview> fetchOverview() async => AdminOverview(
+    providersTotal: _providers.length,
+    providersApproved: _providers.where((p) => p.status == 'approved').length,
+    providersPending: _providers
+        .where((p) => p.status == 'pending_review')
+        .length,
+    providersSuspended: _providers.where((p) => p.status == 'suspended').length,
+    institutionsTotal: 4,
+    institutionsPending: 1,
+    documentsPending: _documents.length,
+    bookingsTotal: 128,
+    bookingsCompleted: 96,
+    bookingsEndedEarly: 12,
+    gmvMinor: 128 * 25000,
+    platformRevenueMinor: 128 * 2500,
+    ticketsOpen: 3,
+  );
+
+  @override
+  Future<List<AdminPendingDocument>> fetchPendingDocuments() async =>
+      List.unmodifiable(_documents);
+
+  @override
+  Future<List<AdminProviderRow>> fetchProviders({String? status}) async =>
+      List.unmodifiable(
+        status == null
+            ? _providers
+            : _providers.where((p) => p.status == status),
+      );
+
+  @override
+  Future<void> reviewDocument({
+    required String documentId,
+    required String decision,
+    String? note,
+  }) async {
+    _documents.removeWhere((d) => d.id == documentId);
+  }
+
+  @override
+  Future<void> setProviderStatus({
+    required String providerId,
+    required String status,
+    String? reason,
+  }) async {
+    final index = _providers.indexWhere((p) => p.id == providerId);
+    if (index == -1) return;
+    final current = _providers[index];
+    _providers[index] = AdminProviderRow(
+      id: current.id,
+      displayName: current.displayName,
+      kind: current.kind,
+      status: status,
+    );
+  }
+
+  @override
+  Future<void> setInstitutionStatus({
+    required String institutionId,
+    required String status,
+    String? reason,
+  }) async {}
+}

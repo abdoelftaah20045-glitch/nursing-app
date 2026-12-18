@@ -1459,4 +1459,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get areaTrackingOff => 'تم إيقاف مشاركة التتبع';
+
+  @override
+  String get adminOverviewTitle => 'لوحة الأدمن';
+
+  @override
+  String get adminStatProviders => 'مقدّمو الخدمة';
+
+  @override
+  String get adminStatPendingVerification => 'مستندات بانتظار التوثيق';
+
+  @override
+  String get adminStatBookings => 'إجمالي الحجوزات';
+
+  @override
+  String get adminStatGmv => 'قيمة الحجوزات';
+
+  @override
+  String get adminStatRevenue => 'إيراد المنصة';
+
+  @override
+  String get adminStatTickets => 'تذاكر دعم مفتوحة';
+
+  @override
+  String get adminPendingDocuments => 'مستندات بانتظار المراجعة';
+
+  @override
+  String get adminPendingDocumentsEmpty => 'لا توجد مستندات بانتظار المراجعة';
+
+  @override
+  String get adminApprove => 'قبول';
+
+  @override
+  String get adminReject => 'رفض';
+
+  @override
+  String get adminRejectReason => 'سبب الرفض';
+
+  @override
+  String get adminApproveDone => 'تم قبول المستند';
+
+  @override
+  String get adminRejectDone => 'تم رفض المستند';
+
+  @override
+  String get adminActionFailed => 'تعذّر تنفيذ العملية';
+
+  @override
+  String get documentTypeNationalId => 'بطاقة رقم قومي';
+
+  @override
+  String get documentTypeNursingLicense => 'ترخيص تمريض';
+
+  @override
+  String get documentTypeMedicalReport => 'تقرير طبي';
+
+  @override
+  String get documentTypePrescription => 'روشتة';
+
+  @override
+  String get documentTypeOther => 'مستند آخر';
+
+  @override
+  String get adminCurrencySuffix => 'ج.م';
 }

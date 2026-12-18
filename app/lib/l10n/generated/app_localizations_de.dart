@@ -1485,4 +1485,67 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get areaTrackingOff => 'Tracking-Freigabe deaktiviert';
+
+  @override
+  String get adminOverviewTitle => 'Admin-Panel';
+
+  @override
+  String get adminStatProviders => 'Anbieter';
+
+  @override
+  String get adminStatPendingVerification => 'Dokumente in Prüfung';
+
+  @override
+  String get adminStatBookings => 'Buchungen gesamt';
+
+  @override
+  String get adminStatGmv => 'Buchungswert';
+
+  @override
+  String get adminStatRevenue => 'Plattformumsatz';
+
+  @override
+  String get adminStatTickets => 'Offene Support-Tickets';
+
+  @override
+  String get adminPendingDocuments => 'Dokumente zur Prüfung';
+
+  @override
+  String get adminPendingDocumentsEmpty => 'Keine Dokumente zur Prüfung';
+
+  @override
+  String get adminApprove => 'Genehmigen';
+
+  @override
+  String get adminReject => 'Ablehnen';
+
+  @override
+  String get adminRejectReason => 'Ablehnungsgrund';
+
+  @override
+  String get adminApproveDone => 'Dokument genehmigt';
+
+  @override
+  String get adminRejectDone => 'Dokument abgelehnt';
+
+  @override
+  String get adminActionFailed => 'Aktion fehlgeschlagen';
+
+  @override
+  String get documentTypeNationalId => 'Personalausweis';
+
+  @override
+  String get documentTypeNursingLicense => 'Pflegelizenz';
+
+  @override
+  String get documentTypeMedicalReport => 'Medizinischer Bericht';
+
+  @override
+  String get documentTypePrescription => 'Rezept';
+
+  @override
+  String get documentTypeOther => 'Anderes Dokument';
+
+  @override
+  String get adminCurrencySuffix => 'EGP';
 }
