@@ -179,7 +179,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                                         theme.colorScheme.primaryContainer,
                                     child: Text(
                                       match.displayName.isEmpty
-                                          ? '؟'
+                                          ? '•'
                                           : match.displayName.characters.first,
                                       style: theme.textTheme.titleMedium
                                           ?.copyWith(

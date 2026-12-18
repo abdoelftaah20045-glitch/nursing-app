@@ -106,7 +106,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
             scheduledStart: _start,
             patientAddressLine: _address == null
                 ? null
-                : '${_address!.addressLine}، ${_address!.city}',
+                : '${_address!.addressLine} · ${_address!.city}',
             notes: _notes.text.trim().isEmpty ? null : _notes.text.trim(),
           );
       if (!mounted) return;
@@ -217,7 +217,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
                           ),
                           title: Text(address.label),
                           subtitle: Text(
-                            '${address.addressLine}، ${address.city}',
+                            '${address.addressLine} · ${address.city}',
                           ),
                           onTap: () => setState(() => _address = address),
                         ),
