@@ -425,4 +425,17 @@ void main() {
       await shoot(tester, '${mode}_bookings');
     });
   }
+
+  testWidgets('لقطة شاشة الترحيب', (tester) async {
+    await loadAppFonts();
+    final auth = FakeAuthRepository();
+    addTearDown(auth.dispose);
+    await pumpApp(
+      tester,
+      auth: auth,
+      profiles: patientRepo(),
+      preferences: const {'welcome_seen': false},
+    );
+    await shoot(tester, 'welcome');
+  });
 }
