@@ -436,6 +436,9 @@ void main() {
       profiles: patientRepo(),
       preferences: const {'welcome_seen': false},
     );
+    // مقاس تليفون حقيقي (412×892) حتى تعكس اللقطة شكل الجهاز الفعلي.
+    tester.view.physicalSize = const Size(412, 892);
+    await tester.pumpAndSettle();
     await shoot(tester, 'welcome');
   });
 }

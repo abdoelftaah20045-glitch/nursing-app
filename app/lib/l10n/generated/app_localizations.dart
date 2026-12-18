@@ -3322,6 +3322,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عندي حساب — دخول'**
   String get welcomeHaveAccount;
+
+  /// No description provided for @welcomePointVerifiedDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل ممرض بيتوثّق قبل أول زيارة'**
+  String get welcomePointVerifiedDesc;
+
+  /// No description provided for @welcomePointFastDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختار الخدمة والوقت وأكّد في خطوتين'**
+  String get welcomePointFastDesc;
+
+  /// No description provided for @welcomePointTrackDesc.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرف الممرض وصل إمتى وتتابع الزيارة'**
+  String get welcomePointTrackDesc;
 }
 
 class _AppLocalizationsDelegate

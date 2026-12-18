@@ -1718,4 +1718,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get welcomeHaveAccount => 'J\'ai déjà un compte';
+
+  @override
+  String get welcomePointVerifiedDesc =>
+      'Chaque infirmière est vérifiée avant la première visite';
+
+  @override
+  String get welcomePointFastDesc =>
+      'Choisissez le service et l\'heure, confirmez en deux étapes';
+
+  @override
+  String get welcomePointTrackDesc =>
+      'Voyez quand l\'infirmière arrive et suivez la visite';
 }

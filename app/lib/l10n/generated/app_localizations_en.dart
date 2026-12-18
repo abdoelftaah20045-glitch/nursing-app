@@ -1703,4 +1703,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeHaveAccount => 'I already have an account';
+
+  @override
+  String get welcomePointVerifiedDesc =>
+      'Every nurse is verified before the first visit';
+
+  @override
+  String get welcomePointFastDesc =>
+      'Pick the service and time, confirm in two steps';
+
+  @override
+  String get welcomePointTrackDesc =>
+      'See when the nurse arrives and follow the visit';
 }

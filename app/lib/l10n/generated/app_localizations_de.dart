@@ -1718,4 +1718,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get welcomeHaveAccount => 'Ich habe schon ein Konto';
+
+  @override
+  String get welcomePointVerifiedDesc =>
+      'Jede Pflegekraft wird vor dem ersten Besuch geprüft';
+
+  @override
+  String get welcomePointFastDesc =>
+      'Leistung und Zeit wählen, in zwei Schritten bestätigen';
+
+  @override
+  String get welcomePointTrackDesc => 'Sehen Sie, wann die Pflegekraft kommt';
 }

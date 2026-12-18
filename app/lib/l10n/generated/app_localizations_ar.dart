@@ -1696,4 +1696,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get welcomeHaveAccount => 'عندي حساب — دخول';
+
+  @override
+  String get welcomePointVerifiedDesc => 'كل ممرض بيتوثّق قبل أول زيارة';
+
+  @override
+  String get welcomePointFastDesc => 'اختار الخدمة والوقت وأكّد في خطوتين';
+
+  @override
+  String get welcomePointTrackDesc => 'تعرف الممرض وصل إمتى وتتابع الزيارة';
 }

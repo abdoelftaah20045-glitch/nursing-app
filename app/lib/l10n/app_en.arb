@@ -547,5 +547,8 @@
   "welcomePointFast": "Book in a minute",
   "welcomePointTrack": "Track the visit as it happens",
   "welcomeStart": "Let's start",
-  "welcomeHaveAccount": "I already have an account"
+  "welcomeHaveAccount": "I already have an account",
+  "welcomePointVerifiedDesc": "Every nurse is verified before the first visit",
+  "welcomePointFastDesc": "Pick the service and time, confirm in two steps",
+  "welcomePointTrackDesc": "See when the nurse arrives and follow the visit"
 }

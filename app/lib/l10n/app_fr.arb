@@ -547,5 +547,8 @@
   "welcomePointFast": "Réservez en une minute",
   "welcomePointTrack": "Suivez la visite en temps réel",
   "welcomeStart": "Commençons",
-  "welcomeHaveAccount": "J'ai déjà un compte"
+  "welcomeHaveAccount": "J'ai déjà un compte",
+  "welcomePointVerifiedDesc": "Chaque infirmière est vérifiée avant la première visite",
+  "welcomePointFastDesc": "Choisissez le service et l'heure, confirmez en deux étapes",
+  "welcomePointTrackDesc": "Voyez quand l'infirmière arrive et suivez la visite"
 }

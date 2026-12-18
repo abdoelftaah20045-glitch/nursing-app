@@ -554,5 +554,8 @@
   "welcomePointFast": "احجز في دقيقة",
   "welcomePointTrack": "تابع الزيارة لحظة بلحظة",
   "welcomeStart": "يلا نبدأ",
-  "welcomeHaveAccount": "عندي حساب — دخول"
+  "welcomeHaveAccount": "عندي حساب — دخول",
+  "welcomePointVerifiedDesc": "كل ممرض بيتوثّق قبل أول زيارة",
+  "welcomePointFastDesc": "اختار الخدمة والوقت وأكّد في خطوتين",
+  "welcomePointTrackDesc": "تعرف الممرض وصل إمتى وتتابع الزيارة"
 }

@@ -547,5 +547,8 @@
   "welcomePointFast": "In einer Minute buchen",
   "welcomePointTrack": "Verfolgen Sie den Besuch",
   "welcomeStart": "Loslegen",
-  "welcomeHaveAccount": "Ich habe schon ein Konto"
+  "welcomeHaveAccount": "Ich habe schon ein Konto",
+  "welcomePointVerifiedDesc": "Jede Pflegekraft wird vor dem ersten Besuch geprüft",
+  "welcomePointFastDesc": "Leistung und Zeit wählen, in zwei Schritten bestätigen",
+  "welcomePointTrackDesc": "Sehen Sie, wann die Pflegekraft kommt"
 }
