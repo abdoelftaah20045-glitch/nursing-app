@@ -118,11 +118,19 @@ jobs:
             mkdir -p artifacts/api-${{ matrix.api }}-${{ matrix.slug }}
             adb install -r apk/app-debug.apk
             adb logcat -c || true
-            adb shell monkey -p com.nursingapp.nursing_app -c android.intent.category.LAUNCHER 1
+            adb shell monkey -p com.nursingapp.nursing_app -c android.intent.category.LAUNCHER 1 || true
             sleep 20
             adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/01-after-20-seconds.png
-            adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }}
+            # Monkey نفسه قد يخرج بكود غير صفري لو تطبيق نظام آخر (مثل بحث جوجل) علّق.
+            # الفشل الحقيقي هو انهيار تطبيقنا، وده بنفحصه من pidof ومن الـlogcat.
+            adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }} || echo "monkey exit: $?"
             sleep 5
+            echo "== عملية التطبيق بعد الجولة =="
+            PID=$(adb shell pidof com.nursingapp.nursing_app | tr -d '\r')
+            echo "pid: $PID"
+            if [ -z "$PID" ]; then echo "التطبيق مات بعد جولة الأحداث" >&2; exit 1; fi
+            echo "== آخر ظهور للتطبيق في اللوج =="
+            grep -E "Displayed com.nursingapp.nursing_app|Force finishing.*nursing_app" artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt | tail -5 || true
             adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/02-after-monkey.png
             adb logcat -d -v brief > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt
             awk '/FATAL EXCEPTION/{inb=1;c=0;buf=$0 ORS;mine=0;next} inb{buf=buf $0 ORS;c++;if($0~/Process: com\.nursingapp\.nursing_app/)mine=1;if(c>=12){if(mine){printf "%s",buf;bad=1}inb=0}} END{if(inb&&mine){printf "%s",buf;bad=1}exit(bad?1:0)}' artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/fatal.txt || { echo 'FATAL EXCEPTION during launch:' >&2; cat artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/fatal.txt >&2; exit 1; }
