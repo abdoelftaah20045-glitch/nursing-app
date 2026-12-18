@@ -122,6 +122,42 @@ void main() {
             ),
           ],
         ),
+        matching: FakeMatchingRepository(
+          matches: const [
+            ProviderMatch(
+              providerId: 'p1',
+              displayName: 'ممرضة أمل حسن',
+              headline: 'تمريض منزلي وخبرة ٨ سنوات',
+              priceMinor: 25000,
+              rating: 4.8,
+              reviewsCount: 42,
+              distanceBand: '0-2',
+              isVerified: true,
+              hasAvailability: true,
+            ),
+            ProviderMatch(
+              providerId: 'p3',
+              displayName: 'ممرضة سارة منير',
+              headline: 'حقن ومحاليل',
+              priceMinor: 18000,
+              rating: 4.9,
+              reviewsCount: 63,
+              distanceBand: '0-2',
+              isVerified: true,
+              hasAvailability: true,
+            ),
+            ProviderMatch(
+              providerId: 'p2',
+              displayName: 'ممرض كريم فؤاد',
+              headline: 'رعاية كبار السن',
+              priceMinor: 30000,
+              rating: 4.5,
+              reviewsCount: 18,
+              distanceBand: '2-5',
+              isVerified: true,
+            ),
+          ],
+        ),
         directory: FakeDirectoryRepository(
           institutions: const [
             DirectoryInstitution(
