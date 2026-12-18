@@ -1002,4 +1002,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get commissionAdminOnly =>
       'Commission rules are managed by the platform admin only';
+
+  @override
+  String get directoryTitle => 'Institution directory';
+
+  @override
+  String get directorySearchHint => 'Search by institution name or city';
+
+  @override
+  String get directoryEmpty => 'No approved institutions match';
+
+  @override
+  String get directorySendRequest => 'Request service';
+
+  @override
+  String get directoryRequestTitle => 'Send a service request';
+
+  @override
+  String get directoryRequestNotes => 'Request details';
+
+  @override
+  String get directoryRequestSent => 'Request sent to the institution';
+
+  @override
+  String get directoryMyRequests => 'My institution requests';
+
+  @override
+  String directoryCounts(Object nurses, Object services) {
+    return '$nurses nurses · $services services';
+  }
 }

@@ -329,5 +329,14 @@
   "commissionRuleSaved": "Provisionsregel hinzugefügt",
   "commissionRuleClosed": "Regel geschlossen",
   "commissionRateValue": "Satz {rate}%",
-  "commissionAdminOnly": "Provisionsregeln verwaltet nur der Plattform-Admin"
+  "commissionAdminOnly": "Provisionsregeln verwaltet nur der Plattform-Admin",
+  "directoryTitle": "Einrichtungsverzeichnis",
+  "directorySearchHint": "Nach Name oder Stadt suchen",
+  "directoryEmpty": "Keine passenden freigegebenen Einrichtungen",
+  "directorySendRequest": "Leistung anfragen",
+  "directoryRequestTitle": "Serviceanfrage senden",
+  "directoryRequestNotes": "Details der Anfrage",
+  "directoryRequestSent": "Anfrage an die Einrichtung gesendet",
+  "directoryMyRequests": "Meine Anfragen an Einrichtungen",
+  "directoryCounts": "{nurses} Pflegekräfte · {services} Leistungen"
 }

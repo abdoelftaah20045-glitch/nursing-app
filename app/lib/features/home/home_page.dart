@@ -146,6 +146,16 @@ class _RoleBody extends StatelessWidget {
         ),
         Card(
           child: ListTile(
+            leading: const Icon(Icons.apartment_outlined),
+            title: Text(l10n.directoryTitle),
+            subtitle: Text(l10n.directorySearchHint),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => context.push(Routes.directory),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
             leading: const Icon(Icons.person_search_outlined),
             title: Text(l10n.searchTitle),
             trailing: const Icon(Icons.chevron_left),

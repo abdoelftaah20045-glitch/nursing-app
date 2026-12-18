@@ -329,5 +329,14 @@
   "commissionRuleSaved": "تمت إضافة قاعدة العمولة",
   "commissionRuleClosed": "تم إغلاق القاعدة",
   "commissionRateValue": "النسبة {rate}%",
-  "commissionAdminOnly": "إدارة قواعد العمولة متاحة للمشرف العام فقط"
+  "commissionAdminOnly": "إدارة قواعد العمولة متاحة للمشرف العام فقط",
+  "directoryTitle": "دليل المؤسسات",
+  "directorySearchHint": "ابحث باسم المؤسسة أو المدينة",
+  "directoryEmpty": "لا توجد مؤسسات معتمدة مطابقة",
+  "directorySendRequest": "طلب خدمة",
+  "directoryRequestTitle": "إرسال طلب خدمة",
+  "directoryRequestNotes": "تفاصيل الطلب",
+  "directoryRequestSent": "تم إرسال الطلب إلى المؤسسة",
+  "directoryMyRequests": "طلباتي للمؤسسات",
+  "directoryCounts": "{nurses} ممرض · {services} خدمة"
 }

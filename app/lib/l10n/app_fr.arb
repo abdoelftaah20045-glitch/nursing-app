@@ -329,5 +329,14 @@
   "commissionRuleSaved": "Règle de commission ajoutée",
   "commissionRuleClosed": "Règle clôturée",
   "commissionRateValue": "Taux {rate}%",
-  "commissionAdminOnly": "Les règles de commission sont gérées par l'admin de la plateforme"
+  "commissionAdminOnly": "Les règles de commission sont gérées par l'admin de la plateforme",
+  "directoryTitle": "Annuaire des établissements",
+  "directorySearchHint": "Rechercher par nom ou par ville",
+  "directoryEmpty": "Aucun établissement validé ne correspond",
+  "directorySendRequest": "Demander un service",
+  "directoryRequestTitle": "Envoyer une demande de service",
+  "directoryRequestNotes": "Détails de la demande",
+  "directoryRequestSent": "Demande envoyée à l'établissement",
+  "directoryMyRequests": "Mes demandes aux établissements",
+  "directoryCounts": "{nurses} infirmiers · {services} services"
 }

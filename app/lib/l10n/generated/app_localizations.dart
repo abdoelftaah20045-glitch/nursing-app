@@ -2014,6 +2014,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إدارة قواعد العمولة متاحة للمشرف العام فقط'**
   String get commissionAdminOnly;
+
+  /// No description provided for @directoryTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل المؤسسات'**
+  String get directoryTitle;
+
+  /// No description provided for @directorySearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث باسم المؤسسة أو المدينة'**
+  String get directorySearchHint;
+
+  /// No description provided for @directoryEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مؤسسات معتمدة مطابقة'**
+  String get directoryEmpty;
+
+  /// No description provided for @directorySendRequest.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب خدمة'**
+  String get directorySendRequest;
+
+  /// No description provided for @directoryRequestTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال طلب خدمة'**
+  String get directoryRequestTitle;
+
+  /// No description provided for @directoryRequestNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الطلب'**
+  String get directoryRequestNotes;
+
+  /// No description provided for @directoryRequestSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الطلب إلى المؤسسة'**
+  String get directoryRequestSent;
+
+  /// No description provided for @directoryMyRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي للمؤسسات'**
+  String get directoryMyRequests;
+
+  /// No description provided for @directoryCounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'{nurses} ممرض · {services} خدمة'**
+  String directoryCounts(Object nurses, Object services);
 }
 
 class _AppLocalizationsDelegate

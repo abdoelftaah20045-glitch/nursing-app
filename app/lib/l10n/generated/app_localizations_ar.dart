@@ -996,4 +996,33 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get commissionAdminOnly =>
       'إدارة قواعد العمولة متاحة للمشرف العام فقط';
+
+  @override
+  String get directoryTitle => 'دليل المؤسسات';
+
+  @override
+  String get directorySearchHint => 'ابحث باسم المؤسسة أو المدينة';
+
+  @override
+  String get directoryEmpty => 'لا توجد مؤسسات معتمدة مطابقة';
+
+  @override
+  String get directorySendRequest => 'طلب خدمة';
+
+  @override
+  String get directoryRequestTitle => 'إرسال طلب خدمة';
+
+  @override
+  String get directoryRequestNotes => 'تفاصيل الطلب';
+
+  @override
+  String get directoryRequestSent => 'تم إرسال الطلب إلى المؤسسة';
+
+  @override
+  String get directoryMyRequests => 'طلباتي للمؤسسات';
+
+  @override
+  String directoryCounts(Object nurses, Object services) {
+    return '$nurses ممرض · $services خدمة';
+  }
 }

@@ -329,5 +329,14 @@
   "commissionRuleSaved": "Regla de comisión añadida",
   "commissionRuleClosed": "Regla cerrada",
   "commissionRateValue": "Porcentaje {rate}%",
-  "commissionAdminOnly": "Las reglas de comisión las gestiona solo el admin de la plataforma"
+  "commissionAdminOnly": "Las reglas de comisión las gestiona solo el admin de la plataforma",
+  "directoryTitle": "Directorio de instituciones",
+  "directorySearchHint": "Buscar por nombre o ciudad",
+  "directoryEmpty": "Ninguna institución aprobada coincide",
+  "directorySendRequest": "Solicitar servicio",
+  "directoryRequestTitle": "Enviar una solicitud de servicio",
+  "directoryRequestNotes": "Detalles de la solicitud",
+  "directoryRequestSent": "Solicitud enviada a la institución",
+  "directoryMyRequests": "Mis solicitudes a instituciones",
+  "directoryCounts": "{nurses} enfermeros · {services} servicios"
 }

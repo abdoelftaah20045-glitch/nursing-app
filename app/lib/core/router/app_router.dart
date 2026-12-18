@@ -11,6 +11,7 @@ import '../../features/notifications/notifications_page.dart';
 import '../../features/nurse/nurse_profile_page.dart';
 import '../../features/admin/commission_rules_page.dart';
 import '../../features/catalog/catalog_page.dart';
+import '../../features/directory/institution_directory_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/catalog/service_detail_page.dart';
 import '../../features/institution/institution_bookings_page.dart';
@@ -220,6 +221,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.commissionRules,
         builder: (context, state) => const CommissionRulesPage(),
+      ),
+      GoRoute(
+        path: Routes.directory,
+        builder: (context, state) => const InstitutionDirectoryPage(),
       ),
       GoRoute(
         path: Routes.blocked,

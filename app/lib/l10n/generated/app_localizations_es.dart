@@ -1012,4 +1012,33 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get commissionAdminOnly =>
       'Las reglas de comisión las gestiona solo el admin de la plataforma';
+
+  @override
+  String get directoryTitle => 'Directorio de instituciones';
+
+  @override
+  String get directorySearchHint => 'Buscar por nombre o ciudad';
+
+  @override
+  String get directoryEmpty => 'Ninguna institución aprobada coincide';
+
+  @override
+  String get directorySendRequest => 'Solicitar servicio';
+
+  @override
+  String get directoryRequestTitle => 'Enviar una solicitud de servicio';
+
+  @override
+  String get directoryRequestNotes => 'Detalles de la solicitud';
+
+  @override
+  String get directoryRequestSent => 'Solicitud enviada a la institución';
+
+  @override
+  String get directoryMyRequests => 'Mis solicitudes a instituciones';
+
+  @override
+  String directoryCounts(Object nurses, Object services) {
+    return '$nurses enfermeros · $services servicios';
+  }
 }

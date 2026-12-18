@@ -329,5 +329,14 @@
   "commissionRuleSaved": "Commission rule added",
   "commissionRuleClosed": "Rule closed",
   "commissionRateValue": "Rate {rate}%",
-  "commissionAdminOnly": "Commission rules are managed by the platform admin only"
+  "commissionAdminOnly": "Commission rules are managed by the platform admin only",
+  "directoryTitle": "Institution directory",
+  "directorySearchHint": "Search by institution name or city",
+  "directoryEmpty": "No approved institutions match",
+  "directorySendRequest": "Request service",
+  "directoryRequestTitle": "Send a service request",
+  "directoryRequestNotes": "Request details",
+  "directoryRequestSent": "Request sent to the institution",
+  "directoryMyRequests": "My institution requests",
+  "directoryCounts": "{nurses} nurses · {services} services"
 }

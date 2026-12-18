@@ -1012,4 +1012,33 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get commissionAdminOnly =>
       'Provisionsregeln verwaltet nur der Plattform-Admin';
+
+  @override
+  String get directoryTitle => 'Einrichtungsverzeichnis';
+
+  @override
+  String get directorySearchHint => 'Nach Name oder Stadt suchen';
+
+  @override
+  String get directoryEmpty => 'Keine passenden freigegebenen Einrichtungen';
+
+  @override
+  String get directorySendRequest => 'Leistung anfragen';
+
+  @override
+  String get directoryRequestTitle => 'Serviceanfrage senden';
+
+  @override
+  String get directoryRequestNotes => 'Details der Anfrage';
+
+  @override
+  String get directoryRequestSent => 'Anfrage an die Einrichtung gesendet';
+
+  @override
+  String get directoryMyRequests => 'Meine Anfragen an Einrichtungen';
+
+  @override
+  String directoryCounts(Object nurses, Object services) {
+    return '$nurses Pflegekräfte · $services Leistungen';
+  }
 }

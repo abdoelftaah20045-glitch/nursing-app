@@ -22,7 +22,9 @@ import '../data/repositories/commission_repository.dart';
 import '../data/repositories/supabase_commission_repository.dart';
 import '../data/repositories/matching_repository.dart';
 import '../data/repositories/supabase_matching_repository.dart';
+import '../data/repositories/directory_repository.dart';
 import '../data/repositories/documents_repository.dart';
+import '../data/repositories/supabase_directory_repository.dart';
 import '../data/repositories/supabase_catalog_repository.dart';
 import '../data/repositories/institution_repository.dart';
 import '../data/repositories/supabase_institution_repository.dart';
@@ -110,4 +112,8 @@ final matchingRepositoryProvider = Provider<MatchingRepository>(
 
 final commissionRepositoryProvider = Provider<CommissionRepository>(
   (ref) => SupabaseCommissionRepository(ref.watch(supabaseClientProvider)),
+);
+
+final directoryRepositoryProvider = Provider<DirectoryRepository>(
+  (ref) => SupabaseDirectoryRepository(ref.watch(supabaseClientProvider)),
 );
