@@ -232,4 +232,39 @@ void main() {
     expect(find.text('هدى فتحي ← أمل حسن'), findsOneWidget);
     expect(find.text('منى عبد الرحمن ← أمل حسن'), findsNothing);
   });
+
+  // شاشات الأدمن على مقاسات مختلفة ونص مكبّر: لا overflow.
+  const sizes = <String, Size>{
+    'صغير 5.0"': Size(360, 640),
+    'كبير 6.7"': Size(412, 892),
+    'تابلت 10"': Size(800, 1280),
+  };
+  for (final entry in sizes.entries) {
+    for (final scale in <double>[1.0, 1.3]) {
+      testWidgets('${entry.key} • نص ×$scale — شاشات الأدمن بلا overflow', (
+        tester,
+      ) async {
+        tester.view.physicalSize = entry.value;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        for (final page in <Widget>[
+          const AdminOverviewPage(),
+          const AdminProvidersPage(),
+          const AdminInstitutionsPage(),
+          const AdminTicketsPage(),
+          const AdminBookingsPage(),
+        ]) {
+          await tester.pumpWidget(_wrap(page));
+          await tester.pumpAndSettle();
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${entry.key} ×$scale — ${page.runtimeType}',
+          );
+        }
+      });
+    }
+  }
 }
