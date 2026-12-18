@@ -825,6 +825,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get institutionRequestAssigned => 'Anfrage zugewiesen';
 
   @override
+  String get institutionAssignBooking => 'Buchung zuweisen';
+
+  @override
+  String get institutionAssignBookingIntro =>
+      'Wähle aus deinem Team, wer diese Buchung betreut. Tracking-Punkte und Akte öffnen sich nur für die zugewiesene Person.';
+
+  @override
+  String institutionAssignedTo(Object name) {
+    return 'Zugewiesen an $name';
+  }
+
+  @override
+  String get institutionUnassigned => 'Nicht zugewiesen';
+
+  @override
+  String get institutionAssignSaved => 'Zuweisung gespeichert';
+
+  @override
+  String get institutionSuggestNurse => 'Pflegekraft vorschlagen';
+
+  @override
+  String get institutionSuggestEmpty =>
+      'Derzeit keine passende Pflegekraft für diese Anfrage';
+
+  @override
   String get institutionRequestNew => 'Neu';
 
   @override

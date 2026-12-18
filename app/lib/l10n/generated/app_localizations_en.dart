@@ -816,6 +816,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get institutionRequestAssigned => 'Request assigned';
 
   @override
+  String get institutionAssignBooking => 'Assign booking';
+
+  @override
+  String get institutionAssignBookingIntro =>
+      'Pick who from your team follows this booking. Tracking points and the medical file open only to the assigned staff member.';
+
+  @override
+  String institutionAssignedTo(Object name) {
+    return 'Assigned to $name';
+  }
+
+  @override
+  String get institutionUnassigned => 'Unassigned';
+
+  @override
+  String get institutionAssignSaved => 'Assignment saved';
+
+  @override
+  String get institutionSuggestNurse => 'Suggest a nurse';
+
+  @override
+  String get institutionSuggestEmpty =>
+      'No suitable nurse for this request right now';
+
+  @override
   String get institutionRequestNew => 'New';
 
   @override

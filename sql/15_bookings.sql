@@ -221,6 +221,19 @@ begin
     raise exception 'لا يمكن تعديل أطراف الحجز أو سعره أو نوعه بعد إنشائه' using errcode = '42501';
   end if;
 
+  -- الإسناد لموظف مؤسسة: لازم يكون موظفًا نشطًا في نفس مؤسسة الحجز.
+  if new.assigned_staff_profile_id is distinct from old.assigned_staff_profile_id
+     and new.assigned_staff_profile_id is not null then
+    if not exists (
+      select 1 from public.institution_staff st
+      where st.institution_id = old.institution_id
+        and st.profile_id = new.assigned_staff_profile_id
+        and st.is_active
+    ) then
+      raise exception 'الإسناد يكون لموظف نشط في نفس مؤسسة الحجز' using errcode = '42501';
+    end if;
+  end if;
+
   if new.status = old.status then
     return new;
   end if;

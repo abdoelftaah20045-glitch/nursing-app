@@ -1661,6 +1661,48 @@ abstract class AppLocalizations {
   /// **'تم إسناد الطلب'**
   String get institutionRequestAssigned;
 
+  /// No description provided for @institutionAssignBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد الحجز'**
+  String get institutionAssignBooking;
+
+  /// No description provided for @institutionAssignBookingIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر من طاقم مؤسستك من يتابع هذا الحجز. نقاط التتبع والملف الطبي لا تُفتح إلا للموظف المسند.'**
+  String get institutionAssignBookingIntro;
+
+  /// No description provided for @institutionAssignedTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسند إلى {name}'**
+  String institutionAssignedTo(Object name);
+
+  /// No description provided for @institutionUnassigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير مسند'**
+  String get institutionUnassigned;
+
+  /// No description provided for @institutionAssignSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ الإسناد'**
+  String get institutionAssignSaved;
+
+  /// No description provided for @institutionSuggestNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقترح ممرضًا'**
+  String get institutionSuggestNurse;
+
+  /// No description provided for @institutionSuggestEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ممرض مناسب لهذا الطلب الآن'**
+  String get institutionSuggestEmpty;
+
   /// No description provided for @institutionRequestNew.
   ///
   /// In ar, this message translates to:

@@ -86,4 +86,11 @@ abstract class InstitutionRepository {
 
   /// حجوزات المؤسسة كلها (عبر مقدّم خدمة المؤسسة أو ممرضيها).
   Future<List<BookingSummary>> fetchBookings(String institutionId);
+
+  /// إسناد الحجز لموظف من طاقم المؤسسة، أو إلغاء الإسناد بـ null.
+  /// قاعدة البيانات ترفض أي ملف ليس موظفًا نشطًا في نفس المؤسسة.
+  Future<void> assignBookingStaff({
+    required String bookingId,
+    String? profileId,
+  });
 }

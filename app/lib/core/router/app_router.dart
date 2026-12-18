@@ -15,6 +15,7 @@ import '../../features/catalog/catalog_page.dart';
 import '../../features/directory/institution_directory_page.dart';
 import '../../features/search/search_page.dart';
 import '../../features/catalog/service_detail_page.dart';
+import '../../features/institution/institution_booking_assign_page.dart';
 import '../../features/institution/institution_bookings_page.dart';
 import '../../features/institution/institution_branches_page.dart';
 import '../../features/institution/institution_departments_page.dart';
@@ -207,6 +208,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.institutionBookings,
         builder: (context, state) => const InstitutionBookingsPage(),
+      ),
+      GoRoute(
+        path: Routes.institutionBookingAssign,
+        builder: (context, state) => InstitutionBookingAssignPage(
+          bookingId: state.uri.queryParameters['booking'] ?? '',
+        ),
       ),
       GoRoute(
         path: Routes.catalog,

@@ -312,6 +312,14 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
   @override
   Future<List<BookingSummary>> fetchBookings(String institutionId) async {
     try {
+      const select =
+          'id, booking_number, status, booking_type, price_minor, currency, '
+          'scheduled_start, scheduled_end, assigned_staff_profile_id, '
+          'provider:providers(display_name), '
+          'provider_service:provider_services(service:services(name_ar)), '
+          'assigned_staff:profiles!bookings_assigned_staff_profile_id_fkey(full_name), '
+          'booking_financials(provider_net_minor)';
+
       final providerRows = await _client
           .from('providers')
           .select('id')
@@ -319,20 +327,49 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
       final providerIds = providerRows
           .map((row) => row['id'] as String)
           .toList(growable: false);
-      if (providerIds.isEmpty) return const <BookingSummary>[];
-      final rows = await _client
+
+      // حجوزات مقدّمي خدمة المؤسسة + حجوزات كُتبت باسم المؤسسة نفسها.
+      final byInstitution = await _client
           .from('bookings')
-          .select(
-            'id, booking_number, status, booking_type, price_minor, currency, '
-            'scheduled_start, scheduled_end, provider:providers(display_name), '
-            'provider_service:provider_services(service:services(name_ar)), '
-            'booking_financials(provider_net_minor)',
-          )
-          .inFilter('provider_id', providerIds)
+          .select(select)
+          .eq('institution_id', institutionId)
           .order('created_at', ascending: false);
-      return rows
-          .map((row) => BookingSummary.fromMap(Map<String, dynamic>.from(row)))
-          .toList(growable: false);
+      final byProvider = providerIds.isEmpty
+          ? const <Map<String, dynamic>>[]
+          : await _client
+                .from('bookings')
+                .select(select)
+                .inFilter('provider_id', providerIds)
+                .order('created_at', ascending: false);
+
+      final merged = <String, BookingSummary>{};
+      for (final row in [...byInstitution, ...byProvider]) {
+        final booking = BookingSummary.fromMap(Map<String, dynamic>.from(row));
+        merged[booking.id] = booking;
+      }
+      final bookings = merged.values.toList(growable: false)
+        ..sort((a, b) {
+          final left = a.scheduledStart;
+          final right = b.scheduledStart;
+          if (left == null || right == null) return 0;
+          return right.compareTo(left);
+        });
+      return bookings;
+    } catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  @override
+  Future<void> assignBookingStaff({
+    required String bookingId,
+    String? profileId,
+  }) async {
+    try {
+      await _client
+          .from('bookings')
+          .update({'assigned_staff_profile_id': profileId})
+          .eq('id', bookingId);
     } catch (error) {
       throw _failure(error);
     }

@@ -91,12 +91,19 @@ class _InstitutionBookingsPageState
                     subtitle: Text(
                       [
                         if (booking.providerName != null) booking.providerName!,
+                        if (booking.assignedStaffName != null)
+                          l10n.institutionAssignedTo(booking.assignedStaffName!)
+                        else
+                          l10n.institutionUnassigned,
                         formatMinor(booking.priceMinor, booking.currency),
                       ].join(' — '),
                     ),
                     trailing: Chip(
                       label: Text(bookingStatusText(l10n, booking.status)),
                       visualDensity: VisualDensity.compact,
+                    ),
+                    onTap: () => context.go(
+                      '${Routes.institutionBookingAssign}?booking=${booking.id}',
                     ),
                   ),
                 );

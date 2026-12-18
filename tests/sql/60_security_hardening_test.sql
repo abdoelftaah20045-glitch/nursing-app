@@ -255,4 +255,38 @@ select pg_temp.assert_count(1,
      where distance_band in ('0-2', '2-5')$$,
   'المسافة تُعرض كنطاق تقريبي محسوب على السيرفر');
 
+-- ---------------------------------------------------------------------------
+-- 7) الإسناد: موظف نشط من نفس المؤسسة فقط
+-- ---------------------------------------------------------------------------
+reset role;
+insert into public.institution_staff (institution_id, profile_id, title) values
+  ('f1000000-0000-4000-8000-000000000001', 'f0000000-0000-4000-8000-000000000002', 'منسّقة'),
+  ('f1000000-0000-4000-8000-000000000001', 'f0000000-0000-4000-8000-000000000003', 'موظف')
+on conflict do nothing;
+
+set role authenticated;
+select pg_temp.act_as('f0000000-0000-4000-8000-000000000002');
+
+update public.bookings
+   set assigned_staff_profile_id = 'f0000000-0000-4000-8000-000000000003'
+ where id = 'f4000000-0000-4000-8000-000000000001';
+
+select pg_temp.assert_count(1,
+  $$select count(*) from public.bookings
+     where id = 'f4000000-0000-4000-8000-000000000001'
+       and assigned_staff_profile_id = 'f0000000-0000-4000-8000-000000000003'$$,
+  'موظف المؤسسة يسند الحجز لزميل نشط في نفس المؤسسة');
+
+select pg_temp.expect_error(
+  $$update public.bookings
+       set assigned_staff_profile_id = 'f0000000-0000-4000-8000-000000000004'
+     where id = 'f4000000-0000-4000-8000-000000000001'$$,
+  'الإسناد لملف ليس من طاقم المؤسسة');
+
+select pg_temp.assert_count(1,
+  $$select count(*) from public.bookings
+     where id = 'f4000000-0000-4000-8000-000000000001'
+       and assigned_staff_profile_id = 'f0000000-0000-4000-8000-000000000003'$$,
+  'الإسناد المرفوض لم يغيّر الصف');
+
 select 'SECURITY HARDENING TESTS PASSED' as result;

@@ -8,6 +8,7 @@ class FakeMatchingRepository implements MatchingRepository {
   final List<ProviderMatch> matches;
   String? lastSort;
   String? lastServiceId;
+  String? lastRequestId;
   bool fail = false;
 
   @override
@@ -42,5 +43,15 @@ class FakeMatchingRepository implements MatchingRepository {
       filtered.sort((a, b) => b.rating.compareTo(a.rating));
     }
     return List<ProviderMatch>.unmodifiable(filtered);
+  }
+
+  @override
+  Future<List<ProviderMatch>> suggestForRequest(
+    String requestId, {
+    int limit = 10,
+  }) async {
+    if (fail) throw const MatchingFailure();
+    lastRequestId = requestId;
+    return List<ProviderMatch>.unmodifiable(matches.take(limit));
   }
 }

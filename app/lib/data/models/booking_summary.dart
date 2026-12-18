@@ -12,6 +12,8 @@ class BookingSummary {
     this.providerName,
     this.serviceName,
     this.providerNetMinor,
+    this.assignedStaffProfileId,
+    this.assignedStaffName,
   });
 
   final String id;
@@ -27,6 +29,29 @@ class BookingSummary {
 
   /// صافي مستحق مقدّم الخدمة كما حُفظ في اللقطة المالية.
   final int? providerNetMinor;
+
+  /// موظف المؤسسة المسند إليه متابعة الحجز (يحدده موظف المؤسسة).
+  final String? assignedStaffProfileId;
+  final String? assignedStaffName;
+
+  BookingSummary copyWith({
+    String? assignedStaffProfileId,
+    String? assignedStaffName,
+  }) => BookingSummary(
+    id: id,
+    bookingNumber: bookingNumber,
+    status: status,
+    bookingType: bookingType,
+    priceMinor: priceMinor,
+    currency: currency,
+    scheduledStart: scheduledStart,
+    scheduledEnd: scheduledEnd,
+    providerName: providerName,
+    serviceName: serviceName,
+    providerNetMinor: providerNetMinor,
+    assignedStaffProfileId: assignedStaffProfileId ?? this.assignedStaffProfileId,
+    assignedStaffName: assignedStaffName ?? this.assignedStaffName,
+  );
 
   bool get isActive =>
       const {'requested', 'confirmed', 'in_progress'}.contains(status);
@@ -48,6 +73,7 @@ class BookingSummary {
     final provider = map['provider'];
     final providerService = map['provider_service'];
     final service = providerService is Map ? providerService['service'] : null;
+    final assignedStaff = map['assigned_staff'];
 
     return BookingSummary(
       id: map['id'] as String,
@@ -66,6 +92,10 @@ class BookingSummary {
           ? provider['display_name'] as String?
           : null,
       providerNetMinor: _netFromFinancials(map['booking_financials']),
+      assignedStaffProfileId: map['assigned_staff_profile_id'] as String?,
+      assignedStaffName: assignedStaff is Map
+          ? assignedStaff['full_name'] as String?
+          : null,
       serviceName: service is Map
           ? (service['name_ar'] as String?) ?? (service['name_en'] as String?)
           : null,

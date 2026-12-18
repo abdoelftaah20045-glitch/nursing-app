@@ -810,6 +810,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get institutionRequestAssigned => 'تم إسناد الطلب';
 
   @override
+  String get institutionAssignBooking => 'إسناد الحجز';
+
+  @override
+  String get institutionAssignBookingIntro =>
+      'اختر من طاقم مؤسستك من يتابع هذا الحجز. نقاط التتبع والملف الطبي لا تُفتح إلا للموظف المسند.';
+
+  @override
+  String institutionAssignedTo(Object name) {
+    return 'مسند إلى $name';
+  }
+
+  @override
+  String get institutionUnassigned => 'غير مسند';
+
+  @override
+  String get institutionAssignSaved => 'تم حفظ الإسناد';
+
+  @override
+  String get institutionSuggestNurse => 'اقترح ممرضًا';
+
+  @override
+  String get institutionSuggestEmpty => 'لا يوجد ممرض مناسب لهذا الطلب الآن';
+
+  @override
   String get institutionRequestNew => 'جديد';
 
   @override

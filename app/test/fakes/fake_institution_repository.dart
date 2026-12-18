@@ -11,12 +11,12 @@ class FakeInstitutionRepository implements InstitutionRepository {
     List<InstitutionNurse>? nurses,
     List<ServiceRequestItem>? requests,
     List<BookingSummary>? bookings,
-  }) : branches = branches ?? <InstitutionBranch>[],
-       staff = staff ?? <InstitutionStaffMember>[],
-       shifts = shifts ?? <InstitutionShift>[],
-       nurses = nurses ?? <InstitutionNurse>[],
-       requests = requests ?? <ServiceRequestItem>[],
-       bookings = bookings ?? <BookingSummary>[];
+  }) : branches = List<InstitutionBranch>.of(branches ?? const []),
+       staff = List<InstitutionStaffMember>.of(staff ?? const []),
+       shifts = List<InstitutionShift>.of(shifts ?? const []),
+       nurses = List<InstitutionNurse>.of(nurses ?? const []),
+       requests = List<ServiceRequestItem>.of(requests ?? const []),
+       bookings = List<BookingSummary>.of(bookings ?? const []);
 
   Institution? institution;
   final List<InstitutionBranch> branches;
@@ -26,6 +26,8 @@ class FakeInstitutionRepository implements InstitutionRepository {
   final List<ServiceRequestItem> requests;
   final List<BookingSummary> bookings;
   final List<Map<String, String>> registrations = <Map<String, String>>[];
+  final List<({String bookingId, String? profileId})> assignments =
+      <({String bookingId, String? profileId})>[];
   bool fail = false;
 
   @override
@@ -224,5 +226,23 @@ class FakeInstitutionRepository implements InstitutionRepository {
   Future<List<BookingSummary>> fetchBookings(String institutionId) async {
     if (fail) throw const InstitutionFailure();
     return List<BookingSummary>.unmodifiable(bookings);
+  }
+
+  @override
+  Future<void> assignBookingStaff({
+    required String bookingId,
+    String? profileId,
+  }) async {
+    if (fail) throw const InstitutionFailure();
+    assignments.add((bookingId: bookingId, profileId: profileId));
+    final index = bookings.indexWhere((booking) => booking.id == bookingId);
+    if (index == -1) return;
+    final member = staff
+        .where((item) => item.profileId == profileId)
+        .firstOrNull;
+    bookings[index] = bookings[index].copyWith(
+      assignedStaffProfileId: profileId,
+      assignedStaffName: member?.fullName,
+    );
   }
 }

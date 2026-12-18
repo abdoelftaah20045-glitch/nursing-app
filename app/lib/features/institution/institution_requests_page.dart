@@ -7,9 +7,15 @@ import '../../core/router/routes.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/institution.dart';
 import '../../data/repositories/institution_repository.dart';
+import '../../data/repositories/matching_repository.dart';
+import '../../data/models/provider_match.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../bookings/bookings_page.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
+
+/// علامة داخلية لخيار «إسناد يدوي» في نافذة الاقتراحات.
+const String _manualMarker = '__manual__';
 
 /// طلبات الخدمة الواردة للمؤسسة، وإسناد كل طلب إلى ممرض.
 class InstitutionRequestsPage extends ConsumerStatefulWidget {
@@ -92,7 +98,11 @@ class _InstitutionRequestsPageState
       ),
     );
     if (providerId == null) return;
+    await _doAssign(request, providerId);
+  }
 
+  Future<void> _doAssign(ServiceRequestItem request, String providerId) async {
+    final l10n = AppLocalizations.of(context);
     try {
       await ref
           .read(institutionRepositoryProvider)
@@ -110,6 +120,76 @@ class _InstitutionRequestsPageState
         ).showSnackBar(SnackBar(content: Text(l10n.errorUnexpected)));
       }
     }
+  }
+
+  /// المطابقة التلقائية: قاعدة البيانات ترتّب ممرضي المؤسسة المناسبين للطلب،
+  /// والموظف يختار من الترتيب. الاقتراح لا يُسند شيئًا بنفسه.
+  Future<void> _suggest(
+    ServiceRequestItem request,
+    List<InstitutionNurse> nurses,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    List<ProviderMatch> matches;
+    try {
+      matches = await ref
+          .read(matchingRepositoryProvider)
+          .suggestForRequest(request.id);
+    } on MatchingFailure {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.errorUnexpected)));
+      return;
+    }
+    if (!mounted) return;
+    if (matches.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.institutionSuggestEmpty)));
+      return;
+    }
+
+    final providerId = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(l10n.institutionSuggestNurse),
+        children: [
+          for (final match in matches)
+            SimpleDialogOption(
+              onPressed: () => Navigator.of(context).pop(match.providerId),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(match.displayName),
+                  const SizedBox(height: 2),
+                  Text(
+                    [
+                      if (match.priceMinor != null)
+                        formatMinor(match.priceMinor!, match.currency),
+                      if (match.distanceBand != null)
+                        l10n.searchDistanceBand(match.distanceBand!),
+                      if (match.rating > 0) match.rating.toStringAsFixed(1),
+                    ].join(' — '),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          const Divider(),
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(context).pop(_manualMarker),
+            child: Text(l10n.institutionAssignNurse),
+          ),
+        ],
+      ),
+    );
+    if (providerId == null) return;
+    if (providerId == _manualMarker) {
+      await _assign(request, nurses);
+      return;
+    }
+    await _doAssign(request, providerId);
   }
 
   String _statusLabel(AppLocalizations l10n, String status) => switch (status) {
@@ -192,10 +272,21 @@ class _InstitutionRequestsPageState
                           ].join(' — '),
                         ),
                         trailing: request.status == 'new'
-                            ? TextButton(
-                                onPressed: () =>
-                                    _assign(request, bundle.nurses),
-                                child: Text(l10n.institutionAssignNurse),
+                            ? Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  IconButton(
+                                    tooltip: l10n.institutionSuggestNurse,
+                                    icon: const Icon(Icons.auto_awesome),
+                                    onPressed: () =>
+                                        _suggest(request, bundle.nurses),
+                                  ),
+                                  TextButton(
+                                    onPressed: () =>
+                                        _assign(request, bundle.nurses),
+                                    child: Text(l10n.institutionAssignNurse),
+                                  ),
+                                ],
                               )
                             : Text(
                                 _statusLabel(l10n, request.status),

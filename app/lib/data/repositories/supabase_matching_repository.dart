@@ -45,4 +45,25 @@ class SupabaseMatchingRepository implements MatchingRepository {
       throw MatchingFailure(detail: error.toString());
     }
   }
+
+  @override
+  Future<List<ProviderMatch>> suggestForRequest(
+    String requestId, {
+    int limit = 10,
+  }) async {
+    try {
+      final rows = await _client.rpc(
+        'suggest_nurses_for_request',
+        params: {'p_request_id': requestId, 'p_limit': limit},
+      );
+      return (rows as List)
+          .map(
+            (row) =>
+                ProviderMatch.fromMap(Map<String, dynamic>.from(row as Map)),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw MatchingFailure(detail: error.toString());
+    }
+  }
 }

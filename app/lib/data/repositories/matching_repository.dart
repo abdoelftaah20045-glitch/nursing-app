@@ -22,4 +22,11 @@ abstract class MatchingRepository {
     String sort = 'best',
     int limit = 30,
   });
+
+  /// ترتيب ممرضي المؤسسة المناسبين لطلب خدمة (اقتراح فقط، لا إسناد تلقائي).
+  /// كل الحساب في قاعدة البيانات: اعتماد وتوفر وتقييم ونطاق مسافة تقريبي.
+  Future<List<ProviderMatch>> suggestForRequest(
+    String requestId, {
+    int limit = 10,
+  });
 }
