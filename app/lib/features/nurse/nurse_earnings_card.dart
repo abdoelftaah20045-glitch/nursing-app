@@ -92,9 +92,10 @@ class _NurseEarningsCardState extends ConsumerState<NurseEarningsCard> {
                 const SizedBox(height: 8),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton(
-                    onPressed: () => context.go(Routes.bookings),
-                    child: Text(l10n.bookingsTitle),
+                  child: TextButton.icon(
+                    onPressed: () => context.push(Routes.nurseEarnings),
+                    icon: const Icon(Icons.receipt_long_outlined),
+                    label: Text(l10n.earningsTitle),
                   ),
                 ),
               ],
