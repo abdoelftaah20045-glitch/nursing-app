@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- اسم التطبيق كما يظهر على الجهاز. يُحدَّث من scripts/rename_brand.sh -->
+<resources>
+    <string name="app_name">خدمات التمريض</string>
+</resources>

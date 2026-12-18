@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/config/branding.dart';
 import '../../core/widgets/state_views.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -15,6 +16,13 @@ class SplashPage extends StatelessWidget {
         child: Column(
           children: [
             const Spacer(),
+            Image.asset(
+              Branding.logoAsset,
+              width: 96,
+              height: 96,
+              semanticLabel: l10n.appTitle,
+            ),
+            const SizedBox(height: 16),
             Text(
               l10n.appTitle,
               style: Theme.of(context).textTheme.headlineSmall,

@@ -25,11 +25,24 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    - assets/branding/
   fonts:
     - family: NotoSansArabic
       fonts:
         - asset: assets/fonts/NotoSansArabic.ttf
+
+# أيقونة التطبيق: صورة واحدة في assets/branding/logo.png تولّد كل المقاسات.
+# تُشغَّل بعد استبدال الصورة: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/branding/logo.png
+  adaptive_icon_background: "#0B4F9E"
+  adaptive_icon_foreground: assets/branding/logo.png
+  remove_alpha_ios: true
