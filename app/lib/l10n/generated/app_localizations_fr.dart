@@ -42,6 +42,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authSignInTitle => 'Connexion';
 
   @override
+  String get authTagline => 'Des soins infirmiers de confiance à domicile';
+
+  @override
+  String get authTermsNote =>
+      'En continuant, tu acceptes les conditions d\'utilisation et la politique de confidentialité.';
+
+  @override
   String get authSignInSubtitle => 'Avec votre e-mail et votre mot de passe';
 
   @override

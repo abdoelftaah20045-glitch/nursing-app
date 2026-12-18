@@ -14,6 +14,8 @@
   "commonOffline": "Keine Internetverbindung",
   "commonOfflineAction": "Prüfe die Verbindung und versuche es erneut",
   "authSignInTitle": "Anmelden",
+  "authTagline": "Vertrauensvolle Pflege zu Hause",
+  "authTermsNote": "Wenn du fortfährst, stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.",
   "authSignInSubtitle": "Mit E-Mail und Passwort",
   "authEmailLabel": "E-Mail",
   "authPasswordLabel": "Passwort",

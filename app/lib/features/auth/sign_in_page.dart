@@ -69,81 +69,106 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                        child: Icon(
-                          Icons.health_and_safety_rounded,
-                          size: 34,
-                          color: theme.colorScheme.onPrimaryContainer,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(l10n.appTitle, style: theme.textTheme.headlineSmall),
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.authSignInTitle,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.authSignInSubtitle,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                    // مساحة الهوية: درع كبير + اسم التطبيق + سطر تعريفي.
+                    Center(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 88,
+                            height: 88,
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primaryContainer,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.health_and_safety_rounded,
+                              size: 46,
+                              color: theme.colorScheme.onPrimaryContainer,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            l10n.appTitle,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontSize: 22,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.authTagline,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(height: 24),
-                    TextFormField(
-                      controller: _email,
-                      keyboardType: TextInputType.emailAddress,
-                      autofillHints: const [AutofillHints.email],
-                      textInputAction: TextInputAction.next,
-                      decoration: InputDecoration(
-                        labelText: l10n.authEmailLabel,
+                    // الحقول كلها في كارت أبيض واحد.
+                    Card(
+                      elevation: 0,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              l10n.authSignInTitle,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 16),
+                            TextFormField(
+                              controller: _email,
+                              keyboardType: TextInputType.emailAddress,
+                              autofillHints: const [AutofillHints.email],
+                              textInputAction: TextInputAction.next,
+                              decoration: InputDecoration(
+                                labelText: l10n.authEmailLabel,
+                              ),
+                              validator: (value) =>
+                                  fieldError(l10n, validateEmail(value)),
+                            ),
+                            const SizedBox(height: 14),
+                            TextFormField(
+                              controller: _password,
+                              obscureText: true,
+                              autofillHints: const [AutofillHints.password],
+                              textInputAction: TextInputAction.done,
+                              onFieldSubmitted: (_) => _submit(),
+                              decoration: InputDecoration(
+                                labelText: l10n.authPasswordLabel,
+                                helperText: l10n.authPasswordMinHint,
+                              ),
+                              validator: (value) =>
+                                  fieldError(l10n, validatePassword(value)),
+                            ),
+                            if (_failure != null) ...[
+                              const SizedBox(height: 14),
+                              Text(
+                                authFailureText(l10n, _failure!),
+                                style: TextStyle(
+                                  color: theme.colorScheme.error,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 18),
+                            FilledButton(
+                              onPressed: _busy ? null : _submit,
+                              child: _busy
+                                  ? const SizedBox(
+                                      height: 22,
+                                      width: 22,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                      ),
+                                    )
+                                  : Text(l10n.authSignInAction),
+                            ),
+                          ],
+                        ),
                       ),
-                      validator: (value) =>
-                          fieldError(l10n, validateEmail(value)),
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      controller: _password,
-                      obscureText: true,
-                      autofillHints: const [AutofillHints.password],
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _submit(),
-                      decoration: InputDecoration(
-                        labelText: l10n.authPasswordLabel,
-                        helperText: l10n.authPasswordMinHint,
-                      ),
-                      validator: (value) =>
-                          fieldError(l10n, validatePassword(value)),
-                    ),
-                    if (_failure != null) ...[
-                      const SizedBox(height: 16),
-                      Text(
-                        authFailureText(l10n, _failure!),
-                        style: TextStyle(color: theme.colorScheme.error),
-                      ),
-                    ],
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: _busy ? null : _submit,
-                      child: _busy
-                          ? const SizedBox(
-                              height: 22,
-                              width: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(l10n.authSignInAction),
                     ),
                     const SizedBox(height: 12),
                     TextButton(
@@ -152,10 +177,18 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                           : () => context.go(Routes.forgotPassword),
                       child: Text(l10n.authForgotPasswordLink),
                     ),
-                    const Divider(height: 32),
+                    const Divider(height: 28),
                     TextButton(
                       onPressed: _busy ? null : () => context.go(Routes.signUp),
                       child: Text(l10n.authSignUpLink),
+                    ),
+                    const SizedBox(height: 24),
+                    Text(
+                      l10n.authTermsNote,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
                 ),

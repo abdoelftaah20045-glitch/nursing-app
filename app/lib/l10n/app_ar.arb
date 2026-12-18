@@ -14,6 +14,8 @@
   "commonOffline": "لا يوجد اتصال بالإنترنت",
   "commonOfflineAction": "تحقق من الاتصال وأعد المحاولة",
   "authSignInTitle": "تسجيل الدخول",
+  "authTagline": "رعاية تمريض موثوقة في بيتك",
+  "authTermsNote": "بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.",
   "authSignInSubtitle": "بالبريد الإلكتروني وكلمة المرور",
   "authEmailLabel": "البريد الإلكتروني",
   "authPasswordLabel": "كلمة المرور",

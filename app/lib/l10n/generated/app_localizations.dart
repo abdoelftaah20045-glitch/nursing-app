@@ -167,6 +167,18 @@ abstract class AppLocalizations {
   /// **'تسجيل الدخول'**
   String get authSignInTitle;
 
+  /// No description provided for @authTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'رعاية تمريض موثوقة في بيتك'**
+  String get authTagline;
+
+  /// No description provided for @authTermsNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.'**
+  String get authTermsNote;
+
   /// No description provided for @authSignInSubtitle.
   ///
   /// In ar, this message translates to:

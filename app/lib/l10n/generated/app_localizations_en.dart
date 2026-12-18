@@ -42,6 +42,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authSignInTitle => 'Sign in';
 
   @override
+  String get authTagline => 'Trusted nursing care at home';
+
+  @override
+  String get authTermsNote =>
+      'By continuing you agree to the terms of use and privacy policy.';
+
+  @override
   String get authSignInSubtitle => 'With your email and password';
 
   @override

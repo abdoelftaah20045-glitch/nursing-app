@@ -14,6 +14,8 @@
   "commonOffline": "Pas de connexion Internet",
   "commonOfflineAction": "Vérifiez votre connexion et réessayez",
   "authSignInTitle": "Connexion",
+  "authTagline": "Des soins infirmiers de confiance à domicile",
+  "authTermsNote": "En continuant, tu acceptes les conditions d'utilisation et la politique de confidentialité.",
   "authSignInSubtitle": "Avec votre e-mail et votre mot de passe",
   "authEmailLabel": "E-mail",
   "authPasswordLabel": "Mot de passe",

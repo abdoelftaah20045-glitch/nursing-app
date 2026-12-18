@@ -42,6 +42,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authSignInTitle => 'تسجيل الدخول';
 
   @override
+  String get authTagline => 'رعاية تمريض موثوقة في بيتك';
+
+  @override
+  String get authTermsNote =>
+      'بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.';
+
+  @override
   String get authSignInSubtitle => 'بالبريد الإلكتروني وكلمة المرور';
 
   @override

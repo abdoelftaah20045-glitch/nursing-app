@@ -43,6 +43,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authSignInTitle => 'Anmelden';
 
   @override
+  String get authTagline => 'Vertrauensvolle Pflege zu Hause';
+
+  @override
+  String get authTermsNote =>
+      'Wenn du fortfährst, stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.';
+
+  @override
   String get authSignInSubtitle => 'Mit E-Mail und Passwort';
 
   @override
