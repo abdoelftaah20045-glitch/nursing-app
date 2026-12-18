@@ -1174,6 +1174,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get bookingCreateTime => 'Zeit';
 
   @override
+  String get bookingCreateSlotsHint =>
+      'Freie Zeiten der Pflegekraft — wähle eine oder eine andere Zeit';
+
+  @override
   String get bookingCreateAddress => 'Adresse';
 
   @override

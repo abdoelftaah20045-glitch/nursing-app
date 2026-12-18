@@ -377,6 +377,7 @@
   "bookingCreateTitle": "حجز زيارة",
   "bookingCreateService": "الخدمة",
   "bookingCreateTime": "الموعد",
+  "bookingCreateSlotsHint": "المواعيد المتاحة عند الممرض — اختار واحد أو حدد وقت تاني",
   "bookingCreateAddress": "العنوان",
   "bookingCreateNotes": "ملاحظات للممرض (اختياري)",
   "bookingCreateSubmit": "إرسال طلب الحجز",

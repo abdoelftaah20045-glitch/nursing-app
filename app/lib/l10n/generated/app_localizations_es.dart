@@ -1174,6 +1174,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bookingCreateTime => 'Hora';
 
   @override
+  String get bookingCreateSlotsHint =>
+      'Horarios disponibles del enfermero: elige uno u otro horario';
+
+  @override
   String get bookingCreateAddress => 'Dirección';
 
   @override

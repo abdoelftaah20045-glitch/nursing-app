@@ -1174,6 +1174,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get bookingCreateTime => 'Heure';
 
   @override
+  String get bookingCreateSlotsHint =>
+      'Créneaux de l\'infirmier — choisis-en un ou un autre horaire';
+
+  @override
   String get bookingCreateAddress => 'Adresse';
 
   @override

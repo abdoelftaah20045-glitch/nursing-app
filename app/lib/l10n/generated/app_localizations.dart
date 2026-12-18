@@ -2297,6 +2297,12 @@ abstract class AppLocalizations {
   /// **'الموعد'**
   String get bookingCreateTime;
 
+  /// No description provided for @bookingCreateSlotsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد المتاحة عند الممرض — اختار واحد أو حدد وقت تاني'**
+  String get bookingCreateSlotsHint;
+
   /// No description provided for @bookingCreateAddress.
   ///
   /// In ar, this message translates to:

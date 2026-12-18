@@ -377,6 +377,7 @@
   "bookingCreateTitle": "Réserver une visite",
   "bookingCreateService": "Service",
   "bookingCreateTime": "Heure",
+  "bookingCreateSlotsHint": "Créneaux de l'infirmier — choisis-en un ou un autre horaire",
   "bookingCreateAddress": "Adresse",
   "bookingCreateNotes": "Remarques pour l'infirmier (facultatif)",
   "bookingCreateSubmit": "Envoyer la demande",

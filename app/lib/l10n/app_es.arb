@@ -377,6 +377,7 @@
   "bookingCreateTitle": "Reservar una visita",
   "bookingCreateService": "Servicio",
   "bookingCreateTime": "Hora",
+  "bookingCreateSlotsHint": "Horarios disponibles del enfermero: elige uno u otro horario",
   "bookingCreateAddress": "Dirección",
   "bookingCreateNotes": "Notas para el enfermero (opcional)",
   "bookingCreateSubmit": "Enviar solicitud de reserva",

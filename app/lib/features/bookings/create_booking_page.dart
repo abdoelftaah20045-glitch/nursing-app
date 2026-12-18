@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/state_views.dart';
+import '../../data/models/availability_rule.dart';
 import '../../data/models/patient_address.dart';
 import '../../data/models/provider_service_offer.dart';
 import '../../data/repositories/bookings_repository.dart';
@@ -24,7 +25,13 @@ class CreateBookingPage extends ConsumerStatefulWidget {
 }
 
 class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
-  Future<({List<ProviderServiceOffer> offers, List<PatientAddress> addresses})>?
+  Future<
+    ({
+      List<ProviderServiceOffer> offers,
+      List<PatientAddress> addresses,
+      List<AvailabilityRule> availability,
+    })
+  >?
   _future;
 
   ProviderServiceOffer? _offer;
@@ -49,17 +56,57 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
     final userId = ref.read(sessionProvider).value?.session?.userId;
     final matching = ref.read(matchingRepositoryProvider);
     final patients = ref.read(patientRepositoryProvider);
+    final nurses = ref.read(nurseRepositoryProvider);
     setState(() {
       _future = () async {
         final offers = await matching.fetchProviderServices(widget.providerId);
         final addresses = userId == null
             ? const <PatientAddress>[]
             : await patients.fetchAddresses(userId);
+        List<AvailabilityRule> availability;
+        try {
+          availability = await nurses.fetchAvailability(widget.providerId);
+        } on Exception {
+          availability = const <AvailabilityRule>[];
+        }
         _offer ??= offers.isEmpty ? null : offers.first;
         _address ??= addresses.isEmpty ? null : addresses.first;
-        return (offers: offers, addresses: addresses);
+        return (
+          offers: offers,
+          addresses: addresses,
+          availability: availability,
+        );
       }();
     });
+  }
+
+  /// مواعيد متاحة من جدول إتاحة الممرض: الأيام القادمة اللي فيها وردية.
+  List<DateTime> _slots(List<AvailabilityRule> rules) {
+    if (rules.isEmpty) return const <DateTime>[];
+    final now = DateTime.now();
+    final slots = <DateTime>[];
+    for (var day = 0; day < 14 && slots.length < 9; day++) {
+      final date = DateTime(
+        now.year,
+        now.month,
+        now.day,
+      ).add(Duration(days: day));
+      final weekday = date.weekday % 7; // 0 = الأحد، نفس ترتيب القاعدة.
+      final dayRules = rules.where(
+        (rule) => rule.isActive && rule.weekday == weekday,
+      );
+      for (final rule in dayRules) {
+        for (
+          var minutes = rule.startMinutes;
+          minutes + 45 <= rule.endMinutes && slots.length < 9;
+          minutes += 90
+        ) {
+          final slot = date.add(Duration(minutes: minutes));
+          if (slot.isAfter(now.add(const Duration(hours: 1)))) slots.add(slot);
+        }
+      }
+    }
+    return slots;
   }
 
   String _dateLabel(DateTime value) =>
@@ -142,6 +189,7 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
             ({
               List<ProviderServiceOffer> offers,
               List<PatientAddress> addresses,
+              List<AvailabilityRule> availability,
             })
           >(
             future: _future,
@@ -194,6 +242,32 @@ class _CreateBookingPageState extends ConsumerState<CreateBookingPage> {
                       style: theme.textTheme.labelLarge,
                     ),
                     const SizedBox(height: 8),
+                    if (_slots(
+                      snapshot.data?.availability ?? const [],
+                    ).isNotEmpty) ...[
+                      Text(
+                        l10n.bookingCreateSlotsHint,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final slot in _slots(
+                            snapshot.data?.availability ?? const [],
+                          ))
+                            ChoiceChip(
+                              label: Text(_dateLabel(slot)),
+                              selected: _start == slot,
+                              onSelected: (_) => setState(() => _start = slot),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     OutlinedButton.icon(
                       onPressed: _pickDateTime,
                       icon: const Icon(Icons.event_outlined),

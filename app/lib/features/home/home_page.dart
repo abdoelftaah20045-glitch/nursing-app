@@ -708,7 +708,7 @@ class _PopularServicesState extends ConsumerState<_PopularServices> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 176,
+              height: 176 * MediaQuery.textScalerOf(context).scale(1),
               child: snapshot.connectionState != ConnectionState.done
                   ? const Center(child: CircularProgressIndicator())
                   : ListView.separated(
@@ -1080,7 +1080,7 @@ class _AvailableNursesState extends ConsumerState<_AvailableNurses> {
               )
             else
               SizedBox(
-                height: 128,
+                height: 128 * MediaQuery.textScalerOf(context).scale(1),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: matches.length,
@@ -1225,7 +1225,7 @@ class _RepeatBookingsState extends ConsumerState<_RepeatBookings> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 96,
+              height: 96 * MediaQuery.textScalerOf(context).scale(1),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: done.length,

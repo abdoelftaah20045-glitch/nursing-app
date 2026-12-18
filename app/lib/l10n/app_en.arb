@@ -377,6 +377,7 @@
   "bookingCreateTitle": "Book a visit",
   "bookingCreateService": "Service",
   "bookingCreateTime": "Time",
+  "bookingCreateSlotsHint": "The nurse's open times — pick one or choose another time",
   "bookingCreateAddress": "Address",
   "bookingCreateNotes": "Notes for the nurse (optional)",
   "bookingCreateSubmit": "Send booking request",

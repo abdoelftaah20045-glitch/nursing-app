@@ -377,6 +377,7 @@
   "bookingCreateTitle": "Besuch buchen",
   "bookingCreateService": "Leistung",
   "bookingCreateTime": "Zeit",
+  "bookingCreateSlotsHint": "Freie Zeiten der Pflegekraft — wähle eine oder eine andere Zeit",
   "bookingCreateAddress": "Adresse",
   "bookingCreateNotes": "Hinweise für die Pflegekraft (optional)",
   "bookingCreateSubmit": "Buchungsanfrage senden",

@@ -1164,6 +1164,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookingCreateTime => 'Time';
 
   @override
+  String get bookingCreateSlotsHint =>
+      'The nurse\'s open times — pick one or choose another time';
+
+  @override
   String get bookingCreateAddress => 'Address';
 
   @override

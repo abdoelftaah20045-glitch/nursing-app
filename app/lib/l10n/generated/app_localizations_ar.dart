@@ -1155,6 +1155,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingCreateTime => 'الموعد';
 
   @override
+  String get bookingCreateSlotsHint =>
+      'المواعيد المتاحة عند الممرض — اختار واحد أو حدد وقت تاني';
+
+  @override
   String get bookingCreateAddress => 'العنوان';
 
   @override
