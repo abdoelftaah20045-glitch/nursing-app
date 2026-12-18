@@ -205,6 +205,43 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeEmptyBookings => 'لا توجد حجوزات بعد';
 
   @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get homeCtaTitle => 'محتاج ممرض دلوقتي؟';
+
+  @override
+  String get homeCtaSubtitle =>
+      'ممرض معتمد يوصلك البيت، بموعد تختاره وسعر واضح قبل الحجز.';
+
+  @override
+  String get homeCtaAction => 'اطلب ممرض الآن';
+
+  @override
+  String get homeShortcutHomeNursing => 'تمريض منزلي';
+
+  @override
+  String get homeShortcutInjections => 'حقن ومحاليل';
+
+  @override
+  String get homeShortcutInstitutions => 'المؤسسات';
+
+  @override
+  String get homeShortcutBookings => 'حجوزاتي';
+
+  @override
+  String get homeNextVisitTitle => 'زيارتك القادمة';
+
+  @override
+  String get homeNextVisitEmpty => 'مفيش زيارة قادمة — احجز لما تحتاج.';
+
+  @override
+  String get homeTrackNote => 'تتبع الزيارة يظهر أثناء الزيارة المؤكدة فقط.';
+
+  @override
+  String get homeViewBooking => 'تفاصيل الحجز';
+
+  @override
   String get profileTitle => 'حسابي';
 
   @override

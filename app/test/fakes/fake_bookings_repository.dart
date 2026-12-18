@@ -7,6 +7,7 @@ class FakeBookingsRepository implements BookingsRepository {
 
   final List<BookingSummary> bookings;
   final List<(String, String)> statusUpdates = <(String, String)>[];
+  final List<Map<String, Object?>> created = <Map<String, Object?>>[];
   bool fail = false;
 
   @override
@@ -25,5 +26,26 @@ class FakeBookingsRepository implements BookingsRepository {
   Future<List<BookingSummary>> fetchForProvider(String providerId) async {
     if (fail) throw const BookingsFailure();
     return List<BookingSummary>.unmodifiable(bookings);
+  }
+
+  @override
+  Future<String> create({
+    required String providerId,
+    required String providerServiceId,
+    required DateTime scheduledStart,
+    String? patientAddressLine,
+    String? notes,
+    String bookingType = 'scheduled',
+  }) async {
+    if (fail) throw const BookingsFailure();
+    created.add({
+      'provider_id': providerId,
+      'provider_service_id': providerServiceId,
+      'scheduled_start': scheduledStart,
+      'patient_address_line': patientAddressLine,
+      'notes': notes,
+      'booking_type': bookingType,
+    });
+    return 'booking-new-${created.length}';
   }
 }

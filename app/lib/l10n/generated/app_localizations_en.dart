@@ -208,6 +208,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeEmptyBookings => 'No bookings yet';
 
   @override
+  String get navHome => 'Home';
+
+  @override
+  String get homeCtaTitle => 'Need a nurse now?';
+
+  @override
+  String get homeCtaSubtitle =>
+      'A verified nurse comes to you, at a time you pick, with a clear price before you book.';
+
+  @override
+  String get homeCtaAction => 'Request a nurse';
+
+  @override
+  String get homeShortcutHomeNursing => 'Home nursing';
+
+  @override
+  String get homeShortcutInjections => 'Injections';
+
+  @override
+  String get homeShortcutInstitutions => 'Institutions';
+
+  @override
+  String get homeShortcutBookings => 'My bookings';
+
+  @override
+  String get homeNextVisitTitle => 'Your next visit';
+
+  @override
+  String get homeNextVisitEmpty => 'No upcoming visit. Book when you need one.';
+
+  @override
+  String get homeTrackNote =>
+      'Visit tracking shows during a confirmed visit only.';
+
+  @override
+  String get homeViewBooking => 'Booking details';
+
+  @override
   String get profileTitle => 'My account';
 
   @override

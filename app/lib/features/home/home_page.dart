@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/localization/l10n_messages.dart';
+import '../../core/providers.dart';
 import '../../core/router/routes.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/account.dart';
+import '../../data/models/booking_summary.dart';
 import '../../data/models/user_role.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -12,7 +15,9 @@ import '../auth/auth_messages.dart';
 import '../institution/institution_entry_card.dart';
 import '../nurse/nurse_earnings_card.dart';
 import '../session/session_controller.dart';
+import '../bookings/bookings_page.dart';
 import '../shell/app_scaffold.dart';
+import '../shell/home_bottom_bar.dart';
 
 /// الشاشة الرئيسية لكل دور: مدخل لكل ما يحتاجه المستخدم فعليًا.
 /// وما هنا أساس ثابت: الدور، الحالات الأربع، والتنقل إلى الحساب.
@@ -85,12 +90,21 @@ class HomePage extends ConsumerWidget {
               onPressed: () => context.go(Routes.settings),
             ),
           ],
+          bottomBar: HomeBottomBar(index: 0, homeRoute: _homeRoute(role)),
           body: _RoleBody(account: account, role: role),
         );
       },
     );
   }
 }
+
+String _homeRoute(UserRole role) => switch (role) {
+  UserRole.patient => Routes.patientHome,
+  UserRole.nurse => Routes.nurseHome,
+  UserRole.agencyStaff => Routes.agencyHome,
+  UserRole.hospitalStaff => Routes.hospitalHome,
+  UserRole.superAdmin => Routes.adminHome,
+};
 
 class _RoleBody extends StatelessWidget {
   const _RoleBody({required this.account, required this.role});
@@ -103,30 +117,36 @@ class _RoleBody extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
 
+    if (role == UserRole.patient) {
+      return ListView(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        children: [
+          _Greeting(account: account, role: role),
+          const SizedBox(height: 16),
+          const _EmergencyCard(),
+          const SizedBox(height: 16),
+          const _ServiceShortcuts(),
+          const SizedBox(height: 16),
+          const _NextVisitCard(),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.medical_information_outlined,
+                color: theme.colorScheme.primary,
+              ),
+              title: Text(l10n.patientHomeHealthProfile),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.go(Routes.patientProfile),
+            ),
+          ),
+        ],
+      );
+    }
+
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.homeWelcome(account.displayName),
-                  style: theme.textTheme.titleLarge,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  roleText(l10n, role),
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
         const SizedBox(height: 16),
         Card(
           child: ListTile(
@@ -258,6 +278,333 @@ class _RoleBody extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// ترحيب مختصر بلا بطاقة: الاسم والدور.
+class _Greeting extends StatelessWidget {
+  const _Greeting({required this.account, required this.role});
+
+  final AccountState account;
+  final UserRole role;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(top: 8, start: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.homeWelcome(account.displayName),
+            style: theme.textTheme.titleLarge,
+          ),
+          const SizedBox(height: 2),
+          Text(
+            roleText(l10n, role),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// الكارت الأزرق الكبير: الطلب السريع.
+class _EmergencyCard extends StatelessWidget {
+  const _EmergencyCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [theme.colorScheme.primary, AppColors.brandDark],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.medical_services_rounded,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  l10n.homeCtaTitle,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            l10n.homeCtaSubtitle,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: Colors.white.withValues(alpha: 0.92),
+            ),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: theme.colorScheme.primary,
+              ),
+              onPressed: () => context.push(Routes.search),
+              child: Text(l10n.homeCtaAction),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// صف خدمات سريعة: بطاقات مربعة بأيقونة ونص.
+class _ServiceShortcuts extends StatelessWidget {
+  const _ServiceShortcuts();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    final items = <({IconData icon, String label, String route})>[
+      (
+        icon: Icons.home_repair_service_outlined,
+        label: l10n.homeShortcutHomeNursing,
+        route: Routes.search,
+      ),
+      (
+        icon: Icons.vaccines_outlined,
+        label: l10n.homeShortcutInjections,
+        route: Routes.catalog,
+      ),
+      (
+        icon: Icons.apartment_outlined,
+        label: l10n.homeShortcutInstitutions,
+        route: Routes.directory,
+      ),
+      (
+        icon: Icons.event_note_outlined,
+        label: l10n.homeShortcutBookings,
+        route: Routes.bookings,
+      ),
+    ];
+
+    return Row(
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(width: 10),
+          Expanded(
+            child: InkWell(
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => context.push(items[i].route),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.cardColor,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                ),
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        items[i].icon,
+                        color: theme.colorScheme.onPrimaryContainer,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      items[i].label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// زيارة المريض القادمة: الحالة والموعد والممرض والسعر، ومنها لتفاصيل الحجز.
+class _NextVisitCard extends ConsumerStatefulWidget {
+  const _NextVisitCard();
+
+  @override
+  ConsumerState<_NextVisitCard> createState() => _NextVisitCardState();
+}
+
+class _NextVisitCardState extends ConsumerState<_NextVisitCard> {
+  Future<List<BookingSummary>>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  void _load() {
+    final userId = ref.read(sessionProvider).value?.session?.userId;
+    final repository = ref.read(bookingsRepositoryProvider);
+    setState(() {
+      _future = userId == null
+          ? Future.value(const <BookingSummary>[])
+          : repository.fetchForPatient(userId);
+    });
+  }
+
+  String _when(DateTime value) =>
+      '${value.year}-${value.month.toString().padLeft(2, '0')}-'
+      '${value.day.toString().padLeft(2, '0')} • '
+      '${value.hour.toString().padLeft(2, '0')}:'
+      '${value.minute.toString().padLeft(2, '0')}';
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return FutureBuilder<List<BookingSummary>>(
+      future: _future,
+      builder: (context, snapshot) {
+        final bookings = snapshot.data ?? const <BookingSummary>[];
+        final next = bookings.where((booking) => booking.isActive).firstOrNull;
+
+        return Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      l10n.homeNextVisitTitle,
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    const Spacer(),
+                    if (next != null)
+                      Chip(
+                        label: Text(
+                          bookingStatusText(l10n, next.status),
+                          style: theme.textTheme.labelMedium,
+                        ),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                if (next == null)
+                  Text(
+                    l10n.homeNextVisitEmpty,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  )
+                else ...[
+                  Text(
+                    next.serviceName ?? next.bookingNumber,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.schedule_rounded,
+                        size: 18,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        next.scheduledStart == null
+                            ? l10n.bookingStatusRequested
+                            : _when(next.scheduledStart!),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                  if (next.providerName != null) ...[
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.person_outline_rounded,
+                          size: 18,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          next.providerName!,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: 10),
+                  Text(
+                    l10n.homeTrackNote,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      onPressed: () => context.go(Routes.bookings),
+                      child: Text(l10n.homeViewBooking),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

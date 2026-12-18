@@ -473,6 +473,78 @@ abstract class AppLocalizations {
   /// **'لا توجد حجوزات بعد'**
   String get homeEmptyBookings;
 
+  /// No description provided for @navHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get navHome;
+
+  /// No description provided for @homeCtaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'محتاج ممرض دلوقتي؟'**
+  String get homeCtaTitle;
+
+  /// No description provided for @homeCtaSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممرض معتمد يوصلك البيت، بموعد تختاره وسعر واضح قبل الحجز.'**
+  String get homeCtaSubtitle;
+
+  /// No description provided for @homeCtaAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب ممرض الآن'**
+  String get homeCtaAction;
+
+  /// No description provided for @homeShortcutHomeNursing.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمريض منزلي'**
+  String get homeShortcutHomeNursing;
+
+  /// No description provided for @homeShortcutInjections.
+  ///
+  /// In ar, this message translates to:
+  /// **'حقن ومحاليل'**
+  String get homeShortcutInjections;
+
+  /// No description provided for @homeShortcutInstitutions.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤسسات'**
+  String get homeShortcutInstitutions;
+
+  /// No description provided for @homeShortcutBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزاتي'**
+  String get homeShortcutBookings;
+
+  /// No description provided for @homeNextVisitTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارتك القادمة'**
+  String get homeNextVisitTitle;
+
+  /// No description provided for @homeNextVisitEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش زيارة قادمة — احجز لما تحتاج.'**
+  String get homeNextVisitEmpty;
+
+  /// No description provided for @homeTrackNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تتبع الزيارة يظهر أثناء الزيارة المؤكدة فقط.'**
+  String get homeTrackNote;
+
+  /// No description provided for @homeViewBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الحجز'**
+  String get homeViewBooking;
+
   /// No description provided for @profileTitle.
   ///
   /// In ar, this message translates to:

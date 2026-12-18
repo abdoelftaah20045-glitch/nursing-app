@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../models/provider_match.dart';
+import '../models/provider_service_offer.dart';
 import 'matching_repository.dart';
 
 class SupabaseMatchingRepository implements MatchingRepository {
@@ -60,6 +61,31 @@ class SupabaseMatchingRepository implements MatchingRepository {
           .map(
             (row) =>
                 ProviderMatch.fromMap(Map<String, dynamic>.from(row as Map)),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw MatchingFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<List<ProviderServiceOffer>> fetchProviderServices(
+    String providerId,
+  ) async {
+    try {
+      final rows = await _client
+          .from('provider_services')
+          .select(
+            'id, service_id, service:services(name_ar, name_en, duration_minutes), '
+            'provider_pricing(amount_minor, currency, effective_to)',
+          )
+          .eq('provider_id', providerId)
+          .eq('is_active', true)
+          .eq('approval_status', 'approved');
+      return rows
+          .map(
+            (row) =>
+                ProviderServiceOffer.fromMap(Map<String, dynamic>.from(row)),
           )
           .toList(growable: false);
     } catch (error) {

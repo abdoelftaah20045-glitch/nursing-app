@@ -68,7 +68,7 @@ void main() {
       matching: matching,
     );
 
-    await tester.tap(find.text('ابحث عن ممرض').hitTestable().first);
+    await tester.tap(find.text('اطلب ممرض الآن'));
     await tester.pumpAndSettle();
 
     expect(find.text('أمل حسن'), findsOneWidget);

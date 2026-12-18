@@ -1,11 +1,16 @@
 import 'package:nursing_app/data/models/provider_match.dart';
+import 'package:nursing_app/data/models/provider_service_offer.dart';
 import 'package:nursing_app/data/repositories/matching_repository.dart';
 
 class FakeMatchingRepository implements MatchingRepository {
-  FakeMatchingRepository({List<ProviderMatch>? matches})
-    : matches = matches ?? <ProviderMatch>[];
+  FakeMatchingRepository({
+    List<ProviderMatch>? matches,
+    List<ProviderServiceOffer>? offers,
+  }) : matches = matches ?? <ProviderMatch>[],
+       offers = offers ?? <ProviderServiceOffer>[];
 
   final List<ProviderMatch> matches;
+  final List<ProviderServiceOffer> offers;
   String? lastSort;
   String? lastServiceId;
   String? lastRequestId;
@@ -53,5 +58,13 @@ class FakeMatchingRepository implements MatchingRepository {
     if (fail) throw const MatchingFailure();
     lastRequestId = requestId;
     return List<ProviderMatch>.unmodifiable(matches.take(limit));
+  }
+
+  @override
+  Future<List<ProviderServiceOffer>> fetchProviderServices(
+    String providerId,
+  ) async {
+    if (fail) throw const MatchingFailure();
+    return List<ProviderServiceOffer>.unmodifiable(offers);
   }
 }

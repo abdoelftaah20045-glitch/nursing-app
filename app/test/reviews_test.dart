@@ -56,7 +56,7 @@ void main() {
       reviews: reviews,
     );
 
-    await tester.tap(find.text('حجوزاتي'));
+    await tester.tap(find.text('حجوزاتي').first);
     await tester.pumpAndSettle();
 
     await tester.tap(find.textContaining('السابقة'));
@@ -109,7 +109,7 @@ void main() {
       reviews: reviews,
     );
 
-    await tester.tap(find.text('حجوزاتي'));
+    await tester.tap(find.text('حجوزاتي').first);
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('السابقة'));
     await tester.pumpAndSettle();

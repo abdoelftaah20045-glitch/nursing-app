@@ -59,4 +59,35 @@ class SupabaseBookingsRepository implements BookingsRepository {
       throw BookingsFailure(detail: error.toString());
     }
   }
+
+  @override
+  Future<String> create({
+    required String providerId,
+    required String providerServiceId,
+    required DateTime scheduledStart,
+    String? patientAddressLine,
+    String? notes,
+    String bookingType = 'scheduled',
+  }) async {
+    try {
+      final end = scheduledStart.add(const Duration(minutes: 45));
+      final row = await _client
+          .from('bookings')
+          .insert({
+            'provider_id': providerId,
+            'provider_service_id': providerServiceId,
+            'booking_type': bookingType,
+            'status': 'requested',
+            'scheduled_start': scheduledStart.toUtc().toIso8601String(),
+            'scheduled_end': end.toUtc().toIso8601String(),
+            'patient_address_line': patientAddressLine,
+            'notes': notes,
+          })
+          .select('id')
+          .single();
+      return row['id'] as String;
+    } catch (error) {
+      throw BookingsFailure(detail: error.toString());
+    }
+  }
 }

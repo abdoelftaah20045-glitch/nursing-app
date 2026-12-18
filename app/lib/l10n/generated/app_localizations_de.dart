@@ -209,6 +209,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeEmptyBookings => 'Noch keine Buchungen';
 
   @override
+  String get navHome => 'Start';
+
+  @override
+  String get homeCtaTitle => 'Jetzt eine Pflegekraft?';
+
+  @override
+  String get homeCtaSubtitle =>
+      'Eine geprüfte Pflegekraft kommt zu dir, zur gewählten Zeit, mit klarem Preis vor der Buchung.';
+
+  @override
+  String get homeCtaAction => 'Pflegekraft anfragen';
+
+  @override
+  String get homeShortcutHomeNursing => 'Häusliche Pflege';
+
+  @override
+  String get homeShortcutInjections => 'Injektionen';
+
+  @override
+  String get homeShortcutInstitutions => 'Einrichtungen';
+
+  @override
+  String get homeShortcutBookings => 'Meine Buchungen';
+
+  @override
+  String get homeNextVisitTitle => 'Dein nächster Besuch';
+
+  @override
+  String get homeNextVisitEmpty =>
+      'Kein kommender Besuch. Buche, wenn du einen brauchst.';
+
+  @override
+  String get homeTrackNote =>
+      'Die Besuchsverfolgung erscheint nur während eines bestätigten Besuchs.';
+
+  @override
+  String get homeViewBooking => 'Buchungsdetails';
+
+  @override
   String get profileTitle => 'Mein Konto';
 
   @override

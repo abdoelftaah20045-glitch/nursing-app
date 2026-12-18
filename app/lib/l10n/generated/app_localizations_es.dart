@@ -210,6 +210,45 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeEmptyBookings => 'Todavía no hay reservas';
 
   @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get homeCtaTitle => '¿Necesitas un enfermero ahora?';
+
+  @override
+  String get homeCtaSubtitle =>
+      'Un enfermero verificado llega a tu casa, a la hora que elijas y con precio claro antes de reservar.';
+
+  @override
+  String get homeCtaAction => 'Pedir un enfermero';
+
+  @override
+  String get homeShortcutHomeNursing => 'Enfermería a domicilio';
+
+  @override
+  String get homeShortcutInjections => 'Inyecciones';
+
+  @override
+  String get homeShortcutInstitutions => 'Instituciones';
+
+  @override
+  String get homeShortcutBookings => 'Mis reservas';
+
+  @override
+  String get homeNextVisitTitle => 'Tu próxima visita';
+
+  @override
+  String get homeNextVisitEmpty =>
+      'No hay próxima visita. Reserva cuando lo necesites.';
+
+  @override
+  String get homeTrackNote =>
+      'El seguimiento de la visita aparece solo durante una visita confirmada.';
+
+  @override
+  String get homeViewBooking => 'Detalles de la reserva';
+
+  @override
   String get profileTitle => 'Mi cuenta';
 
   @override

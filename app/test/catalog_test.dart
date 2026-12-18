@@ -74,7 +74,7 @@ void main() {
       catalog: catalog,
     );
 
-    await tester.tap(find.text('الخدمات').first);
+    await tester.tap(find.text('حقن ومحاليل').first);
     await tester.pumpAndSettle();
 
     expect(find.text('تغيير ضماد'), findsOneWidget);
@@ -100,7 +100,7 @@ void main() {
       catalog: catalog,
     );
 
-    await tester.tap(find.text('الخدمات').first);
+    await tester.tap(find.text('حقن ومحاليل').first);
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField).first, 'ضماد');
@@ -123,7 +123,7 @@ void main() {
       catalog: catalogFake(),
     );
 
-    await tester.tap(find.text('الخدمات').first);
+    await tester.tap(find.text('حقن ومحاليل').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('تغيير ضماد'));
     await tester.pumpAndSettle();

@@ -60,7 +60,7 @@ void main() {
       directory: directory,
     );
 
-    await tester.tap(find.text('دليل المؤسسات'));
+    await tester.tap(find.text('المؤسسات').first);
     await tester.pumpAndSettle();
 
     expect(find.text('وكالة النور'), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
       directory: directory,
     );
 
-    await tester.tap(find.text('دليل المؤسسات'));
+    await tester.tap(find.text('المؤسسات').first);
     await tester.pumpAndSettle();
 
     await tester.tap(find.widgetWithText(TextButton, 'طلب خدمة').first);
@@ -120,7 +120,7 @@ void main() {
       directory: FakeDirectoryRepository(),
     );
 
-    await tester.tap(find.text('دليل المؤسسات'));
+    await tester.tap(find.text('المؤسسات').first);
     await tester.pumpAndSettle();
 
     expect(find.text('لا توجد مؤسسات معتمدة مطابقة'), findsOneWidget);

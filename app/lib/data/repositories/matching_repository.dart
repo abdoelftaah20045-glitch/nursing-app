@@ -1,4 +1,5 @@
 import '../models/provider_match.dart';
+import '../models/provider_service_offer.dart';
 
 class MatchingFailure implements Exception {
   const MatchingFailure({this.detail});
@@ -29,4 +30,7 @@ abstract class MatchingRepository {
     String requestId, {
     int limit = 10,
   });
+
+  /// خدمات مقدّم خدمة معيّن بأسعارها السارية — خيارات الحجز.
+  Future<List<ProviderServiceOffer>> fetchProviderServices(String providerId);
 }
