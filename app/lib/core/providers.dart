@@ -18,6 +18,8 @@ import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
 import 'config/app_environment.dart';
 import '../data/repositories/documents_repository.dart';
+import '../data/repositories/institution_repository.dart';
+import '../data/repositories/supabase_institution_repository.dart';
 import '../data/repositories/storage_repository.dart';
 import '../data/repositories/supabase_documents_repository.dart';
 import '../data/repositories/supabase_storage_repository.dart';
@@ -86,4 +88,8 @@ final documentsRepositoryProvider = Provider<DocumentsRepository>(
 
 final mediaPickerProvider = Provider<MediaPicker>(
   (ref) => ImagePickerMediaPicker(),
+);
+
+final institutionRepositoryProvider = Provider<InstitutionRepository>(
+  (ref) => SupabaseInstitutionRepository(ref.watch(supabaseClientProvider)),
 );
