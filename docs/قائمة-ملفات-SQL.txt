@@ -1,0 +1,77 @@
+ملفات قاعدة البيانات بالترتيب (تنفيذها مرة واحدة عبر sql/run-all.sql)
+======================================================================
+عدد الملفات المرقّمة: 33
+
+ 1. 01_extensions_and_schemas.sql
+    01 — الامتدادات والمخططات الأساسية
+ 2. 02_enums.sql
+    02 — الأنواع (enums) المستخدمة في كل الجداول
+ 3. 03_utility_functions.sql
+    03 — دوال مساعدة عامة
+ 4. 04_institutions.sql
+    04 — المؤسسات (المستأجرون / tenants)
+ 5. 05_profiles.sql
+    05 — الملفات الشخصية
+ 6. 06_user_roles.sql
+    06 — أدوار المستخدمين
+ 7. 07_permissions.sql
+    07 — كتالوج الصلاحيات وربطها بالأدوار
+ 8. 08_access_helpers_and_core_rls.sql
+    07 — دوال الصلاحيات + سياسات RLS للجداول الأساسية
+ 9. 09_service_catalog.sql
+    08 — كتالوج الخدمات
+10. 10_providers.sql
+    09 — مقدّمو الخدمة
+11. 11_provider_services.sql
+    10 — خدمات مقدّم الخدمة واعتمادها
+12. 12_provider_pricing.sql
+    11 — أسعار مقدّمي الخدمة
+13. 13_commission_rules.sql
+    12 — قواعد العمولة
+14. 14_availability.sql
+    13 — أوقات العمل والاستثناءات
+15. 15_bookings.sql
+    14 — الحجوزات
+16. 16_booking_financials.sql
+    20 — التفصيل المالي الثابت لكل حجز
+17. 17_booking_status_history.sql
+    21 — تاريخ حالات الحجز
+18. 18_booking_tracking.sql
+    22 — تتبّع موقع الحجز
+19. 19_patient_profiles.sql
+    11 — تفاصيل المريض
+20. 20_patient_addresses.sql
+    12 — عناوين المريض
+21. 21_nurse_profiles.sql
+    13 — تفاصيل الممرض
+22. 22_nurse_credentials.sql
+    14 — مؤهلات الممرض وتراخيصه
+23. 23_documents.sql
+    15 — المستندات الطبية
+24. 24_storage_documents.sql
+    24 — المخازن الخاصة: مستندات وصور شخصية
+25. 25_notifications.sql
+    25 — سجلات الإشعارات
+26. 26_complaints.sql
+    26 — الشكاوى وطلبات المساعدة
+27. 27_reviews.sql
+    27 — التقييمات والمراجعات
+28. 28_audit_logs.sql
+    17 — سجل التغييرات (Audit log)
+29. 29_seed_service_catalog.sql
+    18 — بيانات الكتالوج الأولية
+30. 30_grants.sql
+    19 — صلاحيات الوصول (GRANT)
+31. 31_patient_consent.sql
+    31 — موافقة المريض على مشاركة بياناته الطبية
+32. 32_institution_structure.sql
+    32 — هيكل المؤسسة (المرحلة 8)
+33. 33_search_and_matching.sql
+    33 — البحث والمطابقة (المرحلة 10)
+
+الملف الشامل: sql/run-all.sql (كل ما سبق داخل معاملة واحدة، آمن التكرار)
+ملفات الاختبار (لا تُنفَّذ على Supabase):
+  - 10_rls_test.sql
+  - 20_phase3_test.sql
+  - 30_phase8_test.sql
+  - 40_phase10_test.sql
