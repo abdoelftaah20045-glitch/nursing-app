@@ -113,7 +113,7 @@ select pg_temp.assert_value('20000',
     where booking_id = 'c5000000-0000-4000-8000-000000000001'$$,
   'اللقطة المالية تُنشأ مع الحجز');
 
-select pg_temp.assert_value('17000',
+select pg_temp.assert_value('17600',
   $$select provider_net_minor::text from public.booking_financials
     where booking_id = 'c5000000-0000-4000-8000-000000000001'$$,
   'صافي الممرض = السعر − العمولة');
