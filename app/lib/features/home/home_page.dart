@@ -9,6 +9,7 @@ import '../../data/models/user_role.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_messages.dart';
+import '../institution/institution_entry_card.dart';
 import '../nurse/nurse_earnings_card.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
@@ -143,6 +144,10 @@ class _RoleBody extends StatelessWidget {
             ),
           ),
         ),
+        if (role == UserRole.agencyStaff || role == UserRole.hospitalStaff) ...[
+          const InstitutionEntryCard(),
+          const SizedBox(height: 12),
+        ],
         if (role == UserRole.nurse) ...[
           const NurseEarningsCard(),
           Card(
