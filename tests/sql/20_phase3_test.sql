@@ -77,7 +77,7 @@ insert into public.provider_pricing (provider_service_id, amount_minor, currency
 values ('c4000000-0000-4000-8000-000000000001', 20000, 'EGP', 'visit');
 
 insert into public.commission_rules (scope, rate_bps, currency)
-values ('platform', 1500, 'EGP');
+values ('platform', 1200, 'EGP');
 
 insert into public.nurse_profiles (provider_id, years_experience, about, verification_status)
 values ('c3000000-0000-4000-8000-000000000001', 8, 'خبرة في العناية بالجروح', 'verified');

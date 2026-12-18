@@ -120,14 +120,12 @@ begin
     raise exception 'لا يوجد سعر محدد لهذه الخدمة' using errcode = '23514';
   end if;
 
-  select c.rate_bps, c.fixed_fee_minor into v_rate, v_fixed
-  from public.commission_rules c
-  where c.effective_to is null
-    and (c.scope = 'platform'
-         or (c.scope = 'institution' and c.institution_id = v_provider.institution_id))
-    and (c.service_category_id is null or c.service_category_id = v_service.category_id)
-  order by (c.scope = 'institution') desc, (c.service_category_id is not null) desc
-  limit 1;
+  -- العمولة من قاعدة متغيرة (اتفاق خاص > مؤسسة > نوع مقدّم الخدمة > المنصة)،
+  -- وبلا قاعدة تبقى صفرًا. الحلّ نفسه مستخدم في شاشة الإدارة عبر preview_commission.
+  select rc.rate_bps, rc.fixed_fee_minor into v_rate, v_fixed
+  from app_private.resolve_commission(
+    new.provider_id, v_provider.institution_id, v_service.category_id, now()
+  ) rc;
 
   new.institution_id := v_provider.institution_id;
   new.price_minor := v_amount;

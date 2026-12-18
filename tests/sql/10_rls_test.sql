@@ -101,7 +101,7 @@ insert into public.provider_pricing (provider_service_id, amount_minor, currency
   ('d0000000-0000-4000-8000-000000000002', 30000, 'EGP', 'visit'),
   ('d0000000-0000-4000-8000-000000000003', 40000, 'EGP', 'visit');
 
-insert into public.commission_rules (scope, rate_bps, currency) values ('platform', 1500, 'EGP');
+insert into public.commission_rules (scope, rate_bps, currency) values ('platform', 1200, 'EGP');
 
 insert into public.availability_rules (provider_id, weekday, start_time, end_time) values
   ('c0000000-0000-4000-8000-000000000001', 0, '09:00', '17:00');
@@ -128,7 +128,7 @@ select pg_temp.assert_value('25000',
   $$select price_minor::text from public.bookings where id = 'f0000000-0000-4000-8000-000000000001'$$,
   'السعر يأتي من جدول الأسعار وليس من التطبيق');
 
-select pg_temp.assert_value('1500',
+select pg_temp.assert_value('1200',
   $$select commission_rate_bps::text from public.bookings where id = 'f0000000-0000-4000-8000-000000000001'$$,
   'العمولة تأتي من قاعدة العمولة');
 
@@ -177,8 +177,9 @@ select pg_temp.assert_count(0,
   'المريض لا يرى موظفي الوكالة');
 select pg_temp.assert_count(1, $$select count(*) from public.bookings$$,
   'المريض يرى حجزه فقط');
-select pg_temp.assert_count(0, $$select count(*) from public.institutions$$,
-  'المريض لا يرى المؤسسات');
+-- قرار المالك: المؤسسات المعتمدة تظهر في دليل عام يقرأه المرضى.
+select pg_temp.assert_count(2, $$select count(*) from public.institutions$$,
+  'المريض يرى المؤسسات المعتمدة فقط');
 
 -- ---------------------------------------------------------------------------
 -- الممرض: يرى حجزه، ويؤكد، ولا يرى مرضى آخرين
@@ -219,8 +220,9 @@ select pg_temp.assert_value('confirmed',
 -- ---------------------------------------------------------------------------
 select pg_temp.act_as('a0000000-0000-4000-8000-000000000002');
 
-select pg_temp.assert_count(1, $$select count(*) from public.institutions$$,
-  'موظفة الوكالة ترى وكالتها فقط');
+-- الدليل العام يعرض المؤسسات المعتمدة للجميع، وتبقى بيانات الوكالة الداخلية معزولة.
+select pg_temp.assert_count(2, $$select count(*) from public.institutions$$,
+  'موظفة الوكالة ترى وكالتها مع الدليل العام للمؤسسات المعتمدة');
 select pg_temp.assert_count(1, $$select count(*) from public.bookings$$,
   'موظفة الوكالة ترى حجز ممرضها');
 select pg_temp.assert_count(1,
@@ -244,8 +246,8 @@ $$, 'موظفة الوكالة لا تنشئ مؤسسة');
 
 -- موظف مستشفى ب لا يرى بيانات وكالة أ
 select pg_temp.act_as('a0000000-0000-4000-8000-000000000006');
-select pg_temp.assert_count(1, $$select count(*) from public.institutions$$,
-  'موظف المستشفى يرى مؤسسته فقط');
+select pg_temp.assert_count(2, $$select count(*) from public.institutions$$,
+  'موظف المستشفى يرى مؤسسته مع الدليل العام للمؤسسات المعتمدة');
 select pg_temp.assert_count(0, $$select count(*) from public.bookings$$,
   'موظف المستشفى لا يرى حجوزات وكالة أخرى');
 

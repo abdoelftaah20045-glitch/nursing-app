@@ -178,11 +178,6 @@ as $$
   limit greatest(1, least(coalesce(p_limit, 30), 100));
 $$;
 
-comment on function public.search_providers is
-  'بحث الممرضين المعتمدين مع السعر الحالي والتقييم والمسافة وأسباب المطابقة.';
-
 grant select on public.provider_locations to authenticated;
-grant execute on function public.search_providers(
-  uuid, integer, numeric, public.service_location, double precision,
-  double precision, double precision, text, integer
-) to authenticated;
+-- صلاحية تنفيذ search_providers تُمنح في الملف 36 بعد النسخة النهائية من الدالة
+-- (النسخة هناك تضيف فلترة المنطقة)، حتى لا يحدث تحميل زائد على الاسم.
