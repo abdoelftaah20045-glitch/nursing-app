@@ -1140,6 +1140,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nursePublicAskPrice => 'Ask for price';
 
   @override
+  String get earningsTitle => 'Earnings';
+
+  @override
+  String get earningsTotal => 'Total net earnings';
+
+  @override
+  String earningsCompletedCount(Object count) {
+    return '$count completed visits';
+  }
+
+  @override
+  String get earningsEmpty =>
+      'No completed visits yet — the first one will show here';
+
+  @override
   String get bookingCreateTitle => 'Book a visit';
 
   @override

@@ -1131,6 +1131,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nursePublicAskPrice => 'اسأل عن السعر';
 
   @override
+  String get earningsTitle => 'السجل المالي';
+
+  @override
+  String get earningsTotal => 'إجمالي صافي المستحق';
+
+  @override
+  String earningsCompletedCount(Object count) {
+    return '$count زيارة مكتملة';
+  }
+
+  @override
+  String get earningsEmpty =>
+      'مفيش زيارات مكتملة لسه — أول زيارة تخلص هتظهر هنا';
+
+  @override
   String get bookingCreateTitle => 'حجز زيارة';
 
   @override

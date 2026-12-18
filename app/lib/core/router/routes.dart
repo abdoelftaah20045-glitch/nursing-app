@@ -23,6 +23,7 @@ abstract final class Routes {
   static const String search = '/search';
   static const String searchBooking = '/search/book';
   static const String nursePublicProfile = '/search/nurse';
+  static const String nurseEarnings = '/nurse/earnings';
   static const String commissionRules = '/admin/commission-rules';
   static const String directory = '/institutions';
   static const String adminCatalog = '/admin/catalog';

@@ -2255,6 +2255,30 @@ abstract class AppLocalizations {
   /// **'اسأل عن السعر'**
   String get nursePublicAskPrice;
 
+  /// No description provided for @earningsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل المالي'**
+  String get earningsTitle;
+
+  /// No description provided for @earningsTotal.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجمالي صافي المستحق'**
+  String get earningsTotal;
+
+  /// No description provided for @earningsCompletedCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} زيارة مكتملة'**
+  String earningsCompletedCount(Object count);
+
+  /// No description provided for @earningsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش زيارات مكتملة لسه — أول زيارة تخلص هتظهر هنا'**
+  String get earningsEmpty;
+
   /// No description provided for @bookingCreateTitle.
   ///
   /// In ar, this message translates to:

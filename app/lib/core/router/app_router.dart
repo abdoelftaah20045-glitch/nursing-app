@@ -29,6 +29,7 @@ import '../../features/institution/institution_profile_page.dart';
 import '../../features/institution/institution_team_page.dart';
 import '../../features/institution/institution_register_page.dart';
 import '../../features/nurse/nurse_availability_page.dart';
+import '../../features/nurse/nurse_earnings_page.dart';
 import '../../features/nurse/nurse_service_area_page.dart';
 import '../../features/nurse/nurse_services_page.dart';
 import '../../features/patient/addresses_page.dart';
@@ -217,6 +218,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => InstitutionBookingAssignPage(
           bookingId: state.uri.queryParameters['booking'] ?? '',
         ),
+      ),
+      GoRoute(
+        path: Routes.nurseEarnings,
+        builder: (context, state) => const NurseEarningsPage(),
       ),
       GoRoute(
         path: Routes.nursePublicProfile,
