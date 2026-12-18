@@ -533,5 +533,9 @@
   "adminBookingStatusCompleted": "Completada",
   "adminBookingStatusCancelled": "Cancelada",
   "adminBookingStatusDeclined": "Rechazada",
-  "adminBookingStatusNoShow": "No asistió"
+  "adminBookingStatusNoShow": "No asistió",
+  "adminPaymentsTitle": "Pagos y comisión",
+  "adminDailyRevenue": "Ingresos, últimos 30 días",
+  "adminDailyRevenueEmpty": "No hay reservas en los últimos 30 días",
+  "adminBookingsCount": "{count, plural, =1{1 reserva} other{{count} reservas}}"
 }

@@ -125,6 +125,25 @@ class SupabaseAdminConsoleRepository implements AdminConsoleRepository {
   }
 
   @override
+  Future<List<AdminDailyRevenue>> fetchDailyRevenue() async {
+    try {
+      final rows = await _client
+          .from('admin_daily_bookings')
+          .select()
+          .order('day', ascending: false);
+      return rows
+          .map(
+            (row) => AdminDailyRevenue.fromMap(
+              Map<String, dynamic>.from(row as Map),
+            ),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw AdminConsoleFailure(detail: error.toString());
+    }
+  }
+
+  @override
   Future<List<AdminBookingRow>> fetchBookings({String? status}) async {
     try {
       var query = _client

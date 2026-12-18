@@ -3238,6 +3238,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يحضر'**
   String get adminBookingStatusNoShow;
+
+  /// No description provided for @adminPaymentsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدفوعات والعمولة'**
+  String get adminPaymentsTitle;
+
+  /// No description provided for @adminDailyRevenue.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيراد آخر ٣٠ يومًا'**
+  String get adminDailyRevenue;
+
+  /// No description provided for @adminDailyRevenueEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات في آخر ٣٠ يومًا'**
+  String get adminDailyRevenueEmpty;
+
+  /// No description provided for @adminBookingsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, zero{لا حجوزات} one{حجز واحد} two{حجزان} few{{count} حجوزات} many{{count} حجزًا} other{{count} حجز}}'**
+  String adminBookingsCount(int count);
 }
 
 class _AppLocalizationsDelegate

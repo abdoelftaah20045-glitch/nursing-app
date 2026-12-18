@@ -36,6 +36,9 @@ abstract class AdminConsoleRepository {
 
   Future<List<AdminBookingRow>> fetchBookings({String? status});
 
+  /// إيراد كل يوم في آخر ٣٠ يومًا (من عرض `admin_daily_bookings`).
+  Future<List<AdminDailyRevenue>> fetchDailyRevenue();
+
   Future<List<AdminTicketRow>> fetchTickets({String? status});
 
   /// رد على تذكرة. `internal` تعني ملاحظة داخلية لا يراها صاحب التذكرة.

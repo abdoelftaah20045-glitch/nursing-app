@@ -533,5 +533,9 @@
   "adminBookingStatusCompleted": "Terminée",
   "adminBookingStatusCancelled": "Annulée",
   "adminBookingStatusDeclined": "Refusée",
-  "adminBookingStatusNoShow": "Absent"
+  "adminBookingStatusNoShow": "Absent",
+  "adminPaymentsTitle": "Paiements et commission",
+  "adminDailyRevenue": "Revenus, 30 derniers jours",
+  "adminDailyRevenueEmpty": "Aucune réservation ces 30 derniers jours",
+  "adminBookingsCount": "{count, plural, =1{1 réservation} other{{count} réservations}}"
 }

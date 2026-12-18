@@ -533,5 +533,9 @@
   "adminBookingStatusCompleted": "Abgeschlossen",
   "adminBookingStatusCancelled": "Storniert",
   "adminBookingStatusDeclined": "Abgelehnt",
-  "adminBookingStatusNoShow": "Nicht erschienen"
+  "adminBookingStatusNoShow": "Nicht erschienen",
+  "adminPaymentsTitle": "Zahlungen und Provision",
+  "adminDailyRevenue": "Umsatz, letzte 30 Tage",
+  "adminDailyRevenueEmpty": "Keine Buchungen in den letzten 30 Tagen",
+  "adminBookingsCount": "{count, plural, =1{1 Buchung} other{{count} Buchungen}}"
 }

@@ -199,3 +199,31 @@ class AdminBookingRow {
     totalMinor: totalMinor,
   );
 }
+
+/// يوم واحد من أداء المنصة: حجوزات، قيمة، وإيراد.
+class AdminDailyRevenue {
+  const AdminDailyRevenue({
+    required this.day,
+    required this.bookings,
+    required this.completed,
+    required this.gmvMinor,
+    required this.revenueMinor,
+  });
+
+  final DateTime day;
+  final int bookings;
+  final int completed;
+  final int gmvMinor;
+  final int revenueMinor;
+
+  factory AdminDailyRevenue.fromMap(Map<String, dynamic> map) =>
+      AdminDailyRevenue(
+        day:
+            DateTime.tryParse((map['day'] as String?) ?? '') ??
+            DateTime.fromMillisecondsSinceEpoch(0),
+        bookings: (map['bookings'] as num?)?.toInt() ?? 0,
+        completed: (map['completed'] as num?)?.toInt() ?? 0,
+        gmvMinor: (map['gmv_minor'] as num?)?.toInt() ?? 0,
+        revenueMinor: (map['revenue_minor'] as num?)?.toInt() ?? 0,
+      );
+}

@@ -533,5 +533,16 @@
   "adminBookingStatusCompleted": "مكتمل",
   "adminBookingStatusCancelled": "ملغي",
   "adminBookingStatusDeclined": "مرفوض",
-  "adminBookingStatusNoShow": "لم يحضر"
+  "adminBookingStatusNoShow": "لم يحضر",
+  "adminPaymentsTitle": "المدفوعات والعمولة",
+  "adminDailyRevenue": "إيراد آخر ٣٠ يومًا",
+  "adminDailyRevenueEmpty": "لا توجد حجوزات في آخر ٣٠ يومًا",
+  "adminBookingsCount": "{count, plural, zero{لا حجوزات} one{حجز واحد} two{حجزان} few{{count} حجوزات} many{{count} حجزًا} other{{count} حجز}}",
+  "@adminBookingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

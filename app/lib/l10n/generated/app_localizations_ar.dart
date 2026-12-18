@@ -1639,4 +1639,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminBookingStatusNoShow => 'لم يحضر';
+
+  @override
+  String get adminPaymentsTitle => 'المدفوعات والعمولة';
+
+  @override
+  String get adminDailyRevenue => 'إيراد آخر ٣٠ يومًا';
+
+  @override
+  String get adminDailyRevenueEmpty => 'لا توجد حجوزات في آخر ٣٠ يومًا';
+
+  @override
+  String adminBookingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count حجز',
+      many: '$count حجزًا',
+      few: '$count حجوزات',
+      two: 'حجزان',
+      one: 'حجز واحد',
+      zero: 'لا حجوزات',
+    );
+    return '$_temp0';
+  }
 }

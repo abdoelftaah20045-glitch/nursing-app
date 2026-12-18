@@ -98,6 +98,24 @@ class DemoAdminConsoleRepository implements AdminConsoleRepository {
     );
   }
 
+  @override
+  Future<List<AdminDailyRevenue>> fetchDailyRevenue() async => [
+    AdminDailyRevenue(
+      day: DateTime.utc(2026, 12, 18),
+      bookings: 12,
+      completed: 9,
+      gmvMinor: 300000,
+      revenueMinor: 30000,
+    ),
+    AdminDailyRevenue(
+      day: DateTime.utc(2026, 12, 17),
+      bookings: 8,
+      completed: 7,
+      gmvMinor: 200000,
+      revenueMinor: 20000,
+    ),
+  ];
+
   final List<AdminBookingRow> _bookings = [
     AdminBookingRow(
       id: 'bk-1001',

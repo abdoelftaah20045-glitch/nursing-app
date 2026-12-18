@@ -1666,4 +1666,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adminBookingStatusNoShow => 'No asistió';
+
+  @override
+  String get adminPaymentsTitle => 'Pagos y comisión';
+
+  @override
+  String get adminDailyRevenue => 'Ingresos, últimos 30 días';
+
+  @override
+  String get adminDailyRevenueEmpty => 'No hay reservas en los últimos 30 días';
+
+  @override
+  String adminBookingsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reservas',
+      one: '1 reserva',
+    );
+    return '$_temp0';
+  }
 }

@@ -7,6 +7,7 @@ import 'package:nursing_app/data/models/admin_console.dart';
 import 'package:nursing_app/features/admin/admin_overview_page.dart';
 import 'package:nursing_app/features/admin/admin_bookings_page.dart';
 import 'package:nursing_app/features/admin/admin_institutions_page.dart';
+import 'package:nursing_app/features/admin/admin_payments_page.dart';
 import 'package:nursing_app/features/admin/admin_tickets_page.dart';
 import 'package:nursing_app/features/admin/admin_providers_page.dart';
 import 'package:nursing_app/l10n/generated/app_localizations.dart';
@@ -255,6 +256,7 @@ void main() {
           const AdminInstitutionsPage(),
           const AdminTicketsPage(),
           const AdminBookingsPage(),
+          const AdminPaymentsPage(),
         ]) {
           await tester.pumpWidget(_wrap(page));
           await tester.pumpAndSettle();
@@ -267,4 +269,25 @@ void main() {
       });
     }
   }
+
+  testWidgets('المدفوعات تعرض إيراد الأيام ومدخل قواعد العمولة', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminPaymentsPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminPaymentsPage)),
+    );
+
+    expect(find.text(l10n.commissionRulesTitle), findsOneWidget);
+    expect(find.text(l10n.adminDailyRevenue), findsOneWidget);
+    expect(find.text('2026-12-18'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
