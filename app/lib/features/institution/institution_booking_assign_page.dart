@@ -26,12 +26,7 @@ class InstitutionBookingAssignPage extends ConsumerStatefulWidget {
 
 class _InstitutionBookingAssignPageState
     extends ConsumerState<InstitutionBookingAssignPage> {
-  Future<
-    ({
-      BookingSummary? booking,
-      List<InstitutionStaffMember> staff,
-    })
-  >?
+  Future<({BookingSummary? booking, List<InstitutionStaffMember> staff})>?
   _future;
 
   String? _selectedProfileId;
@@ -74,7 +69,10 @@ class _InstitutionBookingAssignPageState
     try {
       await ref
           .read(institutionRepositoryProvider)
-          .assignBookingStaff(bookingId: widget.bookingId, profileId: profileId);
+          .assignBookingStaff(
+            bookingId: widget.bookingId,
+            profileId: profileId,
+          );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
@@ -105,10 +103,7 @@ class _InstitutionBookingAssignPageState
       ],
       body:
           FutureBuilder<
-            ({
-              BookingSummary? booking,
-              List<InstitutionStaffMember> staff,
-            })
+            ({BookingSummary? booking, List<InstitutionStaffMember> staff})
           >(
             future: _future,
             builder: (context, snapshot) {

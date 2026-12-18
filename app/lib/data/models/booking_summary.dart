@@ -49,7 +49,8 @@ class BookingSummary {
     providerName: providerName,
     serviceName: serviceName,
     providerNetMinor: providerNetMinor,
-    assignedStaffProfileId: assignedStaffProfileId ?? this.assignedStaffProfileId,
+    assignedStaffProfileId:
+        assignedStaffProfileId ?? this.assignedStaffProfileId,
     assignedStaffName: assignedStaffName ?? this.assignedStaffName,
   );
 
