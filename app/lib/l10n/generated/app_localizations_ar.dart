@@ -1072,4 +1072,94 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get areaLocationUnavailable => 'تعذر قراءة الموقع الآن';
+
+  @override
+  String get adminCatalogTitle => 'إدارة الكتالوج';
+
+  @override
+  String get adminAddCategory => 'إضافة فئة';
+
+  @override
+  String get adminAddService => 'إضافة خدمة';
+
+  @override
+  String get adminCategory => 'الفئة';
+
+  @override
+  String get adminNameAr => 'الاسم بالعربية';
+
+  @override
+  String get adminNameEn => 'الاسم بالإنجليزية';
+
+  @override
+  String get adminDurationMinutes => 'المدة بالدقائق';
+
+  @override
+  String get adminRequiredFields => 'الاسم العربي والإنجليزي مطلوبان';
+
+  @override
+  String get adminCategorySaved => 'تمت إضافة الفئة';
+
+  @override
+  String get adminServiceSaved => 'تمت إضافة الخدمة';
+
+  @override
+  String get adminServiceUpdated => 'تم تحديث حالة الخدمة';
+
+  @override
+  String get adminNeedCategoryFirst => 'أضف فئة أولًا';
+
+  @override
+  String get institutionServicesTitle => 'خدمات المؤسسة';
+
+  @override
+  String get institutionServicesEmpty => 'لم تُضف خدمات للمؤسسة بعد';
+
+  @override
+  String get institutionAddService => 'إضافة خدمة';
+
+  @override
+  String get institutionServicesAllAdded => 'كل خدمات الكتالوج مضافة بالفعل';
+
+  @override
+  String get institutionServiceAdded => 'تمت إضافة الخدمة للمؤسسة';
+
+  @override
+  String get institutionServicePrice => 'سعر الزيارة';
+
+  @override
+  String get institutionServiceSetPrice => 'تحديد السعر';
+
+  @override
+  String get institutionServiceNoPrice => 'بلا سعر بعد';
+
+  @override
+  String get institutionServicePriceSaved => 'تم حفظ السعر';
+
+  @override
+  String get institutionServicePriceInvalid => 'السعر غير صحيح';
+
+  @override
+  String get institutionDepartments => 'الأقسام';
+
+  @override
+  String get institutionDepartmentsEmpty => 'لا توجد أقسام بعد';
+
+  @override
+  String get institutionAddDepartment => 'إضافة قسم';
+
+  @override
+  String get institutionDepartmentName => 'اسم القسم';
+
+  @override
+  String get catalogFilterEligible => 'الخدمات التي أستطيع تقديمها';
+
+  @override
+  String get catalogEligible => 'يمكنك تقديمها';
+
+  @override
+  String get catalogNeedsCredential => 'تحتاج مؤهلًا غير مسجّل عندك';
+
+  @override
+  String get catalogPendingApproval => 'تظهر بعد اعتماد حسابك';
 }

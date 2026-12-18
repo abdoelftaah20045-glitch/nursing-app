@@ -123,6 +123,19 @@ class InstitutionProfilePage extends ConsumerWidget {
                         onTap: () => context.push(Routes.institutionTeam),
                       ),
                       ListTile(
+                        leading: const Icon(Icons.medical_services_outlined),
+                        title: Text(l10n.institutionServicesTitle),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: () => context.push(Routes.institutionServices),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.account_tree_outlined),
+                        title: Text(l10n.institutionDepartments),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: () =>
+                            context.push(Routes.institutionDepartments),
+                      ),
+                      ListTile(
                         leading: const Icon(Icons.schedule_outlined),
                         title: Text(l10n.institutionShifts),
                         trailing: const Icon(Icons.chevron_left),

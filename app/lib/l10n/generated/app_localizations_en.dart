@@ -1078,4 +1078,95 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get areaLocationUnavailable => 'Could not read the location right now';
+
+  @override
+  String get adminCatalogTitle => 'Catalog management';
+
+  @override
+  String get adminAddCategory => 'Add category';
+
+  @override
+  String get adminAddService => 'Add service';
+
+  @override
+  String get adminCategory => 'Category';
+
+  @override
+  String get adminNameAr => 'Arabic name';
+
+  @override
+  String get adminNameEn => 'English name';
+
+  @override
+  String get adminDurationMinutes => 'Duration in minutes';
+
+  @override
+  String get adminRequiredFields => 'Arabic and English names are required';
+
+  @override
+  String get adminCategorySaved => 'Category added';
+
+  @override
+  String get adminServiceSaved => 'Service added';
+
+  @override
+  String get adminServiceUpdated => 'Service status updated';
+
+  @override
+  String get adminNeedCategoryFirst => 'Add a category first';
+
+  @override
+  String get institutionServicesTitle => 'Institution services';
+
+  @override
+  String get institutionServicesEmpty => 'No services added yet';
+
+  @override
+  String get institutionAddService => 'Add service';
+
+  @override
+  String get institutionServicesAllAdded =>
+      'All catalog services are already added';
+
+  @override
+  String get institutionServiceAdded => 'Service added to the institution';
+
+  @override
+  String get institutionServicePrice => 'Visit price';
+
+  @override
+  String get institutionServiceSetPrice => 'Set price';
+
+  @override
+  String get institutionServiceNoPrice => 'No price yet';
+
+  @override
+  String get institutionServicePriceSaved => 'Price saved';
+
+  @override
+  String get institutionServicePriceInvalid => 'Invalid price';
+
+  @override
+  String get institutionDepartments => 'Departments';
+
+  @override
+  String get institutionDepartmentsEmpty => 'No departments yet';
+
+  @override
+  String get institutionAddDepartment => 'Add department';
+
+  @override
+  String get institutionDepartmentName => 'Department name';
+
+  @override
+  String get catalogFilterEligible => 'Services I can provide';
+
+  @override
+  String get catalogEligible => 'You can provide this';
+
+  @override
+  String get catalogNeedsCredential => 'Needs a credential you have not added';
+
+  @override
+  String get catalogPendingApproval => 'Visible after your account is approved';
 }

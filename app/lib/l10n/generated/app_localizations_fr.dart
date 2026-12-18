@@ -1090,4 +1090,97 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get areaLocationUnavailable =>
       'Impossible de lire la position maintenant';
+
+  @override
+  String get adminCatalogTitle => 'Gestion du catalogue';
+
+  @override
+  String get adminAddCategory => 'Ajouter une catégorie';
+
+  @override
+  String get adminAddService => 'Ajouter un service';
+
+  @override
+  String get adminCategory => 'Catégorie';
+
+  @override
+  String get adminNameAr => 'Nom arabe';
+
+  @override
+  String get adminNameEn => 'Nom anglais';
+
+  @override
+  String get adminDurationMinutes => 'Durée en minutes';
+
+  @override
+  String get adminRequiredFields =>
+      'Les noms arabe et anglais sont obligatoires';
+
+  @override
+  String get adminCategorySaved => 'Catégorie ajoutée';
+
+  @override
+  String get adminServiceSaved => 'Service ajouté';
+
+  @override
+  String get adminServiceUpdated => 'Statut du service mis à jour';
+
+  @override
+  String get adminNeedCategoryFirst => 'Ajoute d\'abord une catégorie';
+
+  @override
+  String get institutionServicesTitle => 'Services de l\'établissement';
+
+  @override
+  String get institutionServicesEmpty => 'Aucun service ajouté';
+
+  @override
+  String get institutionAddService => 'Ajouter un service';
+
+  @override
+  String get institutionServicesAllAdded =>
+      'Tous les services du catalogue sont déjà ajoutés';
+
+  @override
+  String get institutionServiceAdded => 'Service ajouté à l\'établissement';
+
+  @override
+  String get institutionServicePrice => 'Prix de la visite';
+
+  @override
+  String get institutionServiceSetPrice => 'Fixer le prix';
+
+  @override
+  String get institutionServiceNoPrice => 'Pas encore de prix';
+
+  @override
+  String get institutionServicePriceSaved => 'Prix enregistré';
+
+  @override
+  String get institutionServicePriceInvalid => 'Prix invalide';
+
+  @override
+  String get institutionDepartments => 'Départements';
+
+  @override
+  String get institutionDepartmentsEmpty => 'Aucun département';
+
+  @override
+  String get institutionAddDepartment => 'Ajouter un département';
+
+  @override
+  String get institutionDepartmentName => 'Nom du département';
+
+  @override
+  String get catalogFilterEligible => 'Services que je peux fournir';
+
+  @override
+  String get catalogEligible => 'Tu peux fournir ce service';
+
+  @override
+  String get catalogNeedsCredential =>
+      'Nécessite une qualification que tu n\'as pas';
+
+  @override
+  String get catalogPendingApproval => 'Visible après validation de ton compte';
 }

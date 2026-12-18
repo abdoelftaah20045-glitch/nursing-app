@@ -17,7 +17,9 @@ import '../data/repositories/profile_repository.dart';
 import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
 import 'config/app_environment.dart';
+import '../data/repositories/catalog_admin_repository.dart';
 import '../data/repositories/catalog_repository.dart';
+import '../data/repositories/supabase_catalog_admin_repository.dart';
 import '../data/repositories/commission_repository.dart';
 import '../data/repositories/supabase_commission_repository.dart';
 import '../data/repositories/matching_repository.dart';
@@ -121,4 +123,8 @@ final directoryRepositoryProvider = Provider<DirectoryRepository>(
 
 final locationServiceProvider = Provider<LocationService>(
   (ref) => GeolocatorLocationService(),
+);
+
+final catalogAdminRepositoryProvider = Provider<CatalogAdminRepository>(
+  (ref) => SupabaseCatalogAdminRepository(ref.watch(supabaseClientProvider)),
 );

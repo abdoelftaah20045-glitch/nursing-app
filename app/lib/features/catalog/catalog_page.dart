@@ -6,6 +6,7 @@ import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/service_catalog.dart';
+import '../../data/models/user_role.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../session/session_controller.dart';
@@ -22,6 +23,11 @@ class CatalogPage extends ConsumerStatefulWidget {
 class _CatalogPageState extends ConsumerState<CatalogPage> {
   final _search = TextEditingController();
   String? _categoryId;
+
+  /// للممرض: المؤهلات الموثّقة وحالة اعتماده، لحساب ما يستطيع تقديمه.
+  Set<String>? _credentialKinds;
+  bool _nurseVerified = false;
+  bool _eligibleOnly = false;
   Future<({List<ServiceCategory> categories, List<CatalogService> services})>?
   _future;
 
@@ -29,6 +35,43 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
   void initState() {
     super.initState();
     _load();
+    _loadNurseContext();
+  }
+
+  Future<void> _loadNurseContext() async {
+    final account = ref.read(sessionProvider).value;
+    final userId = account?.session?.userId;
+    if (account?.primaryRole != UserRole.nurse || userId == null) return;
+    final nurses = ref.read(nurseRepositoryProvider);
+    try {
+      final providerId = await nurses.fetchProviderId(userId);
+      if (providerId == null) return;
+      final profile = await nurses.fetchProfile(providerId);
+      final credentials = await nurses.fetchCredentials(providerId);
+      if (!mounted) return;
+      setState(() {
+        _credentialKinds = credentials
+            .where((credential) => credential.isVerified)
+            .map((credential) => credential.kind)
+            .toSet();
+        _nurseVerified = profile?.isVerified ?? false;
+      });
+    } on Exception {
+      // فشل قراءة سياق الممرض لا يمنع تصفح الكتالوج.
+    }
+  }
+
+  bool _canProvide(CatalogService service) {
+    final kinds = _credentialKinds;
+    if (kinds == null || !_nurseVerified) return false;
+    if (service.requiredCredentialKind == null) return true;
+    return kinds.contains(service.requiredCredentialKind);
+  }
+
+  bool _needsCredential(CatalogService service) {
+    final kinds = _credentialKinds;
+    if (kinds == null || service.requiredCredentialKind == null) return false;
+    return !kinds.contains(service.requiredCredentialKind);
   }
 
   @override
@@ -121,8 +164,13 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                       final data = snapshot.data;
                       final categories =
                           data?.categories ?? const <ServiceCategory>[];
-                      final services =
+                      final allServices =
                           data?.services ?? const <CatalogService>[];
+                      final services = _eligibleOnly
+                          ? allServices
+                                .where(_canProvide)
+                                .toList(growable: false)
+                          : allServices;
 
                       return Column(
                         children: [
@@ -164,6 +212,21 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                               ],
                             ),
                           ),
+                          if (_credentialKinds != null)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                              ),
+                              child: Align(
+                                alignment: AlignmentDirectional.centerStart,
+                                child: FilterChip(
+                                  label: Text(l10n.catalogFilterEligible),
+                                  selected: _eligibleOnly,
+                                  onSelected: (value) =>
+                                      setState(() => _eligibleOnly = value),
+                                ),
+                              ),
+                            ),
                           Expanded(
                             child: services.isEmpty
                                 ? EmptyView(
@@ -194,6 +257,12 @@ class _CatalogPageState extends ConsumerState<CatalogPage> {
                                                 ),
                                               if (service.requiresDocument)
                                                 l10n.serviceRequiresDocument,
+                                              if (_credentialKinds != null)
+                                                _canProvide(service)
+                                                    ? l10n.catalogEligible
+                                                    : (_needsCredential(service)
+                                                          ? l10n.catalogNeedsCredential
+                                                          : l10n.catalogPendingApproval),
                                             ].join(' — '),
                                             style: theme.textTheme.bodySmall,
                                           ),

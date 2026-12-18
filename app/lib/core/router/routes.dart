@@ -22,6 +22,9 @@ abstract final class Routes {
   static const String search = '/search';
   static const String commissionRules = '/admin/commission-rules';
   static const String directory = '/institutions';
+  static const String adminCatalog = '/admin/catalog';
+  static const String institutionServices = '/institution/services';
+  static const String institutionDepartments = '/institution/departments';
   static String searchForService(String serviceId) =>
       '/search?service=$serviceId';
   static String serviceDetail(String serviceId) => '/catalog/$serviceId';

@@ -1089,4 +1089,97 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get areaLocationUnavailable =>
       'Standort konnte gerade nicht gelesen werden';
+
+  @override
+  String get adminCatalogTitle => 'Katalogverwaltung';
+
+  @override
+  String get adminAddCategory => 'Kategorie hinzufügen';
+
+  @override
+  String get adminAddService => 'Leistung hinzufügen';
+
+  @override
+  String get adminCategory => 'Kategorie';
+
+  @override
+  String get adminNameAr => 'Arabischer Name';
+
+  @override
+  String get adminNameEn => 'Englischer Name';
+
+  @override
+  String get adminDurationMinutes => 'Dauer in Minuten';
+
+  @override
+  String get adminRequiredFields =>
+      'Arabischer und englischer Name sind erforderlich';
+
+  @override
+  String get adminCategorySaved => 'Kategorie hinzugefügt';
+
+  @override
+  String get adminServiceSaved => 'Leistung hinzugefügt';
+
+  @override
+  String get adminServiceUpdated => 'Status der Leistung aktualisiert';
+
+  @override
+  String get adminNeedCategoryFirst => 'Zuerst eine Kategorie hinzufügen';
+
+  @override
+  String get institutionServicesTitle => 'Leistungen der Einrichtung';
+
+  @override
+  String get institutionServicesEmpty => 'Noch keine Leistungen hinzugefügt';
+
+  @override
+  String get institutionAddService => 'Leistung hinzufügen';
+
+  @override
+  String get institutionServicesAllAdded =>
+      'Alle Katalogleistungen sind bereits hinzugefügt';
+
+  @override
+  String get institutionServiceAdded => 'Leistung zur Einrichtung hinzugefügt';
+
+  @override
+  String get institutionServicePrice => 'Preis pro Besuch';
+
+  @override
+  String get institutionServiceSetPrice => 'Preis festlegen';
+
+  @override
+  String get institutionServiceNoPrice => 'Noch kein Preis';
+
+  @override
+  String get institutionServicePriceSaved => 'Preis gespeichert';
+
+  @override
+  String get institutionServicePriceInvalid => 'Ungültiger Preis';
+
+  @override
+  String get institutionDepartments => 'Abteilungen';
+
+  @override
+  String get institutionDepartmentsEmpty => 'Noch keine Abteilungen';
+
+  @override
+  String get institutionAddDepartment => 'Abteilung hinzufügen';
+
+  @override
+  String get institutionDepartmentName => 'Name der Abteilung';
+
+  @override
+  String get catalogFilterEligible => 'Leistungen, die ich anbieten kann';
+
+  @override
+  String get catalogEligible => 'Du kannst das anbieten';
+
+  @override
+  String get catalogNeedsCredential =>
+      'Erfordert eine Qualifikation, die dir fehlt';
+
+  @override
+  String get catalogPendingApproval => 'Sichtbar nach Freigabe deines Kontos';
 }

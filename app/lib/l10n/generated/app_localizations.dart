@@ -2158,6 +2158,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذر قراءة الموقع الآن'**
   String get areaLocationUnavailable;
+
+  /// No description provided for @adminCatalogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة الكتالوج'**
+  String get adminCatalogTitle;
+
+  /// No description provided for @adminAddCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة فئة'**
+  String get adminAddCategory;
+
+  /// No description provided for @adminAddService.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة خدمة'**
+  String get adminAddService;
+
+  /// No description provided for @adminCategory.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفئة'**
+  String get adminCategory;
+
+  /// No description provided for @adminNameAr.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم بالعربية'**
+  String get adminNameAr;
+
+  /// No description provided for @adminNameEn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم بالإنجليزية'**
+  String get adminNameEn;
+
+  /// No description provided for @adminDurationMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة بالدقائق'**
+  String get adminDurationMinutes;
+
+  /// No description provided for @adminRequiredFields.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم العربي والإنجليزي مطلوبان'**
+  String get adminRequiredFields;
+
+  /// No description provided for @adminCategorySaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة الفئة'**
+  String get adminCategorySaved;
+
+  /// No description provided for @adminServiceSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة الخدمة'**
+  String get adminServiceSaved;
+
+  /// No description provided for @adminServiceUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث حالة الخدمة'**
+  String get adminServiceUpdated;
+
+  /// No description provided for @adminNeedCategoryFirst.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف فئة أولًا'**
+  String get adminNeedCategoryFirst;
+
+  /// No description provided for @institutionServicesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات المؤسسة'**
+  String get institutionServicesTitle;
+
+  /// No description provided for @institutionServicesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُضف خدمات للمؤسسة بعد'**
+  String get institutionServicesEmpty;
+
+  /// No description provided for @institutionAddService.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة خدمة'**
+  String get institutionAddService;
+
+  /// No description provided for @institutionServicesAllAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل خدمات الكتالوج مضافة بالفعل'**
+  String get institutionServicesAllAdded;
+
+  /// No description provided for @institutionServiceAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة الخدمة للمؤسسة'**
+  String get institutionServiceAdded;
+
+  /// No description provided for @institutionServicePrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الزيارة'**
+  String get institutionServicePrice;
+
+  /// No description provided for @institutionServiceSetPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد السعر'**
+  String get institutionServiceSetPrice;
+
+  /// No description provided for @institutionServiceNoPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا سعر بعد'**
+  String get institutionServiceNoPrice;
+
+  /// No description provided for @institutionServicePriceSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ السعر'**
+  String get institutionServicePriceSaved;
+
+  /// No description provided for @institutionServicePriceInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر غير صحيح'**
+  String get institutionServicePriceInvalid;
+
+  /// No description provided for @institutionDepartments.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقسام'**
+  String get institutionDepartments;
+
+  /// No description provided for @institutionDepartmentsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أقسام بعد'**
+  String get institutionDepartmentsEmpty;
+
+  /// No description provided for @institutionAddDepartment.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة قسم'**
+  String get institutionAddDepartment;
+
+  /// No description provided for @institutionDepartmentName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم القسم'**
+  String get institutionDepartmentName;
+
+  /// No description provided for @catalogFilterEligible.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات التي أستطيع تقديمها'**
+  String get catalogFilterEligible;
+
+  /// No description provided for @catalogEligible.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك تقديمها'**
+  String get catalogEligible;
+
+  /// No description provided for @catalogNeedsCredential.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج مؤهلًا غير مسجّل عندك'**
+  String get catalogNeedsCredential;
+
+  /// No description provided for @catalogPendingApproval.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر بعد اعتماد حسابك'**
+  String get catalogPendingApproval;
 }
 
 class _AppLocalizationsDelegate
