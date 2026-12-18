@@ -126,10 +126,8 @@ jobs:
             adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }} || echo "monkey exit: $?"
             sleep 5
             adb logcat -d -v brief > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt
-            echo "== عملية التطبيق بعد الجولة =="
-            PID=$(adb shell pidof com.nursingapp.nursing_app | tr -d '\r')
-            echo "pid: $PID"
-            if [ -z "$PID" ]; then echo "التطبيق مات بعد جولة الأحداث" >&2; exit 1; fi
+            # كل سطر يُنفَّذ في shell مستقل، فالفحص في سطر واحد.
+            adb shell pidof com.nursingapp.nursing_app >/dev/null || { echo "التطبيق مات بعد جولة الأحداث" >&2; exit 1; }
             echo "== آخر ظهور للتطبيق في اللوج =="
             grep -E "Displayed com.nursingapp.nursing_app|Force finishing.*nursing_app" artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt | tail -5 || true
             adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/02-after-monkey.png
