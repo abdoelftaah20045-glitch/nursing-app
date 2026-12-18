@@ -15,4 +15,7 @@ abstract class BookingsRepository {
 
   /// الحجوزات الموجهة لمقدّم خدمة (للممرض أو المؤسسة).
   Future<List<BookingSummary>> fetchForProvider(String providerId);
+
+  /// تغيير حالة حجز. القاعدة في قاعدة البيانات ترفض أي انتقال غير مسموح.
+  Future<void> updateStatus(String bookingId, String status);
 }

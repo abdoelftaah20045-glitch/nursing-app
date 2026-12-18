@@ -196,5 +196,9 @@
   "priceNotSet": "Aucun tarif défini",
   "nurseEarningsTitle": "Mes revenus",
   "nurseEarningsBody": "Votre montant net des services terminés, après commission.",
-  "nurseEarningsEmpty": "Aucun service terminé"
+  "nurseEarningsEmpty": "Aucun service terminé",
+  "bookingAccept": "Accepter",
+  "bookingDecline": "Refuser",
+  "bookingStart": "Démarrer le service",
+  "bookingComplete": "Terminer le service"
 }

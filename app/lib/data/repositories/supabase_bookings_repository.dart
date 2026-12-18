@@ -33,6 +33,18 @@ class SupabaseBookingsRepository implements BookingsRepository {
   }
 
   @override
+  Future<void> updateStatus(String bookingId, String status) async {
+    try {
+      await _client
+          .from('bookings')
+          .update({'status': status})
+          .eq('id', bookingId);
+    } catch (error) {
+      throw BookingsFailure(detail: error.toString());
+    }
+  }
+
+  @override
   Future<List<BookingSummary>> fetchForProvider(String providerId) async {
     try {
       final rows = await _client

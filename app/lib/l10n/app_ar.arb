@@ -196,5 +196,9 @@
   "priceNotSet": "لم تحدد سعرًا بعد",
   "nurseEarningsTitle": "أرباحي",
   "nurseEarningsBody": "صافي مستحقاتك من الخدمات المكتملة، بعد العمولة.",
-  "nurseEarningsEmpty": "لا توجد خدمات مكتملة بعد"
+  "nurseEarningsEmpty": "لا توجد خدمات مكتملة بعد",
+  "bookingAccept": "قبول",
+  "bookingDecline": "رفض",
+  "bookingStart": "بدء الخدمة",
+  "bookingComplete": "إنهاء الخدمة"
 }

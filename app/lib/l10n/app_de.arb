@@ -196,5 +196,9 @@
   "priceNotSet": "Noch kein Preis",
   "nurseEarningsTitle": "Meine Einnahmen",
   "nurseEarningsBody": "Dein Netto-Betrag aus abgeschlossenen Leistungen nach Provision.",
-  "nurseEarningsEmpty": "Noch keine abgeschlossenen Leistungen"
+  "nurseEarningsEmpty": "Noch keine abgeschlossenen Leistungen",
+  "bookingAccept": "Annehmen",
+  "bookingDecline": "Ablehnen",
+  "bookingStart": "Leistung starten",
+  "bookingComplete": "Leistung abschließen"
 }

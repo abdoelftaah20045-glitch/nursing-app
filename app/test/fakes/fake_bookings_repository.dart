@@ -6,12 +6,19 @@ class FakeBookingsRepository implements BookingsRepository {
     : bookings = bookings ?? <BookingSummary>[];
 
   final List<BookingSummary> bookings;
+  final List<(String, String)> statusUpdates = <(String, String)>[];
   bool fail = false;
 
   @override
   Future<List<BookingSummary>> fetchForPatient(String patientId) async {
     if (fail) throw const BookingsFailure();
     return List<BookingSummary>.unmodifiable(bookings);
+  }
+
+  @override
+  Future<void> updateStatus(String bookingId, String status) async {
+    if (fail) throw const BookingsFailure();
+    statusUpdates.add((bookingId, status));
   }
 
   @override

@@ -196,5 +196,9 @@
   "priceNotSet": "Sin precio definido",
   "nurseEarningsTitle": "Mis ingresos",
   "nurseEarningsBody": "Tu importe neto de los servicios completados, tras la comisión.",
-  "nurseEarningsEmpty": "Aún no hay servicios completados"
+  "nurseEarningsEmpty": "Aún no hay servicios completados",
+  "bookingAccept": "Aceptar",
+  "bookingDecline": "Rechazar",
+  "bookingStart": "Iniciar servicio",
+  "bookingComplete": "Completar servicio"
 }

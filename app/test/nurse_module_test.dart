@@ -175,6 +175,47 @@ void main() {
     expect(find.text('382.50 EGP'), findsOneWidget);
   });
 
+  testWidgets('الممرض يقبل طلب حجز من قائمة حجوزاته', (tester) async {
+    final auth = FakeAuthRepository(initialSession: session);
+    addTearDown(auth.dispose);
+    final profiles = FakeProfileRepository(
+      profiles: {userId: profile()},
+      roles: {
+        userId: const [UserRole.nurse],
+      },
+    );
+    final bookings = FakeBookingsRepository(
+      bookings: const [
+        BookingSummary(
+          id: 'b1',
+          bookingNumber: 'BK-1',
+          status: 'requested',
+          bookingType: 'scheduled',
+          priceMinor: 25000,
+          currency: 'EGP',
+          serviceName: 'تغيير ضماد',
+        ),
+      ],
+    );
+
+    await pumpApp(
+      tester,
+      auth: auth,
+      profiles: profiles,
+      bookings: bookings,
+      nurse: FakeNurseRepository(),
+    );
+
+    await tester.tap(find.text('حجوزاتي').first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('بانتظار الموافقة'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'قبول'));
+    await tester.pumpAndSettle();
+
+    expect(bookings.statusUpdates, contains(('b1', 'confirmed')));
+  });
+
   testWidgets('حساب بلا ملف مهني يرى رسالة واضحة', (tester) async {
     final auth = FakeAuthRepository(initialSession: session);
     addTearDown(auth.dispose);

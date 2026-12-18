@@ -196,5 +196,9 @@
   "priceNotSet": "No price set yet",
   "nurseEarningsTitle": "My earnings",
   "nurseEarningsBody": "Your net amount from completed services, after commission.",
-  "nurseEarningsEmpty": "No completed services yet"
+  "nurseEarningsEmpty": "No completed services yet",
+  "bookingAccept": "Accept",
+  "bookingDecline": "Decline",
+  "bookingStart": "Start service",
+  "bookingComplete": "Complete service"
 }

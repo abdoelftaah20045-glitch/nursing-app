@@ -1216,6 +1216,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد خدمات مكتملة بعد'**
   String get nurseEarningsEmpty;
+
+  /// No description provided for @bookingAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول'**
+  String get bookingAccept;
+
+  /// No description provided for @bookingDecline.
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض'**
+  String get bookingDecline;
+
+  /// No description provided for @bookingStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء الخدمة'**
+  String get bookingStart;
+
+  /// No description provided for @bookingComplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الخدمة'**
+  String get bookingComplete;
 }
 
 class _AppLocalizationsDelegate

@@ -32,16 +32,42 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
   void _load() {
     final account = ref.read(sessionProvider).value;
     final userId = account?.session?.userId;
-    if (userId == null) {
-      setState(() => _future = Future.value(const <BookingSummary>[]));
-      return;
-    }
-    final repository = ref.read(bookingsRepositoryProvider);
+    final role = account?.primaryRole;
+    final bookings = ref.read(bookingsRepositoryProvider);
+    final nurses = ref.read(nurseRepositoryProvider);
+
     setState(() {
-      _future = account?.primaryRole == UserRole.patient
-          ? repository.fetchForPatient(userId)
-          : Future.value(const <BookingSummary>[]);
+      _future = () async {
+        if (userId == null) return <BookingSummary>[];
+        switch (role) {
+          case UserRole.patient:
+            return bookings.fetchForPatient(userId);
+          case UserRole.nurse:
+            // الحجوزات مرتبطة بمقدّم الخدمة، لا بالملف الشخصي.
+            final providerId = await nurses.fetchProviderId(userId);
+            if (providerId == null) return <BookingSummary>[];
+            return bookings.fetchForProvider(providerId);
+          case UserRole.agencyStaff:
+          case UserRole.hospitalStaff:
+          case UserRole.superAdmin:
+          case null:
+            return <BookingSummary>[];
+        }
+      }();
     });
+  }
+
+  Future<void> _changeStatus(BookingSummary booking, String status) async {
+    try {
+      await ref.read(bookingsRepositoryProvider).updateStatus(booking.id, status);
+      _load();
+    } on BookingsFailure {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).errorUnexpected)),
+        );
+      }
+    }
   }
 
   @override
@@ -86,6 +112,12 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
           final upcoming = bookings.where((b) => b.isActive).toList();
           final history = bookings.where((b) => b.isFinished).toList();
 
+          final role = ref.read(sessionProvider).value?.primaryRole;
+          final canAct =
+              role == UserRole.nurse ||
+              role == UserRole.agencyStaff ||
+              role == UserRole.hospitalStaff;
+
           return DefaultTabController(
             length: 2,
             child: Column(
@@ -99,8 +131,18 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
                 Expanded(
                   child: TabBarView(
                     children: [
-                      _BookingList(items: upcoming, emptyLabel: l10n.bookingsEmpty),
-                      _BookingList(items: history, emptyLabel: l10n.bookingsEmpty),
+                      _BookingList(
+                        items: upcoming,
+                        emptyLabel: l10n.bookingsEmpty,
+                        canAct: canAct,
+                        onAction: _changeStatus,
+                      ),
+                      _BookingList(
+                        items: history,
+                        emptyLabel: l10n.bookingsEmpty,
+                        canAct: false,
+                        onAction: _changeStatus,
+                      ),
                     ],
                   ),
                 ),
@@ -114,10 +156,17 @@ class _BookingsPageState extends ConsumerState<BookingsPage> {
 }
 
 class _BookingList extends StatelessWidget {
-  const _BookingList({required this.items, required this.emptyLabel});
+  const _BookingList({
+    required this.items,
+    required this.emptyLabel,
+    this.canAct = false,
+    this.onAction,
+  });
 
   final List<BookingSummary> items;
   final String emptyLabel;
+  final bool canAct;
+  final void Function(BookingSummary, String)? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -128,15 +177,21 @@ class _BookingList extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       itemCount: items.length,
       separatorBuilder: (_, _) => const SizedBox(height: 8),
-      itemBuilder: (context, index) => _BookingCard(booking: items[index]),
+      itemBuilder: (context, index) => _BookingCard(
+        booking: items[index],
+        canAct: canAct,
+        onAction: onAction,
+      ),
     );
   }
 }
 
 class _BookingCard extends StatelessWidget {
-  const _BookingCard({required this.booking});
+  const _BookingCard({required this.booking, this.canAct = false, this.onAction});
 
   final BookingSummary booking;
+  final bool canAct;
+  final void Function(BookingSummary, String)? onAction;
 
   @override
   Widget build(BuildContext context) {
@@ -187,6 +242,49 @@ class _BookingCard extends StatelessWidget {
                 color: theme.colorScheme.primary,
               ),
             ),
+            if (canAct && booking.status == 'requested' && onAction != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: FilledButton(
+                        onPressed: () => onAction!(booking, 'confirmed'),
+                        child: Text(l10n.bookingAccept),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: OutlinedButton(
+                        onPressed: () => onAction!(booking, 'declined'),
+                        child: Text(l10n.bookingDecline),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (canAct && booking.status == 'confirmed' && onAction != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FilledButton.tonal(
+                    onPressed: () => onAction!(booking, 'in_progress'),
+                    child: Text(l10n.bookingStart),
+                  ),
+                ),
+              ),
+            if (canAct && booking.status == 'in_progress' && onAction != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FilledButton(
+                    onPressed: () => onAction!(booking, 'completed'),
+                    child: Text(l10n.bookingComplete),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

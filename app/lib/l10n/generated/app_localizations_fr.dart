@@ -591,4 +591,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nurseEarningsEmpty => 'Aucun service terminé';
+
+  @override
+  String get bookingAccept => 'Accepter';
+
+  @override
+  String get bookingDecline => 'Refuser';
+
+  @override
+  String get bookingStart => 'Démarrer le service';
+
+  @override
+  String get bookingComplete => 'Terminer le service';
 }

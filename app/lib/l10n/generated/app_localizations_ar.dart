@@ -583,4 +583,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nurseEarningsEmpty => 'لا توجد خدمات مكتملة بعد';
+
+  @override
+  String get bookingAccept => 'قبول';
+
+  @override
+  String get bookingDecline => 'رفض';
+
+  @override
+  String get bookingStart => 'بدء الخدمة';
+
+  @override
+  String get bookingComplete => 'إنهاء الخدمة';
 }

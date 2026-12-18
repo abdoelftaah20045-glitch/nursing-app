@@ -589,4 +589,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nurseEarningsEmpty => 'No completed services yet';
+
+  @override
+  String get bookingAccept => 'Accept';
+
+  @override
+  String get bookingDecline => 'Decline';
+
+  @override
+  String get bookingStart => 'Start service';
+
+  @override
+  String get bookingComplete => 'Complete service';
 }
