@@ -51,10 +51,35 @@ class InstitutionProfilePage extends ConsumerWidget {
           }
           final institution = snapshot.data;
           if (institution == null) {
-            return EmptyView(
-              icon: Icons.apartment_outlined,
-              title: l10n.institutionEntryNone,
-              message: l10n.institutionRegisterIntro,
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(Icons.apartment_outlined, size: 48),
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.institutionEntryNone,
+                      style: theme.textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.institutionRegisterIntro,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    FilledButton(
+                      onPressed: () => context.push(Routes.institutionRegister),
+                      child: Text(l10n.institutionRegisterTitle),
+                    ),
+                  ],
+                ),
+              ),
             );
           }
 
