@@ -70,10 +70,7 @@ void main() {
 
   test('الهوية: أزرق طبي وخط Noto Sans Arabic في الوضعين', () {
     expect(AppTheme.light().colorScheme.primary, AppColors.brand);
-    expect(
-      AppTheme.light().textTheme.bodyMedium?.fontFamily,
-      'NotoSansArabic',
-    );
+    expect(AppTheme.light().textTheme.bodyMedium?.fontFamily, 'NotoSansArabic');
     expect(AppTheme.dark().textTheme.bodyMedium?.fontFamily, 'NotoSansArabic');
     expect(AppTheme.light().brightness, Brightness.light);
     expect(AppTheme.dark().brightness, Brightness.dark);
