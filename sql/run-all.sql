@@ -845,6 +845,13 @@ create table if not exists public.providers (
   )
 );
 
+-- مشاركة التتبع المباشر أثناء الحجز: مطفأة افتراضيًا ويشغّلها مقدّم الخدمة بنفسه.
+alter table public.providers
+  add column if not exists share_tracking boolean not null default false;
+
+comment on column public.providers.share_tracking is
+  'هل يوافق مقدّم الخدمة على تسجيل نقاط موقعه أثناء الحجز؟ مطفأة افتراضيًا.';
+
 comment on table public.providers is
   'مقدّم خدمة: ممرض مستقل أو مؤسسة. هذا هو الطرف الذي يُحجز معه.';
 
@@ -1513,6 +1520,20 @@ create table if not exists public.bookings (
   )
 );
 
+-- موظف المؤسسة المسؤول عن هذا الحجز تحديدًا. من دونه لا يرى الطاقم بيانات
+-- المريض الطبية ولا نقاط التتبع، ولو كان يعمل في نفس المؤسسة.
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'bookings'
+      and column_name = 'assigned_staff_profile_id'
+  ) then
+    alter table public.bookings
+      add column assigned_staff_profile_id uuid references public.profiles (id) on delete set null;
+  end if;
+end $$;
+
 comment on table public.bookings is
   'الحجز. institution_id والسعر والعمولة تُملأ من قاعدة البيانات في المُشغّل، لا من التطبيق. '
   'العنوان والإحداثيات نسخة وقت الحجز. التفصيل المالي الثابت في booking_financials.';
@@ -2003,21 +2024,43 @@ grant execute on function app_private.can_track_booking(uuid) to authenticated, 
 
 alter table public.booking_tracking enable row level security;
 
+-- ---------------------------------------------------------------------------
+-- من يقرأ نقاط التتبع؟
+-- المريض صاحب الحجز، أو الممرض صاحب مقدّم الخدمة، أو موظف المؤسسة المعيَّن
+-- على هذا الحجز تحديدًا (assigned_staff_profile_id)، أو المشرف العام.
+-- وفقط أثناء حجز نشط (مؤكد أو جارٍ)، وبشرط أن الممرض شغّل مشاركة التتبع.
+-- ---------------------------------------------------------------------------
+create or replace function app_private.can_read_booking_tracking(p_booking uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1
+    from public.bookings b
+    join public.providers p on p.id = b.provider_id
+    where b.id = p_booking
+      and b.tracking_enabled
+      and b.status in ('confirmed', 'in_progress')
+      and p.share_tracking
+      and (
+        b.patient_id = auth.uid()
+        or app_private.owns_provider(b.provider_id)
+        or coalesce(b.assigned_staff_profile_id = auth.uid(), false)
+        or app_private.is_super_admin()
+      )
+  )
+$$;
+
+grant execute on function app_private.can_read_booking_tracking(uuid)
+  to authenticated, service_role;
+
 drop policy if exists booking_tracking_select on public.booking_tracking;
 create policy booking_tracking_select on public.booking_tracking
   for select to authenticated
-  using (
-    exists (
-      select 1 from public.bookings b
-      where b.id = booking_id
-        and (
-          b.patient_id = auth.uid()
-          or app_private.can_manage_provider(b.provider_id)
-          or (b.institution_id is not null and app_private.is_staff_of(b.institution_id))
-          or app_private.is_super_admin()
-        )
-    )
-  );
+  using (app_private.can_read_booking_tracking(booking_id));
 
 drop policy if exists booking_tracking_insert on public.booking_tracking;
 create policy booking_tracking_insert on public.booking_tracking
@@ -2025,6 +2068,11 @@ create policy booking_tracking_insert on public.booking_tracking
   with check (
     recorded_by = auth.uid()
     and app_private.can_track_booking(booking_id)
+    and exists (
+      select 1 from public.providers p
+      join public.bookings b2 on b2.provider_id = p.id
+      where b2.id = booking_id and p.share_tracking
+    )
     and exists (
       select 1 from public.bookings b
       where b.id = booking_id
@@ -2034,6 +2082,60 @@ create policy booking_tracking_insert on public.booking_tracking
         )
     )
   );
+
+-- ============================================================================
+-- سياسة الاحتفاظ بنقاط التتبع
+-- النقاط تُحذف بمجرد انتهاء الحجز (اكتمال أو إلغاء أو رفض أو عدم حضور)،
+-- وأي بقايا تُحذف بعد 24 ساعة من الانتهاء عبر purge_booking_tracking().
+-- ============================================================================
+create or replace function app_private.purge_booking_tracking_on_end()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.status in ('completed', 'cancelled', 'declined', 'no_show')
+     and new.status is distinct from old.status then
+    delete from public.booking_tracking where booking_id = new.id;
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists bookings_purge_tracking on public.bookings;
+create trigger bookings_purge_tracking
+  after update of status on public.bookings
+  for each row execute function app_private.purge_booking_tracking_on_end();
+
+-- حذف البقايا: أي نقطة لحجز منتهٍ منذ أكثر من 24 ساعة.
+-- تُستدعى من مجدول (pg_cron أو Edge Function) أو يدويًا من المشرف العام.
+create or replace function public.purge_booking_tracking()
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_deleted integer;
+begin
+  if not (app_private.is_super_admin() or auth.role() = 'service_role') then
+    raise exception 'حذف نقاط التتبع متاح للمشرف العام أو الخدمة فقط' using errcode = '42501';
+  end if;
+
+  delete from public.booking_tracking bt
+  using public.bookings b
+  where bt.booking_id = b.id
+    and b.status in ('completed', 'cancelled', 'declined', 'no_show')
+    and coalesce(b.completed_at, b.cancelled_at, b.updated_at) < now() - interval '24 hours';
+
+  get diagnostics v_deleted = row_count;
+  return v_deleted;
+end $$;
+
+comment on function public.purge_booking_tracking is
+  'يحذف نقاط تتبع الحجوزات المنتهية بعد 24 ساعة. يُشغَّل دوريًا من مجدول.';
+
+grant execute on function public.purge_booking_tracking() to authenticated, service_role;
 
 -- ===================== 19_patient_profiles.sql =====================
 -- ============================================================================
@@ -2070,7 +2172,8 @@ create trigger patient_profiles_set_updated_at
   before update on public.patient_profiles
   for each row execute function app_private.set_updated_at();
 
--- هل المستخدم الحالي طرف معالج في حجز قائم مع هذا المريض؟
+-- الطرف المعالج = الممرض صاحب مقدّم الخدمة، أو موظف المؤسسة المعيَّن على هذا
+-- الحجز تحديدًا. مجرد العمل في نفس المؤسسة لا يكفي.
 create or replace function app_private.is_treating_patient(p_patient uuid)
 returns boolean
 language sql
@@ -2082,14 +2185,16 @@ as $$
     select 1
     from public.bookings b
     where b.patient_id = p_patient
-      and b.status in ('requested', 'confirmed', 'in_progress')
+      and b.status in ('confirmed', 'in_progress')
       and (
-        app_private.can_manage_provider(b.provider_id)
-        or (b.institution_id is not null and app_private.is_staff_of(b.institution_id))
+        app_private.owns_provider(b.provider_id)
+        or coalesce(b.assigned_staff_profile_id = auth.uid(), false)
       )
   )
 $$;
 
+-- قراءة الصف الكامل محصورة بصاحبه والمشرف العام. الطاقم المعالج لا يقرأ الجدول
+-- مباشرة؛ يقرأ الحقول الطبية الدنيا عبر booking_patient_medical() وبموافقة صريحة.
 create or replace function app_private.can_read_patient_medical(p_patient uuid)
 returns boolean
 language sql
@@ -2097,9 +2202,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select p_patient = auth.uid()
-    or app_private.is_super_admin()
-    or app_private.is_treating_patient(p_patient)
+  select p_patient = auth.uid() or app_private.is_super_admin()
 $$;
 
 grant execute on function
@@ -2124,6 +2227,70 @@ create policy patient_profiles_update on public.patient_profiles
   for update to authenticated
   using (profile_id = auth.uid())
   with check (profile_id = auth.uid());
+
+-- ---------------------------------------------------------------------------
+-- الحد الأدنى الذي يحتاجه المعالج فعليًا قبل الزيارة.
+-- بلا تاريخ ميلاد، بلا نوع، بلا جهات اتصال طوارئ، بلا لغة مفضّلة.
+-- الشروط: موافقة المريض الصريحة + حجز نشط + أن يكون الطالب معيَّنًا على هذا الحجز.
+-- ---------------------------------------------------------------------------
+create or replace function public.booking_patient_medical(p_booking uuid)
+returns table (
+  blood_type          text,
+  allergies           text,
+  chronic_conditions  text,
+  current_medications text,
+  mobility_notes      text,
+  notes_for_provider  text
+)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_patient uuid;
+  v_status  public.booking_status;
+  v_allowed boolean;
+  v_consent boolean;
+begin
+  select b.patient_id, b.status,
+         (app_private.owns_provider(b.provider_id)
+          or coalesce(b.assigned_staff_profile_id = auth.uid(), false))
+    into v_patient, v_status, v_allowed
+  from public.bookings b
+  where b.id = p_booking;
+
+  if v_patient is null then
+    return;
+  end if;
+
+  if not coalesce(v_allowed, false) and not app_private.is_super_admin() then
+    return;
+  end if;
+
+  if v_status not in ('confirmed', 'in_progress') then
+    return;
+  end if;
+
+  select pp.medical_share_consent into v_consent
+  from public.patient_profiles pp
+  where pp.profile_id = v_patient;
+
+  if not coalesce(v_consent, false) then
+    return;
+  end if;
+
+  return query
+  select pp.blood_type, pp.allergies, pp.chronic_conditions,
+         pp.current_medications, pp.mobility_notes, pp.notes_for_provider
+  from public.patient_profiles pp
+  where pp.profile_id = v_patient;
+end $$;
+
+comment on function public.booking_patient_medical is
+  'الحقول الطبية الدنيا للمعالج المعيَّن على حجز نشط وبموافقة المريض الصريحة.';
+
+grant execute on function public.booking_patient_medical(uuid) to authenticated, service_role;
 
 -- ===================== 20_patient_addresses.sql =====================
 -- ============================================================================
@@ -3203,6 +3370,8 @@ alter table public.patient_profiles
 comment on column public.patient_profiles.medical_share_consent is
   'موافقة صريحة على إظهار الحقول الطبية للممرض المعالج في حجز قائم.';
 
+-- قراءة صف الملف الطبي الكامل: صاحبه أو المشرف العام فقط.
+-- الطاقم المعيَّن يقرأ الحقول الدنيا عبر public.booking_patient_medical().
 create or replace function app_private.can_read_patient_medical(p_patient uuid)
 returns boolean
 language sql
@@ -3210,18 +3379,12 @@ stable
 security definer
 set search_path = ''
 as $$
-  select
-    p_patient = auth.uid()
-    or app_private.is_super_admin()
-    or (
-      coalesce((
-        select pp.medical_share_consent
-        from public.patient_profiles pp
-        where pp.profile_id = p_patient
-      ), false)
-      and app_private.is_treating_patient(p_patient)
-    )
+  select p_patient = auth.uid() or app_private.is_super_admin()
 $$;
+
+-- ملاحظة أمنية: هذه الدالة لم تعد تفتح قراءة الصف الكامل؛ سياسة الجدول تسمح
+-- لصاحبه والمشرف العام فقط، والطاقم المعيَّن يقرأ الحقول الدنيا عبر
+-- public.booking_patient_medical().
 
 -- الموافقة تُسجَّل بوقتها كلما تغيّرت.
 create or replace function app_private.track_medical_consent()
@@ -4273,20 +4436,25 @@ grant select, insert, update, delete on public.nurse_service_areas to authentica
 -- ---------------------------------------------------------------------------
 -- البحث: يعرض المنطقة والمسافة التقريبية فقط، ولا يكشف الإحداثيات أبدًا
 -- ---------------------------------------------------------------------------
--- النسخة السابقة (بلا فلترة المنطقة) تُحذف لتفادي التحميل الزائد على الدالة.
+-- النسخ السابقة تُحذف: النسخة الحالية لا تقبل أي إحداثيات من العميل.
 drop function if exists public.search_providers(
   uuid, integer, numeric, public.service_location, double precision,
   double precision, double precision, text, integer
 );
+drop function if exists public.search_providers(
+  uuid, integer, numeric, public.service_location, double precision,
+  double precision, double precision, text, integer, text, text
+);
 
+-- البحث: المسافة تُحسب على السيرفر من إحداثيات محفوظة (موقع الممرض + عنوان
+-- المريض الافتراضي)، وتُعرض كنطاق تقريبي فقط: 0-2 أو 2-5 أو 5-10 أو +10 كم.
+-- لا تُقبل إحداثيات من العميل، ولا يُرجع أي رقم مسافة دقيق ولا أي إحداثيات.
 create or replace function public.search_providers(
   p_service          uuid default null,
   p_max_price_minor  integer default null,
   p_min_rating       numeric default null,
   p_location         public.service_location default null,
-  p_lat              double precision default null,
-  p_lon              double precision default null,
-  p_max_distance_km  double precision default null,
+  p_max_band         text default null,
   p_sort             text default 'best',
   p_limit            integer default 30,
   p_governorate      text default null,
@@ -4300,7 +4468,7 @@ returns table (
   currency          text,
   rating            numeric,
   reviews_count     integer,
-  distance_km       double precision,
+  distance_band     text,
   is_verified       boolean,
   has_availability  boolean,
   match_score       numeric,
@@ -4313,7 +4481,16 @@ stable
 security definer
 set search_path = ''
 as $$
-  with base as (
+  with origin as (
+    -- عنوان المريض الافتراضي، من قاعدة البيانات لا من التطبيق.
+    select pa.latitude, pa.longitude
+    from public.patient_addresses pa
+    where pa.patient_id = auth.uid()
+      and pa.is_default
+      and pa.latitude is not null
+      and pa.longitude is not null
+    limit 1
+  ), base as (
     select
       p.id as provider_id,
       p.display_name,
@@ -4324,8 +4501,8 @@ as $$
       coalesce(r.rating, 0)::numeric as rating,
       coalesce(r.reviews_count, 0) as reviews_count,
       case
-        when p_lat is not null and p_lon is not null and loc.latitude is not null
-          then app_private.distance_km(p_lat, p_lon, loc.latitude, loc.longitude)
+        when o.latitude is not null and loc.latitude is not null
+          then app_private.distance_km(o.latitude, o.longitude, loc.latitude, loc.longitude)
         else null
       end as distance_km,
       exists (
@@ -4335,6 +4512,7 @@ as $$
       area.governorate as area_governorate,
       area.city as area_city
     from public.providers p
+    left join origin o on true
     left join public.nurse_profiles np on np.provider_id = p.id
     left join public.provider_locations loc on loc.provider_id = p.id
     left join public.nurse_service_areas area on area.provider_id = p.id
@@ -4374,18 +4552,34 @@ as $$
             and p_location = any (s2.service_locations)
         )
       )
-  ), scored as (
+  ), banded as (
     select
       base.*,
-      (
-        (case when base.is_verified then 2 else 0 end)
-        + (case when base.has_availability then 1 else 0 end)
-        + (case when base.reviews_count > 0 then 1 else 0 end)
-        + coalesce(base.rating, 0) / 5
-      )::numeric as score
+      case
+        when base.distance_km is null then null
+        when base.distance_km <= 2 then '0-2'
+        when base.distance_km <= 5 then '2-5'
+        when base.distance_km <= 10 then '5-10'
+        else '10+'
+      end as distance_band
     from base
-    where (p_max_distance_km is null or base.distance_km is null
-           or base.distance_km <= p_max_distance_km)
+  ), scored as (
+    select
+      banded.*,
+      (
+        (case when banded.is_verified then 2 else 0 end)
+        + (case when banded.has_availability then 1 else 0 end)
+        + (case when banded.reviews_count > 0 then 1 else 0 end)
+        + coalesce(banded.rating, 0) / 5
+      )::numeric as score
+    from banded
+    where (
+      p_max_band is null
+      or btrim(p_max_band) = ''
+      or (p_max_band = '2' and banded.distance_band = '0-2')
+      or (p_max_band = '5' and banded.distance_band in ('0-2', '2-5'))
+      or (p_max_band = '10' and banded.distance_band in ('0-2', '2-5', '5-10'))
+    )
   )
   select
     scored.provider_id,
@@ -4395,7 +4589,7 @@ as $$
     scored.currency,
     scored.rating,
     scored.reviews_count,
-    scored.distance_km,
+    scored.distance_band,
     scored.is_verified,
     scored.has_availability,
     scored.score as match_score,
@@ -4403,7 +4597,7 @@ as $$
       case when scored.is_verified then 'verified' end,
       case when scored.has_availability then 'has_availability' end,
       case when scored.reviews_count > 0 then 'rated' end,
-      case when scored.distance_km is not null and scored.distance_km <= 5 then 'nearby' end,
+      case when scored.distance_band in ('0-2', '2-5') then 'nearby' end,
       case when scored.price_minor is not null then 'has_price' end,
       case when scored.area_city is not null then 'in_area' end
     ], null) as match_reasons,
@@ -4413,20 +4607,18 @@ as $$
   order by
     case when p_sort = 'price' then scored.price_minor end asc nulls last,
     case when p_sort = 'rating' then scored.rating end desc,
-    case when p_sort = 'distance' then scored.distance_km end asc nulls last,
+    case when p_sort = 'distance' then scored.distance_band end asc nulls last,
     scored.score desc,
     scored.reviews_count desc
   limit greatest(1, least(coalesce(p_limit, 30), 100));
 $$;
 
 comment on function public.search_providers(
-  uuid, integer, numeric, public.service_location, double precision,
-  double precision, double precision, text, integer, text, text
-) is 'بحث الممرضين المعتمدين: السعر الحالي والتقييم والمسافة والمنطقة وأسباب المطابقة.';
+  uuid, integer, numeric, public.service_location, text, text, integer, text, text
+) is 'بحث الممرضين المعتمدين: السعر الحالي والتقييم ونطاق مسافة تقريبي وأسباب مطابقة.';
 
 grant execute on function public.search_providers(
-  uuid, integer, numeric, public.service_location, double precision,
-  double precision, double precision, text, integer, text, text
+  uuid, integer, numeric, public.service_location, text, text, integer, text, text
 ) to authenticated;
 
 commit;

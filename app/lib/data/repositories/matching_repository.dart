@@ -16,9 +16,9 @@ abstract class MatchingRepository {
     int? maxPriceMinor,
     double? minRating,
     String? location,
-    double? latitude,
-    double? longitude,
-    double? maxDistanceKm,
+    String? maxBand,
+    String? governorate,
+    String? city,
     String sort = 'best',
     int limit = 30,
   });

@@ -1847,12 +1847,6 @@ abstract class AppLocalizations {
   /// **'التقييم {rating} ({count} مراجعة)'**
   String searchRatingValue(Object count, Object rating);
 
-  /// No description provided for @searchDistance.
-  ///
-  /// In ar, this message translates to:
-  /// **'يبعد {km} كم'**
-  String searchDistance(Object km);
-
   /// No description provided for @reasonVerified.
   ///
   /// In ar, this message translates to:
@@ -2338,6 +2332,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تظهر بعد اعتماد حسابك'**
   String get catalogPendingApproval;
+
+  /// No description provided for @searchDistanceBand.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسافة التقريبية: {band} كم'**
+  String searchDistanceBand(Object band);
 }
 
 class _AppLocalizationsDelegate

@@ -229,16 +229,16 @@ select pg_temp.assert_value('العجمي',
 -- 4) البحث بفلترة المنطقة والمسافة، بلا كشف الإحداثيات
 -- ---------------------------------------------------------------------------
 select pg_temp.assert_count(1,
-  $$select count(*) from public.search_providers(null, null, null, null, 31.2, 29.95, null, 'best', 50, 'الإسكندرية', null)$$,
+  $$select count(*) from public.search_providers(null, null, null, null, null, 'best', 50, 'الإسكندرية', null)$$,
   'البحث بالمحافظة يرجع الممرضة');
 
 select pg_temp.assert_count(0,
-  $$select count(*) from public.search_providers(null, null, null, null, null, null, null, 'best', 50, 'القاهرة', null)$$,
+  $$select count(*) from public.search_providers(null, null, null, null, null, 'best', 50, 'القاهرة', null)$$,
   'البحث بمحافظة أخرى لا يرجعها');
 
 select pg_temp.assert_count(1,
-  $$select count(*) from public.search_providers(null, null, null, null, null, null, null, 'best', 50)
-     where area_city = 'العجمي' and distance_km is null$$,
-  'البحث يعرض المدينة والمسافة دون إحداثيات');
+  $$select count(*) from public.search_providers(null, null, null, null, null, 'best', 50)
+     where area_city = 'العجمي' and distance_band is null$$,
+  'البحث يعرض المدينة بلا إحداثيات ولا رقم مسافة دقيق');
 
 select 'OWNER DECISIONS TESTS PASSED' as result;

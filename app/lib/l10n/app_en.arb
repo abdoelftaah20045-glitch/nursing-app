@@ -302,7 +302,6 @@
   "searchRatingAny": "Any rating",
   "searchEmpty": "No nurse matches these filters",
   "searchRatingValue": "Rating {rating} ({count} reviews)",
-  "searchDistance": "{km} km away",
   "reasonVerified": "Verified",
   "reasonAvailability": "Has available hours",
   "reasonRated": "Has reviews",
@@ -383,5 +382,6 @@
   "catalogFilterEligible": "Services I can provide",
   "catalogEligible": "You can provide this",
   "catalogNeedsCredential": "Needs a credential you have not added",
-  "catalogPendingApproval": "Visible after your account is approved"
+  "catalogPendingApproval": "Visible after your account is approved",
+  "searchDistanceBand": "Approximate distance: {band} km"
 }

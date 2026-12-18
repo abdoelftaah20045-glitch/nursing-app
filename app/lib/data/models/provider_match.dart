@@ -8,7 +8,7 @@ class ProviderMatch {
     this.currency = 'EGP',
     this.rating = 0,
     this.reviewsCount = 0,
-    this.distanceKm,
+    this.distanceBand,
     this.isVerified = false,
     this.hasAvailability = false,
     this.matchScore = 0,
@@ -22,7 +22,9 @@ class ProviderMatch {
   final String currency;
   final double rating;
   final int reviewsCount;
-  final double? distanceKm;
+
+  /// نطاق تقريبي فقط: 0-2 أو 2-5 أو 5-10 أو 10+ كم. لا رقم دقيق ولا إحداثيات.
+  final String? distanceBand;
   final bool isVerified;
   final bool hasAvailability;
   final double matchScore;
@@ -39,7 +41,7 @@ class ProviderMatch {
     currency: (map['currency'] as String?) ?? 'EGP',
     rating: (map['rating'] as num?)?.toDouble() ?? 0,
     reviewsCount: (map['reviews_count'] as num?)?.toInt() ?? 0,
-    distanceKm: (map['distance_km'] as num?)?.toDouble(),
+    distanceBand: map['distance_band'] as String?,
     isVerified: (map['is_verified'] as bool?) ?? false,
     hasAvailability: (map['has_availability'] as bool?) ?? false,
     matchScore: (map['match_score'] as num?)?.toDouble() ?? 0,

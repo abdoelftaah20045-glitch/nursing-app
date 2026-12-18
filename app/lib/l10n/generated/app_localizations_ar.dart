@@ -907,11 +907,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String searchDistance(Object km) {
-    return 'يبعد $km كم';
-  }
-
-  @override
   String get reasonVerified => 'موثّق';
 
   @override
@@ -1162,4 +1157,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catalogPendingApproval => 'تظهر بعد اعتماد حسابك';
+
+  @override
+  String searchDistanceBand(Object band) {
+    return 'المسافة التقريبية: $band كم';
+  }
 }

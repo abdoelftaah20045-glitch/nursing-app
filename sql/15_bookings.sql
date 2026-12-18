@@ -55,6 +55,20 @@ create table if not exists public.bookings (
   )
 );
 
+-- موظف المؤسسة المسؤول عن هذا الحجز تحديدًا. من دونه لا يرى الطاقم بيانات
+-- المريض الطبية ولا نقاط التتبع، ولو كان يعمل في نفس المؤسسة.
+do $$
+begin
+  if not exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'bookings'
+      and column_name = 'assigned_staff_profile_id'
+  ) then
+    alter table public.bookings
+      add column assigned_staff_profile_id uuid references public.profiles (id) on delete set null;
+  end if;
+end $$;
+
 comment on table public.bookings is
   'الحجز. institution_id والسعر والعمولة تُملأ من قاعدة البيانات في المُشغّل، لا من التطبيق. '
   'العنوان والإحداثيات نسخة وقت الحجز. التفصيل المالي الثابت في booking_financials.';

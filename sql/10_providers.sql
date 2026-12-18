@@ -24,6 +24,13 @@ create table if not exists public.providers (
   )
 );
 
+-- مشاركة التتبع المباشر أثناء الحجز: مطفأة افتراضيًا ويشغّلها مقدّم الخدمة بنفسه.
+alter table public.providers
+  add column if not exists share_tracking boolean not null default false;
+
+comment on column public.providers.share_tracking is
+  'هل يوافق مقدّم الخدمة على تسجيل نقاط موقعه أثناء الحجز؟ مطفأة افتراضيًا.';
+
 comment on table public.providers is
   'مقدّم خدمة: ممرض مستقل أو مؤسسة. هذا هو الطرف الذي يُحجز معه.';
 

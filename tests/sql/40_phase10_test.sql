@@ -73,24 +73,43 @@ values ('d2000000-0000-4000-8000-000000000002', 40000, 'EGP', 'visit')
 on conflict do nothing;
 
 select pg_temp.assert_count(2,
-  $$ select count(*) from public.search_providers(null, null, null, null, null, null, null, 'best', 50) $$,
+  $$ select count(*) from public.search_providers(null, null, null, null, null, 'best', 50) $$,
   'غير المعتمد لا يظهر في البحث');
 
 select pg_temp.assert_count(1,
-  $$ select count(*) from public.search_providers(null, 30000, null, null, null, null, null, 'price', 50) $$,
+  $$ select count(*) from public.search_providers(null, 30000, null, null, null, 'price', 50) $$,
   'الفلترة بالسعر');
 
 select pg_temp.assert_count(1,
-  $$ select count(*) from public.search_providers(null, null, null, null, null, null, null, 'rating', 50)
+  $$ select count(*) from public.search_providers(null, null, null, null, null, 'rating', 50)
      where match_reasons @> array['verified']::text[] $$,
   'الممرض الموثّق له سبب مطابقة verified');
 
-select pg_temp.assert_count(1,
-  $$ select count(*) from public.search_providers(null, null, null, null, 31.2, 29.9, 20, 'distance', 50) $$,
-  'الفلترة بالمسافة');
+-- المسافة تُحسب على السيرفر من عنوان المريض الافتراضي، وتُعرض كنطاق تقريبي.
+reset role;
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('d9000000-0000-4000-8000-000000000001', 'p10@test.local', '{"full_name":"مريض البحث","requested_role":"patient"}')
+on conflict (id) do nothing;
+insert into public.patient_profiles (profile_id) values ('d9000000-0000-4000-8000-000000000001')
+on conflict (profile_id) do nothing;
+insert into public.patient_addresses (patient_id, label, address_line, city, latitude, longitude, is_default)
+values ('d9000000-0000-4000-8000-000000000001', 'البيت', 'شارع سموحة 1', 'الإسكندرية',
+        31.2001, 29.9187, true)
+on conflict do nothing;
+set role authenticated;
+select pg_temp.act_as('d9000000-0000-4000-8000-000000000001');
 
 select pg_temp.assert_count(1,
-  $$ select count(*) from public.search_providers(null, null, null, null, null, null, null, 'price', 50)
+  $$ select count(*) from public.search_providers(null, null, null, null, '2', 'distance', 50) $$,
+  'الفلترة بنطاق المسافة');
+
+select pg_temp.assert_count(1,
+  $$ select count(*) from public.search_providers(null, null, null, null, null, 'best', 50)
+     where distance_band = '0-2' $$,
+  'النطاق التقريبي 0-2 كم بدل رقم دقيق');
+
+select pg_temp.assert_count(1,
+  $$ select count(*) from public.search_providers(null, null, null, null, null, 'price', 50)
      where provider_id = 'd1000000-0000-4000-8000-000000000001'
        and price_minor = 25000 $$,
   'السعر الحالي في النتيجة');

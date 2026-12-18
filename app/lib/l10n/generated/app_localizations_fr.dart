@@ -923,11 +923,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String searchDistance(Object km) {
-    return 'À $km km';
-  }
-
-  @override
   String get reasonVerified => 'Vérifié';
 
   @override
@@ -1183,4 +1178,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get catalogPendingApproval => 'Visible après validation de ton compte';
+
+  @override
+  String searchDistanceBand(Object band) {
+    return 'Distance approximative : $band km';
+  }
 }

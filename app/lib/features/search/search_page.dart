@@ -206,9 +206,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                                       match.rating.toStringAsFixed(1),
                                       match.reviewsCount,
                                     ),
-                                  if (match.distanceKm != null)
-                                    l10n.searchDistance(
-                                      match.distanceKm!.toStringAsFixed(1),
+                                  if (match.distanceBand != null)
+                                    l10n.searchDistanceBand(
+                                      match.distanceBand!,
                                     ),
                                 ].join(' — '),
                                 style: theme.textTheme.bodySmall,

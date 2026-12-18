@@ -302,7 +302,6 @@
   "searchRatingAny": "أي تقييم",
   "searchEmpty": "لا يوجد ممرض مطابق لهذه المعايير",
   "searchRatingValue": "التقييم {rating} ({count} مراجعة)",
-  "searchDistance": "يبعد {km} كم",
   "reasonVerified": "موثّق",
   "reasonAvailability": "لديه أوقات متاحة",
   "reasonRated": "له تقييمات",
@@ -383,5 +382,6 @@
   "catalogFilterEligible": "الخدمات التي أستطيع تقديمها",
   "catalogEligible": "يمكنك تقديمها",
   "catalogNeedsCredential": "تحتاج مؤهلًا غير مسجّل عندك",
-  "catalogPendingApproval": "تظهر بعد اعتماد حسابك"
+  "catalogPendingApproval": "تظهر بعد اعتماد حسابك",
+  "searchDistanceBand": "المسافة التقريبية: {band} كم"
 }

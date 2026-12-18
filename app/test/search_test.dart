@@ -37,7 +37,7 @@ FakeMatchingRepository matchingFake() => FakeMatchingRepository(
       currency: 'EGP',
       rating: 4.8,
       reviewsCount: 12,
-      distanceKm: 3.4,
+      distanceBand: '2-5',
       isVerified: true,
       hasAvailability: true,
       matchReasons: ['verified', 'has_availability', 'rated', 'nearby'],
@@ -75,7 +75,7 @@ void main() {
     expect(find.text('سعيد فؤاد'), findsOneWidget);
     expect(find.text('موثّق'), findsOneWidget);
     expect(find.text('قريب منك'), findsOneWidget);
-    expect(find.textContaining('يبعد 3.4 كم'), findsOneWidget);
+    expect(find.textContaining('المسافة التقريبية: 2-5 كم'), findsOneWidget);
 
     await tester.tap(find.text('الأفضل مطابقة'));
     await tester.pumpAndSettle();

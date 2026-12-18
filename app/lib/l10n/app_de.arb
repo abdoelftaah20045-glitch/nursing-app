@@ -302,7 +302,6 @@
   "searchRatingAny": "Beliebige Bewertung",
   "searchEmpty": "Keine Pflegekraft passt zu diesen Filtern",
   "searchRatingValue": "Bewertung {rating} ({count} Rezensionen)",
-  "searchDistance": "{km} km entfernt",
   "reasonVerified": "Verifiziert",
   "reasonAvailability": "Hat verfügbare Zeiten",
   "reasonRated": "Hat Bewertungen",
@@ -383,5 +382,6 @@
   "catalogFilterEligible": "Leistungen, die ich anbieten kann",
   "catalogEligible": "Du kannst das anbieten",
   "catalogNeedsCredential": "Erfordert eine Qualifikation, die dir fehlt",
-  "catalogPendingApproval": "Sichtbar nach Freigabe deines Kontos"
+  "catalogPendingApproval": "Sichtbar nach Freigabe deines Kontos",
+  "searchDistanceBand": "Ungefähre Entfernung: {band} km"
 }

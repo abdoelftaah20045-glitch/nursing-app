@@ -302,7 +302,6 @@
   "searchRatingAny": "Toute note",
   "searchEmpty": "Aucun infirmier ne correspond à ces filtres",
   "searchRatingValue": "Note {rating} ({count} avis)",
-  "searchDistance": "À {km} km",
   "reasonVerified": "Vérifié",
   "reasonAvailability": "A des horaires disponibles",
   "reasonRated": "A des avis",
@@ -383,5 +382,6 @@
   "catalogFilterEligible": "Services que je peux fournir",
   "catalogEligible": "Tu peux fournir ce service",
   "catalogNeedsCredential": "Nécessite une qualification que tu n'as pas",
-  "catalogPendingApproval": "Visible après validation de ton compte"
+  "catalogPendingApproval": "Visible après validation de ton compte",
+  "searchDistanceBand": "Distance approximative : {band} km"
 }

@@ -23,6 +23,17 @@ as $$
   )::uuid
 $$;
 
+-- نفس دالة Supabase: دور الطلب (anon / authenticated / service_role).
+create or replace function auth.role() returns text
+language sql stable
+as $$
+  select coalesce(
+    nullif(current_setting('request.jwt.claim.role', true), ''),
+    (nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role'),
+    current_user
+  )
+$$;
+
 do $$
 begin
   if not exists (select 1 from pg_roles where rolname = 'anon') then

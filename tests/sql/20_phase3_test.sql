@@ -143,20 +143,37 @@ update public.patient_profiles set medical_share_consent = true
 where profile_id = 'c1000000-0000-4000-8000-000000000004';
 
 select pg_temp.act3('c1000000-0000-4000-8000-000000000003');
-select pg_temp.assert_count(1, $$select count(*) from public.patient_profiles$$,
-  'الممرضة المعالجة ترى الملف الطبي بعد موافقة المريضة');
+-- القراءة المباشرة للصف الكامل لم تعد مسموحة للطاقم؛ الحقول الدنيا فقط عبر الدالة.
+select pg_temp.assert_count(0, $$select count(*) from public.patient_profiles$$,
+  'الممرضة لا تقرأ صف الملف الطبي كاملًا حتى بعد الموافقة');
+select pg_temp.assert_count(0,
+  $$select count(*) from public.booking_patient_medical('c5000000-0000-4000-8000-000000000001')$$,
+  'لا حقول طبية قبل تأكيد الحجز');
 select pg_temp.assert_count(1, $$select count(*) from public.nurse_credentials$$,
   'الممرضة ترى ترخيصها');
 
 update public.bookings set status = 'confirmed'
 where id = 'c5000000-0000-4000-8000-000000000001';
 
+-- بعد التأكيد وبالموافقة: الحقول الدنيا تظهر للممرضة المعالجة فقط.
+select pg_temp.assert_count(1,
+  $$select count(*) from public.booking_patient_medical('c5000000-0000-4000-8000-000000000001')$$,
+  'الممرضة المعالجة ترى الحقول الطبية الدنيا بعد التأكيد والموافقة');
+
 select pg_temp.assert_value('true',
   $$select (count(*) > 0)::text from public.booking_status_history
     where booking_id = 'c5000000-0000-4000-8000-000000000001' and to_status = 'confirmed'$$,
   'تغيير الحالة يُسجَّل في التاريخ');
 
--- التتبع: الممرضة تسجّل نقطة، ومريض آخر لا يستطيع
+-- التتبع: يحتاج تفعيل التتبع للحجز ومشاركة الممرضة الصريحة.
+reset role;
+update public.bookings set tracking_enabled = true
+where id = 'c5000000-0000-4000-8000-000000000001';
+update public.providers set share_tracking = true
+where id = 'c3000000-0000-4000-8000-000000000001';
+set role authenticated;
+
+select pg_temp.act3('c1000000-0000-4000-8000-000000000003');
 insert into public.booking_tracking (booking_id, recorded_by, latitude, longitude)
 values ('c5000000-0000-4000-8000-000000000001', 'c1000000-0000-4000-8000-000000000003', 29.961, 31.251);
 
@@ -227,8 +244,13 @@ select pg_temp.assert_count(1, $$select count(*) from public.complaints$$,
   'موظفة الوكالة ترى شكوى مؤسستها');
 select pg_temp.assert_count(1, $$select count(*) from public.nurse_credentials$$,
   'موظفة الوكالة ترى ترخيص ممرضتها');
-select pg_temp.assert_count(1, $$select count(*) from public.patient_profiles$$,
-  'موظفة الوكالة ترى الملف الطبي لطرف معالج في حجز قائم');
+-- بعد المراجعة الأمنية: موظفة الوكالة لا تقرأ صف الملف الطبي إلا لو كانت
+-- معيَّنة على الحجز، وفي هذه الحالة تقرأ الحقول الدنيا فقط عبر الدالة.
+select pg_temp.assert_count(0, $$select count(*) from public.patient_profiles$$,
+  'موظفة الوكالة لا تقرأ صف الملف الطبي كاملًا ولو كان حجز قائم');
+select pg_temp.assert_count(0,
+  $$select count(*) from public.booking_patient_medical('c5000000-0000-4000-8000-000000000001')$$,
+  'موظفة غير معيَّنة على الحجز لا ترى الحقول الطبية');
 
 -- حتى المشرف العام لا يعدّل لقطة مالية (المُشغّل يمنع)
 select pg_temp.act3('c1000000-0000-4000-8000-000000000001');

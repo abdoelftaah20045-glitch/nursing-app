@@ -32,7 +32,8 @@ create trigger patient_profiles_set_updated_at
   before update on public.patient_profiles
   for each row execute function app_private.set_updated_at();
 
--- هل المستخدم الحالي طرف معالج في حجز قائم مع هذا المريض؟
+-- الطرف المعالج = الممرض صاحب مقدّم الخدمة، أو موظف المؤسسة المعيَّن على هذا
+-- الحجز تحديدًا. مجرد العمل في نفس المؤسسة لا يكفي.
 create or replace function app_private.is_treating_patient(p_patient uuid)
 returns boolean
 language sql
@@ -44,14 +45,16 @@ as $$
     select 1
     from public.bookings b
     where b.patient_id = p_patient
-      and b.status in ('requested', 'confirmed', 'in_progress')
+      and b.status in ('confirmed', 'in_progress')
       and (
-        app_private.can_manage_provider(b.provider_id)
-        or (b.institution_id is not null and app_private.is_staff_of(b.institution_id))
+        app_private.owns_provider(b.provider_id)
+        or coalesce(b.assigned_staff_profile_id = auth.uid(), false)
       )
   )
 $$;
 
+-- قراءة الصف الكامل محصورة بصاحبه والمشرف العام. الطاقم المعالج لا يقرأ الجدول
+-- مباشرة؛ يقرأ الحقول الطبية الدنيا عبر booking_patient_medical() وبموافقة صريحة.
 create or replace function app_private.can_read_patient_medical(p_patient uuid)
 returns boolean
 language sql
@@ -59,9 +62,7 @@ stable
 security definer
 set search_path = ''
 as $$
-  select p_patient = auth.uid()
-    or app_private.is_super_admin()
-    or app_private.is_treating_patient(p_patient)
+  select p_patient = auth.uid() or app_private.is_super_admin()
 $$;
 
 grant execute on function
@@ -86,3 +87,67 @@ create policy patient_profiles_update on public.patient_profiles
   for update to authenticated
   using (profile_id = auth.uid())
   with check (profile_id = auth.uid());
+
+-- ---------------------------------------------------------------------------
+-- الحد الأدنى الذي يحتاجه المعالج فعليًا قبل الزيارة.
+-- بلا تاريخ ميلاد، بلا نوع، بلا جهات اتصال طوارئ، بلا لغة مفضّلة.
+-- الشروط: موافقة المريض الصريحة + حجز نشط + أن يكون الطالب معيَّنًا على هذا الحجز.
+-- ---------------------------------------------------------------------------
+create or replace function public.booking_patient_medical(p_booking uuid)
+returns table (
+  blood_type          text,
+  allergies           text,
+  chronic_conditions  text,
+  current_medications text,
+  mobility_notes      text,
+  notes_for_provider  text
+)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  v_patient uuid;
+  v_status  public.booking_status;
+  v_allowed boolean;
+  v_consent boolean;
+begin
+  select b.patient_id, b.status,
+         (app_private.owns_provider(b.provider_id)
+          or coalesce(b.assigned_staff_profile_id = auth.uid(), false))
+    into v_patient, v_status, v_allowed
+  from public.bookings b
+  where b.id = p_booking;
+
+  if v_patient is null then
+    return;
+  end if;
+
+  if not coalesce(v_allowed, false) and not app_private.is_super_admin() then
+    return;
+  end if;
+
+  if v_status not in ('confirmed', 'in_progress') then
+    return;
+  end if;
+
+  select pp.medical_share_consent into v_consent
+  from public.patient_profiles pp
+  where pp.profile_id = v_patient;
+
+  if not coalesce(v_consent, false) then
+    return;
+  end if;
+
+  return query
+  select pp.blood_type, pp.allergies, pp.chronic_conditions,
+         pp.current_medications, pp.mobility_notes, pp.notes_for_provider
+  from public.patient_profiles pp
+  where pp.profile_id = v_patient;
+end $$;
+
+comment on function public.booking_patient_medical is
+  'الحقول الطبية الدنيا للمعالج المعيَّن على حجز نشط وبموافقة المريض الصريحة.';
+
+grant execute on function public.booking_patient_medical(uuid) to authenticated, service_role;

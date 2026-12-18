@@ -302,7 +302,6 @@
   "searchRatingAny": "Cualquier valoración",
   "searchEmpty": "Ningún enfermero coincide con estos filtros",
   "searchRatingValue": "Valoración {rating} ({count} reseñas)",
-  "searchDistance": "A {km} km",
   "reasonVerified": "Verificado",
   "reasonAvailability": "Tiene horarios disponibles",
   "reasonRated": "Tiene reseñas",
@@ -383,5 +382,6 @@
   "catalogFilterEligible": "Servicios que puedo ofrecer",
   "catalogEligible": "Puedes ofrecer este servicio",
   "catalogNeedsCredential": "Requiere una cualificación que no tienes",
-  "catalogPendingApproval": "Visible cuando se apruebe tu cuenta"
+  "catalogPendingApproval": "Visible cuando se apruebe tu cuenta",
+  "searchDistanceBand": "Distancia aproximada: {band} km"
 }

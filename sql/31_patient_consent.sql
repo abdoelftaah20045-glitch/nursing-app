@@ -14,6 +14,8 @@ alter table public.patient_profiles
 comment on column public.patient_profiles.medical_share_consent is
   'موافقة صريحة على إظهار الحقول الطبية للممرض المعالج في حجز قائم.';
 
+-- قراءة صف الملف الطبي الكامل: صاحبه أو المشرف العام فقط.
+-- الطاقم المعيَّن يقرأ الحقول الدنيا عبر public.booking_patient_medical().
 create or replace function app_private.can_read_patient_medical(p_patient uuid)
 returns boolean
 language sql
@@ -21,18 +23,12 @@ stable
 security definer
 set search_path = ''
 as $$
-  select
-    p_patient = auth.uid()
-    or app_private.is_super_admin()
-    or (
-      coalesce((
-        select pp.medical_share_consent
-        from public.patient_profiles pp
-        where pp.profile_id = p_patient
-      ), false)
-      and app_private.is_treating_patient(p_patient)
-    )
+  select p_patient = auth.uid() or app_private.is_super_admin()
 $$;
+
+-- ملاحظة أمنية: هذه الدالة لم تعد تفتح قراءة الصف الكامل؛ سياسة الجدول تسمح
+-- لصاحبه والمشرف العام فقط، والطاقم المعيَّن يقرأ الحقول الدنيا عبر
+-- public.booking_patient_medical().
 
 -- الموافقة تُسجَّل بوقتها كلما تغيّرت.
 create or replace function app_private.track_medical_consent()
