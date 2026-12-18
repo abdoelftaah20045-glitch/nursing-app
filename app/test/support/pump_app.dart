@@ -75,6 +75,8 @@ Future<void> pumpApp(
     ProviderScope(
       overrides: [
         appEnvironmentProvider.overrideWithValue(environment),
+        // لا قناة روابط نظام في الاختبارات.
+        deepLinkStreamProvider.overrideWithValue(const Stream<Uri>.empty()),
         authRepositoryProvider.overrideWithValue(auth),
         profileRepositoryProvider.overrideWithValue(profiles),
         connectivityServiceProvider.overrideWithValue(

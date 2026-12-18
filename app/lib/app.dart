@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,7 +27,9 @@ class _NursingAppState extends ConsumerState<NursingApp> {
     super.initState();
     // روابط العودة من البريد (تأكيد الحساب / إعادة تعيين كلمة المرور).
     // Supabase يعالج التوكن بنفسه، وهنا نوجّه المستخدم لشاشة النتيجة.
-    _links = AppLinks().uriLinkStream.listen(_handleLink);
+    _links = ref
+        .read(deepLinkStreamProvider)
+        .listen(_handleLink, onError: (Object _) {});
   }
 
   void _handleLink(Uri uri) {

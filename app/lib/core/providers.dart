@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:app_links/app_links.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -123,6 +124,12 @@ class WelcomeSeenController extends Notifier<bool?> {
     await prefs.setBool(storageKey, true);
   }
 }
+
+/// روابط العودة من البريد. في الاختبارات تُستبدل بتدفّق فاضي
+/// لأن قناة النظام غير موجودة هناك.
+final deepLinkStreamProvider = Provider<Stream<Uri>>((ref) {
+  return AppLinks().uriLinkStream.handleError((Object _) {});
+});
 
 final connectivityServiceProvider = Provider<ConnectivityService>(
   (ref) => PluginConnectivityService(),
