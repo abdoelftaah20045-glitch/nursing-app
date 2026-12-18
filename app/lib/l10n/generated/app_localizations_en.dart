@@ -835,4 +835,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get institutionBookingsEmpty => 'No bookings for this institution';
+
+  @override
+  String get catalogTitle => 'Services';
+
+  @override
+  String get catalogSearchHint => 'Search for a service';
+
+  @override
+  String get catalogEmpty => 'No matching services';
+
+  @override
+  String get catalogAllCategories => 'All';
+
+  @override
+  String get serviceDuration => 'Expected duration';
+
+  @override
+  String serviceMinutes(Object count) {
+    return '$count minutes';
+  }
+
+  @override
+  String get serviceSupplies => 'Supplies the patient provides';
+
+  @override
+  String get serviceLocations => 'Where the service is provided';
+
+  @override
+  String get serviceRequiresDocument => 'Requires a medical document';
+
+  @override
+  String get serviceCredential => 'Required credential';
+
+  @override
+  String get serviceNoDescription => 'No description for this service';
+
+  @override
+  String get locationHome => 'Home';
+
+  @override
+  String get locationCenter => 'Center';
+
+  @override
+  String get locationHospital => 'Hospital';
+
+  @override
+  String get searchTitle => 'Find a nurse';
+
+  @override
+  String get searchFindNurse => 'Find a nurse for this service';
+
+  @override
+  String get searchSortLabel => 'Sort';
+
+  @override
+  String get searchSortBest => 'Best match';
+
+  @override
+  String get searchSortPrice => 'Lowest price';
+
+  @override
+  String get searchSortRating => 'Highest rating';
+
+  @override
+  String get searchMinRating => 'Minimum rating';
+
+  @override
+  String get searchRatingAny => 'Any rating';
+
+  @override
+  String get searchEmpty => 'No nurse matches these filters';
+
+  @override
+  String searchRatingValue(Object count, Object rating) {
+    return 'Rating $rating ($count reviews)';
+  }
+
+  @override
+  String searchDistance(Object km) {
+    return '$km km away';
+  }
+
+  @override
+  String get reasonVerified => 'Verified';
+
+  @override
+  String get reasonAvailability => 'Has available hours';
+
+  @override
+  String get reasonRated => 'Has reviews';
+
+  @override
+  String get reasonNearby => 'Near you';
+
+  @override
+  String get reasonHasPrice => 'Has a price';
 }

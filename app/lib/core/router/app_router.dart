@@ -9,6 +9,9 @@ import '../../features/home/home_page.dart';
 import '../../features/bookings/bookings_page.dart';
 import '../../features/notifications/notifications_page.dart';
 import '../../features/nurse/nurse_profile_page.dart';
+import '../../features/catalog/catalog_page.dart';
+import '../../features/search/search_page.dart';
+import '../../features/catalog/service_detail_page.dart';
 import '../../features/institution/institution_bookings_page.dart';
 import '../../features/institution/institution_branches_page.dart';
 import '../../features/institution/institution_requests_page.dart';
@@ -198,6 +201,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.institutionBookings,
         builder: (context, state) => const InstitutionBookingsPage(),
+      ),
+      GoRoute(
+        path: Routes.catalog,
+        builder: (context, state) => const CatalogPage(),
+      ),
+      GoRoute(
+        path: '/catalog/:serviceId',
+        builder: (context, state) =>
+            ServiceDetailPage(serviceId: state.pathParameters['serviceId']!),
+      ),
+      GoRoute(
+        path: Routes.search,
+        builder: (context, state) =>
+            SearchPage(serviceId: state.uri.queryParameters['service']),
       ),
       GoRoute(
         path: Routes.blocked,

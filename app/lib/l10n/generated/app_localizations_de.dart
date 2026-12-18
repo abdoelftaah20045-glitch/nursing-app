@@ -845,4 +845,100 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get institutionBookingsEmpty =>
       'Keine Buchungen für diese Einrichtung';
+
+  @override
+  String get catalogTitle => 'Leistungen';
+
+  @override
+  String get catalogSearchHint => 'Leistung suchen';
+
+  @override
+  String get catalogEmpty => 'Keine passenden Leistungen';
+
+  @override
+  String get catalogAllCategories => 'Alle';
+
+  @override
+  String get serviceDuration => 'Voraussichtliche Dauer';
+
+  @override
+  String serviceMinutes(Object count) {
+    return '$count Minuten';
+  }
+
+  @override
+  String get serviceSupplies => 'Vom Patienten bereitgestellte Materialien';
+
+  @override
+  String get serviceLocations => 'Ort der Leistung';
+
+  @override
+  String get serviceRequiresDocument => 'Erfordert ein medizinisches Dokument';
+
+  @override
+  String get serviceCredential => 'Erforderliche Qualifikation';
+
+  @override
+  String get serviceNoDescription => 'Keine Beschreibung für diese Leistung';
+
+  @override
+  String get locationHome => 'Zuhause';
+
+  @override
+  String get locationCenter => 'Zentrum';
+
+  @override
+  String get locationHospital => 'Krankenhaus';
+
+  @override
+  String get searchTitle => 'Pflegekraft finden';
+
+  @override
+  String get searchFindNurse => 'Pflegekraft für diese Leistung finden';
+
+  @override
+  String get searchSortLabel => 'Sortierung';
+
+  @override
+  String get searchSortBest => 'Beste Übereinstimmung';
+
+  @override
+  String get searchSortPrice => 'Niedrigster Preis';
+
+  @override
+  String get searchSortRating => 'Höchste Bewertung';
+
+  @override
+  String get searchMinRating => 'Mindestbewertung';
+
+  @override
+  String get searchRatingAny => 'Beliebige Bewertung';
+
+  @override
+  String get searchEmpty => 'Keine Pflegekraft passt zu diesen Filtern';
+
+  @override
+  String searchRatingValue(Object count, Object rating) {
+    return 'Bewertung $rating ($count Rezensionen)';
+  }
+
+  @override
+  String searchDistance(Object km) {
+    return '$km km entfernt';
+  }
+
+  @override
+  String get reasonVerified => 'Verifiziert';
+
+  @override
+  String get reasonAvailability => 'Hat verfügbare Zeiten';
+
+  @override
+  String get reasonRated => 'Hat Bewertungen';
+
+  @override
+  String get reasonNearby => 'In deiner Nähe';
+
+  @override
+  String get reasonHasPrice => 'Hat einen Preis';
 }

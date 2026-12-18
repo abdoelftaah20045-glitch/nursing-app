@@ -144,6 +144,25 @@ class _RoleBody extends StatelessWidget {
             ),
           ),
         ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.person_search_outlined),
+            title: Text(l10n.searchTitle),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => context.push(Routes.search),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.medical_services_outlined),
+            title: Text(l10n.catalogTitle),
+            subtitle: Text(l10n.catalogSearchHint),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => context.push(Routes.catalog),
+          ),
+        ),
+        const SizedBox(height: 12),
         if (role == UserRole.agencyStaff || role == UserRole.hospitalStaff) ...[
           const InstitutionEntryCard(),
           const SizedBox(height: 12),

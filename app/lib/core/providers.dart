@@ -17,7 +17,11 @@ import '../data/repositories/profile_repository.dart';
 import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
 import 'config/app_environment.dart';
+import '../data/repositories/catalog_repository.dart';
+import '../data/repositories/matching_repository.dart';
+import '../data/repositories/supabase_matching_repository.dart';
 import '../data/repositories/documents_repository.dart';
+import '../data/repositories/supabase_catalog_repository.dart';
 import '../data/repositories/institution_repository.dart';
 import '../data/repositories/supabase_institution_repository.dart';
 import '../data/repositories/storage_repository.dart';
@@ -92,4 +96,12 @@ final mediaPickerProvider = Provider<MediaPicker>(
 
 final institutionRepositoryProvider = Provider<InstitutionRepository>(
   (ref) => SupabaseInstitutionRepository(ref.watch(supabaseClientProvider)),
+);
+
+final catalogRepositoryProvider = Provider<CatalogRepository>(
+  (ref) => SupabaseCatalogRepository(ref.watch(supabaseClientProvider)),
+);
+
+final matchingRepositoryProvider = Provider<MatchingRepository>(
+  (ref) => SupabaseMatchingRepository(ref.watch(supabaseClientProvider)),
 );

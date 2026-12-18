@@ -829,4 +829,100 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get institutionBookingsEmpty => 'لا توجد حجوزات للمؤسسة';
+
+  @override
+  String get catalogTitle => 'الخدمات';
+
+  @override
+  String get catalogSearchHint => 'ابحث عن خدمة';
+
+  @override
+  String get catalogEmpty => 'لا توجد خدمات مطابقة';
+
+  @override
+  String get catalogAllCategories => 'الكل';
+
+  @override
+  String get serviceDuration => 'المدة المتوقعة';
+
+  @override
+  String serviceMinutes(Object count) {
+    return '$count دقيقة';
+  }
+
+  @override
+  String get serviceSupplies => 'مستلزمات يوفّرها المريض';
+
+  @override
+  String get serviceLocations => 'مكان تقديم الخدمة';
+
+  @override
+  String get serviceRequiresDocument => 'يتطلب مستندًا طبيًا';
+
+  @override
+  String get serviceCredential => 'مؤهل مطلوب';
+
+  @override
+  String get serviceNoDescription => 'لا يوجد وصف لهذه الخدمة';
+
+  @override
+  String get locationHome => 'المنزل';
+
+  @override
+  String get locationCenter => 'المركز';
+
+  @override
+  String get locationHospital => 'المستشفى';
+
+  @override
+  String get searchTitle => 'ابحث عن ممرض';
+
+  @override
+  String get searchFindNurse => 'ابحث عن ممرض لهذه الخدمة';
+
+  @override
+  String get searchSortLabel => 'الترتيب';
+
+  @override
+  String get searchSortBest => 'الأفضل مطابقة';
+
+  @override
+  String get searchSortPrice => 'الأقل سعرًا';
+
+  @override
+  String get searchSortRating => 'الأعلى تقييمًا';
+
+  @override
+  String get searchMinRating => 'أقل تقييم';
+
+  @override
+  String get searchRatingAny => 'أي تقييم';
+
+  @override
+  String get searchEmpty => 'لا يوجد ممرض مطابق لهذه المعايير';
+
+  @override
+  String searchRatingValue(Object count, Object rating) {
+    return 'التقييم $rating ($count مراجعة)';
+  }
+
+  @override
+  String searchDistance(Object km) {
+    return 'يبعد $km كم';
+  }
+
+  @override
+  String get reasonVerified => 'موثّق';
+
+  @override
+  String get reasonAvailability => 'لديه أوقات متاحة';
+
+  @override
+  String get reasonRated => 'له تقييمات';
+
+  @override
+  String get reasonNearby => 'قريب منك';
+
+  @override
+  String get reasonHasPrice => 'له سعر محدد';
 }

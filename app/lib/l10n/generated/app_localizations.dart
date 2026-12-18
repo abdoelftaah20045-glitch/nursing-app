@@ -1702,6 +1702,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا توجد حجوزات للمؤسسة'**
   String get institutionBookingsEmpty;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogSearchHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن خدمة'**
+  String get catalogSearchHint;
+
+  /// No description provided for @catalogEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمات مطابقة'**
+  String get catalogEmpty;
+
+  /// No description provided for @catalogAllCategories.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get catalogAllCategories;
+
+  /// No description provided for @serviceDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة المتوقعة'**
+  String get serviceDuration;
+
+  /// No description provided for @serviceMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} دقيقة'**
+  String serviceMinutes(Object count);
+
+  /// No description provided for @serviceSupplies.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستلزمات يوفّرها المريض'**
+  String get serviceSupplies;
+
+  /// No description provided for @serviceLocations.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان تقديم الخدمة'**
+  String get serviceLocations;
+
+  /// No description provided for @serviceRequiresDocument.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتطلب مستندًا طبيًا'**
+  String get serviceRequiresDocument;
+
+  /// No description provided for @serviceCredential.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤهل مطلوب'**
+  String get serviceCredential;
+
+  /// No description provided for @serviceNoDescription.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد وصف لهذه الخدمة'**
+  String get serviceNoDescription;
+
+  /// No description provided for @locationHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنزل'**
+  String get locationHome;
+
+  /// No description provided for @locationCenter.
+  ///
+  /// In ar, this message translates to:
+  /// **'المركز'**
+  String get locationCenter;
+
+  /// No description provided for @locationHospital.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستشفى'**
+  String get locationHospital;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن ممرض'**
+  String get searchTitle;
+
+  /// No description provided for @searchFindNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن ممرض لهذه الخدمة'**
+  String get searchFindNurse;
+
+  /// No description provided for @searchSortLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترتيب'**
+  String get searchSortLabel;
+
+  /// No description provided for @searchSortBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأفضل مطابقة'**
+  String get searchSortBest;
+
+  /// No description provided for @searchSortPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقل سعرًا'**
+  String get searchSortPrice;
+
+  /// No description provided for @searchSortRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعلى تقييمًا'**
+  String get searchSortRating;
+
+  /// No description provided for @searchMinRating.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل تقييم'**
+  String get searchMinRating;
+
+  /// No description provided for @searchRatingAny.
+  ///
+  /// In ar, this message translates to:
+  /// **'أي تقييم'**
+  String get searchRatingAny;
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ممرض مطابق لهذه المعايير'**
+  String get searchEmpty;
+
+  /// No description provided for @searchRatingValue.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييم {rating} ({count} مراجعة)'**
+  String searchRatingValue(Object count, Object rating);
+
+  /// No description provided for @searchDistance.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبعد {km} كم'**
+  String searchDistance(Object km);
+
+  /// No description provided for @reasonVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثّق'**
+  String get reasonVerified;
+
+  /// No description provided for @reasonAvailability.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديه أوقات متاحة'**
+  String get reasonAvailability;
+
+  /// No description provided for @reasonRated.
+  ///
+  /// In ar, this message translates to:
+  /// **'له تقييمات'**
+  String get reasonRated;
+
+  /// No description provided for @reasonNearby.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريب منك'**
+  String get reasonNearby;
+
+  /// No description provided for @reasonHasPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'له سعر محدد'**
+  String get reasonHasPrice;
 }
 
 class _AppLocalizationsDelegate

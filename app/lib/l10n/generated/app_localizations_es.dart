@@ -845,4 +845,100 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get institutionBookingsEmpty =>
       'No hay reservas para esta institución';
+
+  @override
+  String get catalogTitle => 'Servicios';
+
+  @override
+  String get catalogSearchHint => 'Buscar un servicio';
+
+  @override
+  String get catalogEmpty => 'No hay servicios coincidentes';
+
+  @override
+  String get catalogAllCategories => 'Todo';
+
+  @override
+  String get serviceDuration => 'Duración prevista';
+
+  @override
+  String serviceMinutes(Object count) {
+    return '$count minutos';
+  }
+
+  @override
+  String get serviceSupplies => 'Material que aporta el paciente';
+
+  @override
+  String get serviceLocations => 'Lugar del servicio';
+
+  @override
+  String get serviceRequiresDocument => 'Requiere un documento médico';
+
+  @override
+  String get serviceCredential => 'Cualificación requerida';
+
+  @override
+  String get serviceNoDescription => 'Sin descripción para este servicio';
+
+  @override
+  String get locationHome => 'Domicilio';
+
+  @override
+  String get locationCenter => 'Centro';
+
+  @override
+  String get locationHospital => 'Hospital';
+
+  @override
+  String get searchTitle => 'Buscar un enfermero';
+
+  @override
+  String get searchFindNurse => 'Buscar un enfermero para este servicio';
+
+  @override
+  String get searchSortLabel => 'Ordenar';
+
+  @override
+  String get searchSortBest => 'Mejor coincidencia';
+
+  @override
+  String get searchSortPrice => 'Precio más bajo';
+
+  @override
+  String get searchSortRating => 'Mejor valoración';
+
+  @override
+  String get searchMinRating => 'Valoración mínima';
+
+  @override
+  String get searchRatingAny => 'Cualquier valoración';
+
+  @override
+  String get searchEmpty => 'Ningún enfermero coincide con estos filtros';
+
+  @override
+  String searchRatingValue(Object count, Object rating) {
+    return 'Valoración $rating ($count reseñas)';
+  }
+
+  @override
+  String searchDistance(Object km) {
+    return 'A $km km';
+  }
+
+  @override
+  String get reasonVerified => 'Verificado';
+
+  @override
+  String get reasonAvailability => 'Tiene horarios disponibles';
+
+  @override
+  String get reasonRated => 'Tiene reseñas';
+
+  @override
+  String get reasonNearby => 'Cerca de ti';
+
+  @override
+  String get reasonHasPrice => 'Tiene precio';
 }
