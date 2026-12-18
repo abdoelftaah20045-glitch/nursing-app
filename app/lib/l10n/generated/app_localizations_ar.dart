@@ -543,4 +543,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get credentialReference => 'رقم المرجع';
+
+  @override
+  String get nurseServicesTitle => 'خدماتي وأسعاري';
+
+  @override
+  String get nurseServicesEmpty => 'لا توجد خدمات مرتبطة بحسابك بعد';
+
+  @override
+  String get serviceApproved => 'معتمدة';
+
+  @override
+  String get servicePending => 'بانتظار الاعتماد';
+
+  @override
+  String get serviceRejected => 'مرفوضة';
+
+  @override
+  String get serviceSuspended => 'موقوفة';
+
+  @override
+  String get priceTitle => 'سعر الخدمة';
+
+  @override
+  String get priceAmount => 'السعر (بالجنيه)';
+
+  @override
+  String get priceEdit => 'تعديل السعر';
+
+  @override
+  String get priceNotSet => 'لم تحدد سعرًا بعد';
+
+  @override
+  String get nurseEarningsTitle => 'أرباحي';
+
+  @override
+  String get nurseEarningsBody =>
+      'صافي مستحقاتك من الخدمات المكتملة، بعد العمولة.';
+
+  @override
+  String get nurseEarningsEmpty => 'لا توجد خدمات مكتملة بعد';
 }

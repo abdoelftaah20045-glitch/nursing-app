@@ -549,4 +549,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get credentialReference => 'Reference number';
+
+  @override
+  String get nurseServicesTitle => 'My services and prices';
+
+  @override
+  String get nurseServicesEmpty => 'No services linked to your account yet';
+
+  @override
+  String get serviceApproved => 'Approved';
+
+  @override
+  String get servicePending => 'Awaiting approval';
+
+  @override
+  String get serviceRejected => 'Rejected';
+
+  @override
+  String get serviceSuspended => 'Suspended';
+
+  @override
+  String get priceTitle => 'Service price';
+
+  @override
+  String get priceAmount => 'Price (EGP)';
+
+  @override
+  String get priceEdit => 'Edit price';
+
+  @override
+  String get priceNotSet => 'No price set yet';
+
+  @override
+  String get nurseEarningsTitle => 'My earnings';
+
+  @override
+  String get nurseEarningsBody =>
+      'Your net amount from completed services, after commission.';
+
+  @override
+  String get nurseEarningsEmpty => 'No completed services yet';
 }

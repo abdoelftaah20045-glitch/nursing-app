@@ -183,5 +183,18 @@
   "credentialsEmpty": "لم تُضف أي مؤهل بعد",
   "credentialTitle": "اسم المؤهل",
   "credentialIssuer": "جهة الإصدار",
-  "credentialReference": "رقم المرجع"
+  "credentialReference": "رقم المرجع",
+  "nurseServicesTitle": "خدماتي وأسعاري",
+  "nurseServicesEmpty": "لا توجد خدمات مرتبطة بحسابك بعد",
+  "serviceApproved": "معتمدة",
+  "servicePending": "بانتظار الاعتماد",
+  "serviceRejected": "مرفوضة",
+  "serviceSuspended": "موقوفة",
+  "priceTitle": "سعر الخدمة",
+  "priceAmount": "السعر (بالجنيه)",
+  "priceEdit": "تعديل السعر",
+  "priceNotSet": "لم تحدد سعرًا بعد",
+  "nurseEarningsTitle": "أرباحي",
+  "nurseEarningsBody": "صافي مستحقاتك من الخدمات المكتملة، بعد العمولة.",
+  "nurseEarningsEmpty": "لا توجد خدمات مكتملة بعد"
 }

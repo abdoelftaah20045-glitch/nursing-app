@@ -183,5 +183,18 @@
   "credentialsEmpty": "No credentials added yet",
   "credentialTitle": "Credential name",
   "credentialIssuer": "Issued by",
-  "credentialReference": "Reference number"
+  "credentialReference": "Reference number",
+  "nurseServicesTitle": "My services and prices",
+  "nurseServicesEmpty": "No services linked to your account yet",
+  "serviceApproved": "Approved",
+  "servicePending": "Awaiting approval",
+  "serviceRejected": "Rejected",
+  "serviceSuspended": "Suspended",
+  "priceTitle": "Service price",
+  "priceAmount": "Price (EGP)",
+  "priceEdit": "Edit price",
+  "priceNotSet": "No price set yet",
+  "nurseEarningsTitle": "My earnings",
+  "nurseEarningsBody": "Your net amount from completed services, after commission.",
+  "nurseEarningsEmpty": "No completed services yet"
 }

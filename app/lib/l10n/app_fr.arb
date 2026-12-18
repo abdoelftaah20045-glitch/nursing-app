@@ -183,5 +183,18 @@
   "credentialsEmpty": "Aucun diplôme ajouté",
   "credentialTitle": "Nom du diplôme",
   "credentialIssuer": "Délivré par",
-  "credentialReference": "Numéro de référence"
+  "credentialReference": "Numéro de référence",
+  "nurseServicesTitle": "Mes services et tarifs",
+  "nurseServicesEmpty": "Aucun service lié à votre compte",
+  "serviceApproved": "Approuvé",
+  "servicePending": "En attente d'approbation",
+  "serviceRejected": "Refusé",
+  "serviceSuspended": "Suspendu",
+  "priceTitle": "Tarif du service",
+  "priceAmount": "Prix (EGP)",
+  "priceEdit": "Modifier le tarif",
+  "priceNotSet": "Aucun tarif défini",
+  "nurseEarningsTitle": "Mes revenus",
+  "nurseEarningsBody": "Votre montant net des services terminés, après commission.",
+  "nurseEarningsEmpty": "Aucun service terminé"
 }

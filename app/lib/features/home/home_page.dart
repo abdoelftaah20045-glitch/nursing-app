@@ -9,6 +9,7 @@ import '../../data/models/user_role.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../auth/auth_messages.dart';
+import '../nurse/nurse_earnings_card.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
 
@@ -142,7 +143,8 @@ class _RoleBody extends StatelessWidget {
             ),
           ),
         ),
-        if (role == UserRole.nurse)
+        if (role == UserRole.nurse) ...[
+          const NurseEarningsCard(),
           Card(
             child: ListTile(
               leading: Icon(
@@ -154,6 +156,18 @@ class _RoleBody extends StatelessWidget {
               onTap: () => context.go(Routes.nurseProfile),
             ),
           ),
+          Card(
+            child: ListTile(
+              leading: Icon(
+                Icons.medical_services_outlined,
+                color: theme.colorScheme.primary,
+              ),
+              title: Text(l10n.nurseServicesTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go(Routes.nurseServices),
+            ),
+          ),
+        ],
         if (role == UserRole.patient) ...[
           const SizedBox(height: 16),
           Card(

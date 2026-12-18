@@ -183,5 +183,18 @@
   "credentialsEmpty": "Noch keine Nachweise",
   "credentialTitle": "Bezeichnung",
   "credentialIssuer": "Ausgestellt von",
-  "credentialReference": "Referenznummer"
+  "credentialReference": "Referenznummer",
+  "nurseServicesTitle": "Meine Leistungen und Preise",
+  "nurseServicesEmpty": "Noch keine Leistungen verknüpft",
+  "serviceApproved": "Freigegeben",
+  "servicePending": "Wartet auf Freigabe",
+  "serviceRejected": "Abgelehnt",
+  "serviceSuspended": "Ausgesetzt",
+  "priceTitle": "Preis der Leistung",
+  "priceAmount": "Preis (EGP)",
+  "priceEdit": "Preis ändern",
+  "priceNotSet": "Noch kein Preis",
+  "nurseEarningsTitle": "Meine Einnahmen",
+  "nurseEarningsBody": "Dein Netto-Betrag aus abgeschlossenen Leistungen nach Provision.",
+  "nurseEarningsEmpty": "Noch keine abgeschlossenen Leistungen"
 }

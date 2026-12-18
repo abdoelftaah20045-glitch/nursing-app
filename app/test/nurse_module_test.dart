@@ -5,7 +5,10 @@ import 'package:nursing_app/data/models/nurse_profile.dart';
 import 'package:nursing_app/data/models/profile.dart';
 import 'package:nursing_app/data/models/user_role.dart';
 
+import 'package:nursing_app/data/models/booking_summary.dart';
+
 import 'fakes/fake_auth_repository.dart';
+import 'fakes/fake_bookings_repository.dart';
 import 'fakes/fake_nurse_repository.dart';
 import 'fakes/fake_profile_repository.dart';
 import 'support/pump_app.dart';
@@ -68,6 +71,108 @@ void main() {
 
     expect(nurse.credentials, hasLength(1));
     expect(find.text('ترخيص تمريض'), findsOneWidget);
+  });
+
+  testWidgets('خدمات الممرض تعرض الاعتماد والسعر وتعديله', (tester) async {
+    final auth = FakeAuthRepository(initialSession: session);
+    addTearDown(auth.dispose);
+    final profiles = FakeProfileRepository(
+      profiles: {userId: profile()},
+      roles: {
+        userId: const [UserRole.nurse],
+      },
+    );
+    final nurse = FakeNurseRepository(
+      services: const [
+        NurseServiceItem(
+          providerServiceId: 'ps1',
+          serviceId: 's1',
+          serviceName: 'تغيير ضماد',
+          approvalStatus: 'approved',
+          priceMinor: 25000,
+        ),
+        NurseServiceItem(
+          providerServiceId: 'ps2',
+          serviceId: 's2',
+          serviceName: 'سحب عينة دم',
+          approvalStatus: 'pending',
+        ),
+      ],
+    );
+
+    await pumpApp(tester, auth: auth, profiles: profiles, nurse: nurse);
+
+    await tester.tap(find.byIcon(Icons.medical_services_outlined).first);
+    await tester.pumpAndSettle();
+
+    expect(find.text('تغيير ضماد'), findsOneWidget);
+    expect(find.text('250.00 EGP'), findsOneWidget);
+    expect(find.text('بانتظار الاعتماد'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, 'تعديل السعر').first);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, '300');
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.widgetWithText(FilledButton, 'حفظ'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(nurse.priceUpdates, 1);
+  });
+
+  testWidgets('ملخص الأرباح يجمع صافي الحجوزات المكتملة', (tester) async {
+    final auth = FakeAuthRepository(initialSession: session);
+    addTearDown(auth.dispose);
+    final profiles = FakeProfileRepository(
+      profiles: {userId: profile()},
+      roles: {
+        userId: const [UserRole.nurse],
+      },
+    );
+    final bookings = FakeBookingsRepository(
+      bookings: [
+        const BookingSummary(
+          id: 'b1',
+          bookingNumber: 'BK-1',
+          status: 'completed',
+          bookingType: 'scheduled',
+          priceMinor: 25000,
+          currency: 'EGP',
+          providerNetMinor: 21250,
+        ),
+        const BookingSummary(
+          id: 'b2',
+          bookingNumber: 'BK-2',
+          status: 'completed',
+          bookingType: 'scheduled',
+          priceMinor: 20000,
+          currency: 'EGP',
+          providerNetMinor: 17000,
+        ),
+        const BookingSummary(
+          id: 'b3',
+          bookingNumber: 'BK-3',
+          status: 'confirmed',
+          bookingType: 'scheduled',
+          priceMinor: 20000,
+          currency: 'EGP',
+          providerNetMinor: 17000,
+        ),
+      ],
+    );
+
+    await pumpApp(
+      tester,
+      auth: auth,
+      profiles: profiles,
+      bookings: bookings,
+      nurse: FakeNurseRepository(),
+    );
+
+    expect(find.text('382.50 EGP'), findsOneWidget);
   });
 
   testWidgets('حساب بلا ملف مهني يرى رسالة واضحة', (tester) async {

@@ -1138,6 +1138,84 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'رقم المرجع'**
   String get credentialReference;
+
+  /// No description provided for @nurseServicesTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدماتي وأسعاري'**
+  String get nurseServicesTitle;
+
+  /// No description provided for @nurseServicesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمات مرتبطة بحسابك بعد'**
+  String get nurseServicesEmpty;
+
+  /// No description provided for @serviceApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمدة'**
+  String get serviceApproved;
+
+  /// No description provided for @servicePending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الاعتماد'**
+  String get servicePending;
+
+  /// No description provided for @serviceRejected.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوضة'**
+  String get serviceRejected;
+
+  /// No description provided for @serviceSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة'**
+  String get serviceSuspended;
+
+  /// No description provided for @priceTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سعر الخدمة'**
+  String get priceTitle;
+
+  /// No description provided for @priceAmount.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر (بالجنيه)'**
+  String get priceAmount;
+
+  /// No description provided for @priceEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل السعر'**
+  String get priceEdit;
+
+  /// No description provided for @priceNotSet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحدد سعرًا بعد'**
+  String get priceNotSet;
+
+  /// No description provided for @nurseEarningsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرباحي'**
+  String get nurseEarningsTitle;
+
+  /// No description provided for @nurseEarningsBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'صافي مستحقاتك من الخدمات المكتملة، بعد العمولة.'**
+  String get nurseEarningsBody;
+
+  /// No description provided for @nurseEarningsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمات مكتملة بعد'**
+  String get nurseEarningsEmpty;
 }
 
 class _AppLocalizationsDelegate
