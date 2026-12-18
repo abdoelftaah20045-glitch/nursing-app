@@ -1,0 +1,255 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Nursing services';
+
+  @override
+  String get commonLoading => 'Loading…';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get commonSave => 'Save';
+
+  @override
+  String get commonContinue => 'Continue';
+
+  @override
+  String get commonBack => 'Back';
+
+  @override
+  String get commonEmpty => 'Nothing here yet';
+
+  @override
+  String get commonOffline => 'No internet connection';
+
+  @override
+  String get commonOfflineAction => 'Check your connection and try again';
+
+  @override
+  String get authSignInTitle => 'Sign in';
+
+  @override
+  String get authSignInSubtitle => 'With your email and password';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authSignInAction => 'Sign in';
+
+  @override
+  String get authSignUpLink => 'Create a new account';
+
+  @override
+  String get authForgotPasswordLink => 'Forgot your password?';
+
+  @override
+  String get authSignUpTitle => 'New account';
+
+  @override
+  String get authSignUpSubtitle =>
+      'Enter your details and choose an account type';
+
+  @override
+  String get authFullNameLabel => 'Full name';
+
+  @override
+  String get authPhoneLabel => 'Phone number';
+
+  @override
+  String get authPhoneHint => 'Example: +201234567890';
+
+  @override
+  String get authPhoneOptional =>
+      'Optional. Used for contact only, not for signing in';
+
+  @override
+  String get authAccountTypeLabel => 'Account type';
+
+  @override
+  String get authAccountTypePatient => 'Patient or care requester';
+
+  @override
+  String get authAccountTypeNurse => 'Nurse';
+
+  @override
+  String get authSignUpAction => 'Create account';
+
+  @override
+  String get authHaveAccount => 'Already have an account? Sign in';
+
+  @override
+  String get authResetTitle => 'Reset your password';
+
+  @override
+  String get authResetSubtitle => 'We will send a reset link to your email';
+
+  @override
+  String get authResetAction => 'Send the link';
+
+  @override
+  String get authResetSent =>
+      'If the email is registered, a reset link will arrive within minutes';
+
+  @override
+  String get authConfirmEmailTitle => 'Confirm your email';
+
+  @override
+  String get authConfirmEmailBody =>
+      'We sent a confirmation email. Open the link, then sign in.';
+
+  @override
+  String get authPasswordMinHint => 'At least 8 characters';
+
+  @override
+  String get validationRequired => 'This field is required';
+
+  @override
+  String get validationInvalidEmail => 'Enter a valid email address';
+
+  @override
+  String get validationPasswordTooShort => 'Password is too short';
+
+  @override
+  String get validationInvalidPhone =>
+      'Enter an international number starting with + and the country code';
+
+  @override
+  String get errorInvalidCredentials => 'Wrong email or password';
+
+  @override
+  String get errorEmailNotConfirmed =>
+      'Email not confirmed. Open the confirmation link first.';
+
+  @override
+  String get errorEmailInUse => 'This email is already registered';
+
+  @override
+  String get errorWeakPassword => 'Weak password. Use at least 8 characters.';
+
+  @override
+  String get errorRateLimited =>
+      'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get errorNetwork =>
+      'Could not reach the server. Check your connection.';
+
+  @override
+  String get errorUnexpected => 'Something went wrong';
+
+  @override
+  String get errorNoRole => 'No role is linked to your account yet';
+
+  @override
+  String get errorUnsupportedRole =>
+      'This role is not supported in this app version';
+
+  @override
+  String get errorConfigMissing =>
+      'The server configuration is missing in this build';
+
+  @override
+  String get rolePatient => 'Patient';
+
+  @override
+  String get roleNurse => 'Nurse';
+
+  @override
+  String get roleAgencyStaff => 'Nursing agency staff';
+
+  @override
+  String get roleHospitalStaff => 'Hospital staff';
+
+  @override
+  String get roleSuperAdmin => 'Platform administrator';
+
+  @override
+  String get homeTitlePatient => 'Find a nurse';
+
+  @override
+  String get homeTitleNurse => 'My requests';
+
+  @override
+  String get homeTitleAgency => 'Agency dashboard';
+
+  @override
+  String get homeTitleHospital => 'Hospital dashboard';
+
+  @override
+  String get homeTitleAdmin => 'Platform administration';
+
+  @override
+  String homeWelcome(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String get homePlaceholderNotice =>
+      'This screen is the foundation for the next phase: booking and services build on it.';
+
+  @override
+  String get homeEmptyBookings => 'No bookings yet';
+
+  @override
+  String get profileTitle => 'My account';
+
+  @override
+  String get profileFullName => 'Full name';
+
+  @override
+  String get profilePhone => 'Phone number';
+
+  @override
+  String get profileEmail => 'Email';
+
+  @override
+  String get profileRole => 'Role';
+
+  @override
+  String get profileLanguage => 'Language';
+
+  @override
+  String get profileTheme => 'Appearance';
+
+  @override
+  String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileSaved => 'Saved';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get splashLoading => 'Checking your account…';
+
+  @override
+  String get unsupportedTitle => 'Account not ready';
+
+  @override
+  String get unsupportedBody =>
+      'Contact the platform administration to activate your role.';
+}

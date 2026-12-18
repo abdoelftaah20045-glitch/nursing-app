@@ -1,0 +1,605 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+  ];
+
+  /// اسم التطبيق كما يظهر في شاشة النظام
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات التمريض'**
+  String get appTitle;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل…'**
+  String get commonLoading;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get commonRetry;
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get commonCancel;
+
+  /// No description provided for @commonSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get commonSave;
+
+  /// No description provided for @commonContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get commonContinue;
+
+  /// No description provided for @commonBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get commonBack;
+
+  /// No description provided for @commonEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد شيء بعد'**
+  String get commonEmpty;
+
+  /// No description provided for @commonOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت'**
+  String get commonOffline;
+
+  /// No description provided for @commonOfflineAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق من الاتصال وأعد المحاولة'**
+  String get commonOfflineAction;
+
+  /// No description provided for @authSignInTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get authSignInTitle;
+
+  /// No description provided for @authSignInSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالبريد الإلكتروني وكلمة المرور'**
+  String get authSignInSubtitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authSignInAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get authSignInAction;
+
+  /// No description provided for @authSignUpLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء حساب جديد'**
+  String get authSignUpLink;
+
+  /// No description provided for @authForgotPasswordLink.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور'**
+  String get authForgotPasswordLink;
+
+  /// No description provided for @authSignUpTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب جديد'**
+  String get authSignUpTitle;
+
+  /// No description provided for @authSignUpSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بياناتك واختر نوع الحساب'**
+  String get authSignUpSubtitle;
+
+  /// No description provided for @authFullNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get authFullNameLabel;
+
+  /// No description provided for @authPhoneLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get authPhoneLabel;
+
+  /// No description provided for @authPhoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: +201234567890'**
+  String get authPhoneHint;
+
+  /// No description provided for @authPhoneOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري، ويُستخدم للتواصل فقط وليس لتسجيل الدخول'**
+  String get authPhoneOptional;
+
+  /// No description provided for @authAccountTypeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الحساب'**
+  String get authAccountTypeLabel;
+
+  /// No description provided for @authAccountTypePatient.
+  ///
+  /// In ar, this message translates to:
+  /// **'مريض أو من يطلب الرعاية'**
+  String get authAccountTypePatient;
+
+  /// No description provided for @authAccountTypeNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممرض'**
+  String get authAccountTypeNurse;
+
+  /// No description provided for @authSignUpAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء الحساب'**
+  String get authSignUpAction;
+
+  /// No description provided for @authHaveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك حساب بالفعل؟ سجّل الدخول'**
+  String get authHaveAccount;
+
+  /// No description provided for @authResetTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة كلمة المرور'**
+  String get authResetTitle;
+
+  /// No description provided for @authResetSubtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسل رابط إعادة التعيين إلى بريدك'**
+  String get authResetSubtitle;
+
+  /// No description provided for @authResetAction.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الرابط'**
+  String get authResetAction;
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان البريد مسجّلًا فسيصلك رابط إعادة التعيين خلال دقائق'**
+  String get authResetSent;
+
+  /// No description provided for @authConfirmEmailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد البريد الإلكتروني'**
+  String get authConfirmEmailTitle;
+
+  /// No description provided for @authConfirmEmailBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسلنا رسالة تأكيد إلى بريدك. افتح الرابط ثم سجّل الدخول.'**
+  String get authConfirmEmailBody;
+
+  /// No description provided for @authPasswordMinHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'٨ أحرف على الأقل'**
+  String get authPasswordMinHint;
+
+  /// No description provided for @validationRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get validationRequired;
+
+  /// No description provided for @validationInvalidEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريدًا إلكترونيًا صحيحًا'**
+  String get validationInvalidEmail;
+
+  /// No description provided for @validationPasswordTooShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور قصيرة جدًا'**
+  String get validationPasswordTooShort;
+
+  /// No description provided for @validationInvalidPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رقمًا دوليًا يبدأ بـ + ثم رمز الدولة'**
+  String get validationInvalidPhone;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد أو كلمة المرور غير صحيحة'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailNotConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد غير مؤكد. افتح رابط التأكيد أولًا.'**
+  String get errorEmailNotConfirmed;
+
+  /// No description provided for @errorEmailInUse.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا البريد مسجّل بالفعل'**
+  String get errorEmailInUse;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور ضعيفة. استخدم ٨ أحرف على الأقل.'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorRateLimited.
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.'**
+  String get errorRateLimited;
+
+  /// No description provided for @errorNetwork.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الوصول إلى الخادم. تحقق من الاتصال.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorUnexpected.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ غير متوقع'**
+  String get errorUnexpected;
+
+  /// No description provided for @errorNoRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد دور مرتبط بحسابك بعد'**
+  String get errorNoRole;
+
+  /// No description provided for @errorUnsupportedRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الدور غير مدعوم في هذه النسخة من التطبيق'**
+  String get errorUnsupportedRole;
+
+  /// No description provided for @errorConfigMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الاتصال بالخادم غير موجودة في هذه النسخة'**
+  String get errorConfigMissing;
+
+  /// No description provided for @rolePatient.
+  ///
+  /// In ar, this message translates to:
+  /// **'مريض'**
+  String get rolePatient;
+
+  /// No description provided for @roleNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممرض'**
+  String get roleNurse;
+
+  /// No description provided for @roleAgencyStaff.
+  ///
+  /// In ar, this message translates to:
+  /// **'موظف وكالة تمريض'**
+  String get roleAgencyStaff;
+
+  /// No description provided for @roleHospitalStaff.
+  ///
+  /// In ar, this message translates to:
+  /// **'موظف مستشفى'**
+  String get roleHospitalStaff;
+
+  /// No description provided for @roleSuperAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشرف المنصة'**
+  String get roleSuperAdmin;
+
+  /// No description provided for @homeTitlePatient.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن ممرض'**
+  String get homeTitlePatient;
+
+  /// No description provided for @homeTitleNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get homeTitleNurse;
+
+  /// No description provided for @homeTitleAgency.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة الوكالة'**
+  String get homeTitleAgency;
+
+  /// No description provided for @homeTitleHospital.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المستشفى'**
+  String get homeTitleHospital;
+
+  /// No description provided for @homeTitleAdmin.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة المنصة'**
+  String get homeTitleAdmin;
+
+  /// تحية الصفحة الرئيسية
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلًا {name}'**
+  String homeWelcome(String name);
+
+  /// No description provided for @homePlaceholderNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الشاشة أساس المرحلة القادمة: الحجز والخدمات ستُبنى فوقها.'**
+  String get homePlaceholderNotice;
+
+  /// No description provided for @homeEmptyBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات بعد'**
+  String get homeEmptyBookings;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابي'**
+  String get profileTitle;
+
+  /// No description provided for @profileFullName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم الكامل'**
+  String get profileFullName;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الهاتف'**
+  String get profilePhone;
+
+  /// No description provided for @profileEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get profileEmail;
+
+  /// No description provided for @profileRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get profileRole;
+
+  /// No description provided for @profileLanguage.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get profileLanguage;
+
+  /// No description provided for @profileTheme.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get profileTheme;
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get profileSignOut;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get profileSaved;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In ar, this message translates to:
+  /// **'نهاري'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليلي'**
+  String get themeDark;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب النظام'**
+  String get themeSystem;
+
+  /// No description provided for @splashLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحقق من الحساب…'**
+  String get splashLoading;
+
+  /// No description provided for @unsupportedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب غير مهيأ'**
+  String get unsupportedTitle;
+
+  /// No description provided for @unsupportedBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'تواصل مع إدارة المنصة لتفعيل دورك.'**
+  String get unsupportedBody;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'de', 'en', 'es', 'fr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

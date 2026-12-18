@@ -1,0 +1,251 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'خدمات التمريض';
+
+  @override
+  String get commonLoading => 'جارٍ التحميل…';
+
+  @override
+  String get commonRetry => 'إعادة المحاولة';
+
+  @override
+  String get commonCancel => 'إلغاء';
+
+  @override
+  String get commonSave => 'حفظ';
+
+  @override
+  String get commonContinue => 'متابعة';
+
+  @override
+  String get commonBack => 'رجوع';
+
+  @override
+  String get commonEmpty => 'لا يوجد شيء بعد';
+
+  @override
+  String get commonOffline => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get commonOfflineAction => 'تحقق من الاتصال وأعد المحاولة';
+
+  @override
+  String get authSignInTitle => 'تسجيل الدخول';
+
+  @override
+  String get authSignInSubtitle => 'بالبريد الإلكتروني وكلمة المرور';
+
+  @override
+  String get authEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get authPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get authSignInAction => 'دخول';
+
+  @override
+  String get authSignUpLink => 'إنشاء حساب جديد';
+
+  @override
+  String get authForgotPasswordLink => 'نسيت كلمة المرور';
+
+  @override
+  String get authSignUpTitle => 'حساب جديد';
+
+  @override
+  String get authSignUpSubtitle => 'أدخل بياناتك واختر نوع الحساب';
+
+  @override
+  String get authFullNameLabel => 'الاسم الكامل';
+
+  @override
+  String get authPhoneLabel => 'رقم الهاتف';
+
+  @override
+  String get authPhoneHint => 'مثال: +201234567890';
+
+  @override
+  String get authPhoneOptional =>
+      'اختياري، ويُستخدم للتواصل فقط وليس لتسجيل الدخول';
+
+  @override
+  String get authAccountTypeLabel => 'نوع الحساب';
+
+  @override
+  String get authAccountTypePatient => 'مريض أو من يطلب الرعاية';
+
+  @override
+  String get authAccountTypeNurse => 'ممرض';
+
+  @override
+  String get authSignUpAction => 'إنشاء الحساب';
+
+  @override
+  String get authHaveAccount => 'لديك حساب بالفعل؟ سجّل الدخول';
+
+  @override
+  String get authResetTitle => 'استعادة كلمة المرور';
+
+  @override
+  String get authResetSubtitle => 'سنرسل رابط إعادة التعيين إلى بريدك';
+
+  @override
+  String get authResetAction => 'إرسال الرابط';
+
+  @override
+  String get authResetSent =>
+      'إذا كان البريد مسجّلًا فسيصلك رابط إعادة التعيين خلال دقائق';
+
+  @override
+  String get authConfirmEmailTitle => 'تأكيد البريد الإلكتروني';
+
+  @override
+  String get authConfirmEmailBody =>
+      'أرسلنا رسالة تأكيد إلى بريدك. افتح الرابط ثم سجّل الدخول.';
+
+  @override
+  String get authPasswordMinHint => '٨ أحرف على الأقل';
+
+  @override
+  String get validationRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String get validationInvalidEmail => 'أدخل بريدًا إلكترونيًا صحيحًا';
+
+  @override
+  String get validationPasswordTooShort => 'كلمة المرور قصيرة جدًا';
+
+  @override
+  String get validationInvalidPhone =>
+      'أدخل رقمًا دوليًا يبدأ بـ + ثم رمز الدولة';
+
+  @override
+  String get errorInvalidCredentials => 'البريد أو كلمة المرور غير صحيحة';
+
+  @override
+  String get errorEmailNotConfirmed =>
+      'البريد غير مؤكد. افتح رابط التأكيد أولًا.';
+
+  @override
+  String get errorEmailInUse => 'هذا البريد مسجّل بالفعل';
+
+  @override
+  String get errorWeakPassword => 'كلمة المرور ضعيفة. استخدم ٨ أحرف على الأقل.';
+
+  @override
+  String get errorRateLimited => 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.';
+
+  @override
+  String get errorNetwork => 'تعذّر الوصول إلى الخادم. تحقق من الاتصال.';
+
+  @override
+  String get errorUnexpected => 'حدث خطأ غير متوقع';
+
+  @override
+  String get errorNoRole => 'لا يوجد دور مرتبط بحسابك بعد';
+
+  @override
+  String get errorUnsupportedRole =>
+      'هذا الدور غير مدعوم في هذه النسخة من التطبيق';
+
+  @override
+  String get errorConfigMissing =>
+      'إعدادات الاتصال بالخادم غير موجودة في هذه النسخة';
+
+  @override
+  String get rolePatient => 'مريض';
+
+  @override
+  String get roleNurse => 'ممرض';
+
+  @override
+  String get roleAgencyStaff => 'موظف وكالة تمريض';
+
+  @override
+  String get roleHospitalStaff => 'موظف مستشفى';
+
+  @override
+  String get roleSuperAdmin => 'مشرف المنصة';
+
+  @override
+  String get homeTitlePatient => 'ابحث عن ممرض';
+
+  @override
+  String get homeTitleNurse => 'طلباتي';
+
+  @override
+  String get homeTitleAgency => 'لوحة الوكالة';
+
+  @override
+  String get homeTitleHospital => 'لوحة المستشفى';
+
+  @override
+  String get homeTitleAdmin => 'إدارة المنصة';
+
+  @override
+  String homeWelcome(String name) {
+    return 'أهلًا $name';
+  }
+
+  @override
+  String get homePlaceholderNotice =>
+      'هذه الشاشة أساس المرحلة القادمة: الحجز والخدمات ستُبنى فوقها.';
+
+  @override
+  String get homeEmptyBookings => 'لا توجد حجوزات بعد';
+
+  @override
+  String get profileTitle => 'حسابي';
+
+  @override
+  String get profileFullName => 'الاسم الكامل';
+
+  @override
+  String get profilePhone => 'رقم الهاتف';
+
+  @override
+  String get profileEmail => 'البريد الإلكتروني';
+
+  @override
+  String get profileRole => 'الدور';
+
+  @override
+  String get profileLanguage => 'اللغة';
+
+  @override
+  String get profileTheme => 'المظهر';
+
+  @override
+  String get profileSignOut => 'تسجيل الخروج';
+
+  @override
+  String get profileSaved => 'تم الحفظ';
+
+  @override
+  String get themeLight => 'نهاري';
+
+  @override
+  String get themeDark => 'ليلي';
+
+  @override
+  String get themeSystem => 'حسب النظام';
+
+  @override
+  String get splashLoading => 'جارٍ التحقق من الحساب…';
+
+  @override
+  String get unsupportedTitle => 'الحساب غير مهيأ';
+
+  @override
+  String get unsupportedBody => 'تواصل مع إدارة المنصة لتفعيل دورك.';
+}

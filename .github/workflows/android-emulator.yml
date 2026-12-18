@@ -1,0 +1,137 @@
+name: Android emulator checks
+
+# يدوي عن قصد: يبدأ محاكيًا لكل إصدار أندرويد، وهذا مكلف على حساب Actions.
+# شغّله من تبويب Actions عندما تريد التأكد أن التطبيق يعمل على إصدارات قديمة.
+on:
+  workflow_dispatch:
+    inputs:
+      monkey_events:
+        description: 'عدد أحداث Monkey لكل جهاز'
+        default: '1500'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-emulator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter-test:
+    name: Flutter tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - working-directory: app
+        run: flutter pub get
+      - working-directory: app
+        run: flutter test --reporter expanded
+
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+      - name: Cache Gradle downloads
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('app/pubspec.lock') }}
+          restore-keys: gradle-${{ runner.os }}-
+      - working-directory: app
+        run: flutter pub get
+      - working-directory: app
+        run: flutter gen-l10n
+      - name: Build debug APK
+        working-directory: app
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL }}
+        run: >-
+          flutter build apk --debug
+          --dart-define=APP_FLAVOR=production
+          --dart-define=API_BASE_URL="$API_BASE_URL"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: nursing-debug-apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 3
+
+  # إصدار واحد لكل جيل من أندرويد: 24 (الحد الأدنى) إلى 36 (الأحدث).
+  # كل جهاز يثبّت التطبيق، يفتحه، يلتقط صورتين، ويفشل إن ظهر FATAL EXCEPTION.
+  emulator:
+    name: API ${{ matrix.api }} ${{ matrix.kind }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - { api: 24, profile: 'Nexus 5', slug: nexus-5, kind: small-phone }
+          - { api: 26, profile: 'Nexus 6P', slug: nexus-6p, kind: big-phone }
+          - { api: 29, profile: 'pixel_c', slug: pixel-c, kind: tablet }
+          - { api: 31, profile: 'pixel_3', slug: pixel-3, kind: phone }
+          - { api: 34, profile: 'Nexus 10', slug: nexus-10, kind: tablet }
+          - { api: 36, profile: 'pixel_4', slug: pixel-4, kind: phone }
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: nursing-debug-apk
+          path: apk
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install, launch, and capture screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          disable-animations: true
+          script: |
+            mkdir -p artifacts/api-${{ matrix.api }}-${{ matrix.slug }}
+            adb install -r apk/app-debug.apk
+            adb logcat -c || true
+            adb shell monkey -p com.nursingapp.nursing_app -c android.intent.category.LAUNCHER 1
+            sleep 20
+            adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/01-after-20-seconds.png
+            adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }}
+            sleep 5
+            adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/02-after-monkey.png
+            adb logcat -d -v brief > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt
+            awk '/FATAL EXCEPTION/{inb=1;c=0;buf=$0 ORS;mine=0;next} inb{buf=buf $0 ORS;c++;if($0~/Process: com\.nursingapp\.nursing_app/)mine=1;if(c>=12){if(mine){printf "%s",buf;bad=1}inb=0}} END{if(inb&&mine){printf "%s",buf;bad=1}exit(bad?1:0)}' artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/fatal.txt || { echo 'FATAL EXCEPTION during launch:' >&2; cat artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/fatal.txt >&2; exit 1; }
+
+      - name: Upload screenshots and log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: android-screenshots-api-${{ matrix.api }}-${{ matrix.slug }}
+          path: artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/
+          if-no-files-found: warn
+          retention-days: 7

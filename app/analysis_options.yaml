@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    missing_required_param: error
+    missing_return: error
+    # Flutter 3.50 أعلن انتقالًا من package:flutter/material.dart إلى حزمة
+    # material_ui. نبقى على المسار الكلاسيكي لأنه ما تدعمه بقية الحزم الآن.
+    deprecated_member_use: ignore
+  exclude:
+    - lib/l10n/generated/**
+    - build/**
+    - android/**
+    - ios/**
+
+linter:
+  rules:
+    always_declare_return_types: true
+    avoid_print: true
+    prefer_single_quotes: true
+    unawaited_futures: true
+    use_super_parameters: true

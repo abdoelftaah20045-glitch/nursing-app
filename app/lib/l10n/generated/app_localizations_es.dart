@@ -1,0 +1,257 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Spanish Castilian (`es`).
+class AppLocalizationsEs extends AppLocalizations {
+  AppLocalizationsEs([String locale = 'es']) : super(locale);
+
+  @override
+  String get appTitle => 'Servicios de enfermería';
+
+  @override
+  String get commonLoading => 'Cargando…';
+
+  @override
+  String get commonRetry => 'Reintentar';
+
+  @override
+  String get commonCancel => 'Cancelar';
+
+  @override
+  String get commonSave => 'Guardar';
+
+  @override
+  String get commonContinue => 'Continuar';
+
+  @override
+  String get commonBack => 'Volver';
+
+  @override
+  String get commonEmpty => 'Todavía no hay nada';
+
+  @override
+  String get commonOffline => 'Sin conexión a Internet';
+
+  @override
+  String get commonOfflineAction =>
+      'Comprueba tu conexión e inténtalo de nuevo';
+
+  @override
+  String get authSignInTitle => 'Iniciar sesión';
+
+  @override
+  String get authSignInSubtitle => 'Con tu correo y contraseña';
+
+  @override
+  String get authEmailLabel => 'Correo electrónico';
+
+  @override
+  String get authPasswordLabel => 'Contraseña';
+
+  @override
+  String get authSignInAction => 'Entrar';
+
+  @override
+  String get authSignUpLink => 'Crear una cuenta';
+
+  @override
+  String get authForgotPasswordLink => '¿Olvidaste tu contraseña?';
+
+  @override
+  String get authSignUpTitle => 'Cuenta nueva';
+
+  @override
+  String get authSignUpSubtitle =>
+      'Introduce tus datos y elige un tipo de cuenta';
+
+  @override
+  String get authFullNameLabel => 'Nombre completo';
+
+  @override
+  String get authPhoneLabel => 'Número de teléfono';
+
+  @override
+  String get authPhoneHint => 'Ejemplo: +201234567890';
+
+  @override
+  String get authPhoneOptional =>
+      'Opcional. Solo para contacto, no para iniciar sesión';
+
+  @override
+  String get authAccountTypeLabel => 'Tipo de cuenta';
+
+  @override
+  String get authAccountTypePatient => 'Paciente o solicitante de cuidados';
+
+  @override
+  String get authAccountTypeNurse => 'Enfermero';
+
+  @override
+  String get authSignUpAction => 'Crear cuenta';
+
+  @override
+  String get authHaveAccount => '¿Ya tienes cuenta? Inicia sesión';
+
+  @override
+  String get authResetTitle => 'Restablecer la contraseña';
+
+  @override
+  String get authResetSubtitle =>
+      'Enviaremos un enlace de restablecimiento a tu correo';
+
+  @override
+  String get authResetAction => 'Enviar el enlace';
+
+  @override
+  String get authResetSent =>
+      'Si el correo está registrado, recibirás un enlace en unos minutos';
+
+  @override
+  String get authConfirmEmailTitle => 'Confirma tu correo';
+
+  @override
+  String get authConfirmEmailBody =>
+      'Enviamos un correo de confirmación. Abre el enlace y luego inicia sesión.';
+
+  @override
+  String get authPasswordMinHint => 'Al menos 8 caracteres';
+
+  @override
+  String get validationRequired => 'Este campo es obligatorio';
+
+  @override
+  String get validationInvalidEmail => 'Introduce un correo válido';
+
+  @override
+  String get validationPasswordTooShort => 'La contraseña es demasiado corta';
+
+  @override
+  String get validationInvalidPhone =>
+      'Introduce un número internacional que empiece por + y el prefijo';
+
+  @override
+  String get errorInvalidCredentials => 'Correo o contraseña incorrectos';
+
+  @override
+  String get errorEmailNotConfirmed =>
+      'Correo no confirmado. Abre primero el enlace.';
+
+  @override
+  String get errorEmailInUse => 'Este correo ya está registrado';
+
+  @override
+  String get errorWeakPassword =>
+      'Contraseña débil. Usa al menos 8 caracteres.';
+
+  @override
+  String get errorRateLimited => 'Demasiados intentos. Espera un momento.';
+
+  @override
+  String get errorNetwork =>
+      'No se pudo contactar con el servidor. Comprueba la conexión.';
+
+  @override
+  String get errorUnexpected => 'Algo salió mal';
+
+  @override
+  String get errorNoRole => 'Aún no hay un rol vinculado a tu cuenta';
+
+  @override
+  String get errorUnsupportedRole =>
+      'Este rol no es compatible con esta versión';
+
+  @override
+  String get errorConfigMissing =>
+      'Falta la configuración del servidor en esta versión';
+
+  @override
+  String get rolePatient => 'Paciente';
+
+  @override
+  String get roleNurse => 'Enfermero';
+
+  @override
+  String get roleAgencyStaff => 'Personal de agencia';
+
+  @override
+  String get roleHospitalStaff => 'Personal del hospital';
+
+  @override
+  String get roleSuperAdmin => 'Administrador de la plataforma';
+
+  @override
+  String get homeTitlePatient => 'Buscar un enfermero';
+
+  @override
+  String get homeTitleNurse => 'Mis solicitudes';
+
+  @override
+  String get homeTitleAgency => 'Panel de la agencia';
+
+  @override
+  String get homeTitleHospital => 'Panel del hospital';
+
+  @override
+  String get homeTitleAdmin => 'Administración de la plataforma';
+
+  @override
+  String homeWelcome(String name) {
+    return 'Bienvenido, $name';
+  }
+
+  @override
+  String get homePlaceholderNotice =>
+      'Esta pantalla es la base de la siguiente fase: la reserva se añadirá aquí.';
+
+  @override
+  String get homeEmptyBookings => 'Todavía no hay reservas';
+
+  @override
+  String get profileTitle => 'Mi cuenta';
+
+  @override
+  String get profileFullName => 'Nombre completo';
+
+  @override
+  String get profilePhone => 'Número de teléfono';
+
+  @override
+  String get profileEmail => 'Correo electrónico';
+
+  @override
+  String get profileRole => 'Rol';
+
+  @override
+  String get profileLanguage => 'Idioma';
+
+  @override
+  String get profileTheme => 'Apariencia';
+
+  @override
+  String get profileSignOut => 'Cerrar sesión';
+
+  @override
+  String get profileSaved => 'Guardado';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get splashLoading => 'Comprobando tu cuenta…';
+
+  @override
+  String get unsupportedTitle => 'Cuenta no configurada';
+
+  @override
+  String get unsupportedBody =>
+      'Contacta con la administración para activar tu rol.';
+}
