@@ -494,5 +494,15 @@
   "documentTypeMedicalReport": "Informe médico",
   "documentTypePrescription": "Receta",
   "documentTypeOther": "Otro documento",
-  "adminCurrencySuffix": "EGP"
+  "adminCurrencySuffix": "EGP",
+  "adminProvidersTitle": "Proveedores",
+  "adminProvidersEmpty": "No hay proveedores en este estado",
+  "adminProviderStatusApproved": "Aprobado",
+  "adminProviderStatusPending": "Pendiente de revisión",
+  "adminProviderStatusSuspended": "Suspendido",
+  "adminProviderStatusDraft": "Borrador",
+  "adminSuspend": "Suspender",
+  "adminSuspendReason": "Motivo de la suspensión",
+  "adminProviderApproved": "Proveedor aprobado",
+  "adminProviderSuspended": "Proveedor suspendido"
 }

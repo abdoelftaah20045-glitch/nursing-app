@@ -494,5 +494,15 @@
   "documentTypeMedicalReport": "Medizinischer Bericht",
   "documentTypePrescription": "Rezept",
   "documentTypeOther": "Anderes Dokument",
-  "adminCurrencySuffix": "EGP"
+  "adminCurrencySuffix": "EGP",
+  "adminProvidersTitle": "Anbieter",
+  "adminProvidersEmpty": "Keine Anbieter in diesem Status",
+  "adminProviderStatusApproved": "Genehmigt",
+  "adminProviderStatusPending": "In Prüfung",
+  "adminProviderStatusSuspended": "Gesperrt",
+  "adminProviderStatusDraft": "Entwurf",
+  "adminSuspend": "Sperren",
+  "adminSuspendReason": "Sperrgrund",
+  "adminProviderApproved": "Anbieter genehmigt",
+  "adminProviderSuspended": "Anbieter gesperrt"
 }

@@ -3004,6 +3004,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'ج.م'**
   String get adminCurrencySuffix;
+
+  /// No description provided for @adminProvidersTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدّمو الخدمة'**
+  String get adminProvidersTitle;
+
+  /// No description provided for @adminProvidersEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد مقدّمو خدمة في هذه الحالة'**
+  String get adminProvidersEmpty;
+
+  /// No description provided for @adminProviderStatusApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get adminProviderStatusApproved;
+
+  /// No description provided for @adminProviderStatusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار المراجعة'**
+  String get adminProviderStatusPending;
+
+  /// No description provided for @adminProviderStatusSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get adminProviderStatusSuspended;
+
+  /// No description provided for @adminProviderStatusDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسوّدة'**
+  String get adminProviderStatusDraft;
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليق'**
+  String get adminSuspend;
+
+  /// No description provided for @adminSuspendReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب التعليق'**
+  String get adminSuspendReason;
+
+  /// No description provided for @adminProviderApproved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم اعتماد مقدّم الخدمة'**
+  String get adminProviderApproved;
+
+  /// No description provided for @adminProviderSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تعليق مقدّم الخدمة'**
+  String get adminProviderSuspended;
 }
 
 class _AppLocalizationsDelegate

@@ -1522,4 +1522,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminCurrencySuffix => 'ج.م';
+
+  @override
+  String get adminProvidersTitle => 'مقدّمو الخدمة';
+
+  @override
+  String get adminProvidersEmpty => 'لا يوجد مقدّمو خدمة في هذه الحالة';
+
+  @override
+  String get adminProviderStatusApproved => 'معتمد';
+
+  @override
+  String get adminProviderStatusPending => 'بانتظار المراجعة';
+
+  @override
+  String get adminProviderStatusSuspended => 'موقوف';
+
+  @override
+  String get adminProviderStatusDraft => 'مسوّدة';
+
+  @override
+  String get adminSuspend => 'تعليق';
+
+  @override
+  String get adminSuspendReason => 'سبب التعليق';
+
+  @override
+  String get adminProviderApproved => 'تم اعتماد مقدّم الخدمة';
+
+  @override
+  String get adminProviderSuspended => 'تم تعليق مقدّم الخدمة';
 }

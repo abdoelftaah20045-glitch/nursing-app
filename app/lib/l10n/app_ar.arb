@@ -494,5 +494,15 @@
   "documentTypeMedicalReport": "تقرير طبي",
   "documentTypePrescription": "روشتة",
   "documentTypeOther": "مستند آخر",
-  "adminCurrencySuffix": "ج.م"
+  "adminCurrencySuffix": "ج.م",
+  "adminProvidersTitle": "مقدّمو الخدمة",
+  "adminProvidersEmpty": "لا يوجد مقدّمو خدمة في هذه الحالة",
+  "adminProviderStatusApproved": "معتمد",
+  "adminProviderStatusPending": "بانتظار المراجعة",
+  "adminProviderStatusSuspended": "موقوف",
+  "adminProviderStatusDraft": "مسوّدة",
+  "adminSuspend": "تعليق",
+  "adminSuspendReason": "سبب التعليق",
+  "adminProviderApproved": "تم اعتماد مقدّم الخدمة",
+  "adminProviderSuspended": "تم تعليق مقدّم الخدمة"
 }

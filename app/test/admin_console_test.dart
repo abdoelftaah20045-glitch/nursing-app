@@ -5,6 +5,7 @@ import 'package:nursing_app/core/providers.dart';
 import 'package:nursing_app/data/demo/demo_admin_console_repository.dart';
 import 'package:nursing_app/data/models/admin_console.dart';
 import 'package:nursing_app/features/admin/admin_overview_page.dart';
+import 'package:nursing_app/features/admin/admin_providers_page.dart';
 import 'package:nursing_app/l10n/generated/app_localizations.dart';
 
 Widget _wrap(Widget child, {Locale locale = const Locale('ar')}) =>
@@ -34,7 +35,7 @@ void main() {
 
     final l10n = AppLocalizations.of(
       tester.element(find.byType(AdminOverviewPage)),
-    )!;
+    );
 
     expect(find.text(l10n.adminOverviewTitle), findsOneWidget);
     expect(find.text(l10n.adminPendingDocuments), findsOneWidget);
@@ -54,7 +55,7 @@ void main() {
 
     final l10n = AppLocalizations.of(
       tester.element(find.byType(AdminOverviewPage)),
-    )!;
+    );
 
     await tester.tap(
       find.widgetWithText(FilledButton, l10n.adminApprove).first,
@@ -77,7 +78,7 @@ void main() {
 
     final l10n = AppLocalizations.of(
       tester.element(find.byType(AdminOverviewPage)),
-    )!;
+    );
 
     await tester.tap(
       find.widgetWithText(OutlinedButton, l10n.adminReject).first,
@@ -107,5 +108,53 @@ void main() {
     final docs = await repo.fetchPendingDocuments();
     expect(docs.map((d) => d.id), containsAll(<String>['doc-1', 'doc-2']));
     expect(overview, isA<AdminOverview>());
+  });
+
+  testWidgets('اعتماد مقدّم خدمة من قائمة المراجعة يزيله من القائمة', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminProvidersPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminProvidersPage)),
+    );
+
+    expect(find.text('أمل حسن'), findsOneWidget);
+
+    await tester.tap(
+      find.widgetWithText(FilledButton, l10n.adminApprove).first,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.adminProviderApproved), findsOneWidget);
+    expect(find.text(l10n.adminProvidersEmpty), findsOneWidget);
+  });
+
+  testWidgets('تبويب «موقوف» يعرض الموقوفين فقط', (tester) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminProvidersPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminProvidersPage)),
+    );
+
+    await tester.tap(
+      find.widgetWithText(ChoiceChip, l10n.adminProviderStatusSuspended),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('هدى فتحي'), findsOneWidget);
+    expect(find.text('أمل حسن'), findsNothing);
   });
 }

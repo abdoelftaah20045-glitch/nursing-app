@@ -1549,4 +1549,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adminCurrencySuffix => 'EGP';
+
+  @override
+  String get adminProvidersTitle => 'Proveedores';
+
+  @override
+  String get adminProvidersEmpty => 'No hay proveedores en este estado';
+
+  @override
+  String get adminProviderStatusApproved => 'Aprobado';
+
+  @override
+  String get adminProviderStatusPending => 'Pendiente de revisión';
+
+  @override
+  String get adminProviderStatusSuspended => 'Suspendido';
+
+  @override
+  String get adminProviderStatusDraft => 'Borrador';
+
+  @override
+  String get adminSuspend => 'Suspender';
+
+  @override
+  String get adminSuspendReason => 'Motivo de la suspensión';
+
+  @override
+  String get adminProviderApproved => 'Proveedor aprobado';
+
+  @override
+  String get adminProviderSuspended => 'Proveedor suspendido';
 }
