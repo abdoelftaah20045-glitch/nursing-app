@@ -523,5 +523,15 @@
   "adminInternalNote": "Nota interna",
   "adminReplySent": "Respuesta enviada",
   "adminCloseTicket": "Cerrar ticket",
-  "adminTicketClosed": "Ticket cerrado"
+  "adminTicketClosed": "Ticket cerrado",
+  "adminBookingsTitle": "Reservas",
+  "adminBookingsAll": "Todas",
+  "adminBookingsEmpty": "No hay reservas en este estado",
+  "adminBookingStatusRequested": "Solicitada",
+  "adminBookingStatusConfirmed": "Confirmada",
+  "adminBookingStatusInProgress": "En curso",
+  "adminBookingStatusCompleted": "Completada",
+  "adminBookingStatusCancelled": "Cancelada",
+  "adminBookingStatusDeclined": "Rechazada",
+  "adminBookingStatusNoShow": "No asistió"
 }

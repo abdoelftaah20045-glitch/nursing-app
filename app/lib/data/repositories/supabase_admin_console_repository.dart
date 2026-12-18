@@ -125,6 +125,85 @@ class SupabaseAdminConsoleRepository implements AdminConsoleRepository {
   }
 
   @override
+  Future<List<AdminBookingRow>> fetchBookings({String? status}) async {
+    try {
+      var query = _client
+          .from('bookings')
+          .select('id, status, scheduled_start, patient_id, provider_id');
+      if (status != null) {
+        query = query.eq('status', status);
+      }
+      final rows = await query
+          .order('scheduled_start', ascending: false)
+          .limit(100);
+      final bookings = rows
+          .map((row) => Map<String, dynamic>.from(row as Map))
+          .toList(growable: false);
+      if (bookings.isEmpty) return const <AdminBookingRow>[];
+
+      final ids = bookings.map((b) => b['id'] as String).toList();
+      final patientIds = bookings
+          .map((b) => b['patient_id'] as String?)
+          .whereType<String>()
+          .toSet()
+          .toList();
+      final providerIds = bookings
+          .map((b) => b['provider_id'] as String?)
+          .whereType<String>()
+          .toSet()
+          .toList();
+
+      // استعلامان منفصلان بدل الاعتماد على أسماء قيود خارجية.
+      final patients = patientIds.isEmpty
+          ? const <Map<String, dynamic>>[]
+          : (await _client
+                    .from('profiles')
+                    .select('id, full_name')
+                    .inFilter('id', patientIds))
+                .map((row) => Map<String, dynamic>.from(row as Map))
+                .toList(growable: false);
+      final providers = providerIds.isEmpty
+          ? const <Map<String, dynamic>>[]
+          : (await _client
+                    .from('providers')
+                    .select('id, display_name')
+                    .inFilter('id', providerIds))
+                .map((row) => Map<String, dynamic>.from(row as Map))
+                .toList(growable: false);
+      final financials = await _client
+          .from('booking_financials')
+          .select('booking_id, total_minor')
+          .inFilter('booking_id', ids);
+
+      final patientNames = {
+        for (final p in patients) p['id'] as String: p['full_name'] as String?,
+      };
+      final providerNames = {
+        for (final p in providers)
+          p['id'] as String: p['display_name'] as String?,
+      };
+      final totals = {
+        for (final f in financials)
+          (f as Map)['booking_id'] as String:
+              (f['total_minor'] as num?)?.toInt() ?? 0,
+      };
+
+      return bookings
+          .map(
+            (b) => AdminBookingRow.fromMap(
+              b,
+              patientName: patientNames[b['patient_id']] ?? '—',
+              providerName: providerNames[b['provider_id']] ?? '—',
+              totalMinor: totals[b['id']] ?? 0,
+            ),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw AdminConsoleFailure(detail: error.toString());
+    }
+  }
+
+  @override
   Future<List<AdminTicketRow>> fetchTickets({String? status}) async {
     try {
       var query = _client

@@ -1609,4 +1609,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminTicketClosed => 'تم إغلاق التذكرة';
+
+  @override
+  String get adminBookingsTitle => 'متابعة الحجوزات';
+
+  @override
+  String get adminBookingsAll => 'الكل';
+
+  @override
+  String get adminBookingsEmpty => 'لا توجد حجوزات في هذه الحالة';
+
+  @override
+  String get adminBookingStatusRequested => 'طلب جديد';
+
+  @override
+  String get adminBookingStatusConfirmed => 'مؤكد';
+
+  @override
+  String get adminBookingStatusInProgress => 'جاري';
+
+  @override
+  String get adminBookingStatusCompleted => 'مكتمل';
+
+  @override
+  String get adminBookingStatusCancelled => 'ملغي';
+
+  @override
+  String get adminBookingStatusDeclined => 'مرفوض';
+
+  @override
+  String get adminBookingStatusNoShow => 'لم يحضر';
 }

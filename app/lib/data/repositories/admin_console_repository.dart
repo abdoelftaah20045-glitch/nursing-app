@@ -34,6 +34,8 @@ abstract class AdminConsoleRepository {
 
   Future<List<AdminInstitutionRow>> fetchInstitutions({String? status});
 
+  Future<List<AdminBookingRow>> fetchBookings({String? status});
+
   Future<List<AdminTicketRow>> fetchTickets({String? status});
 
   /// رد على تذكرة. `internal` تعني ملاحظة داخلية لا يراها صاحب التذكرة.

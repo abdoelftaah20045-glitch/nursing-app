@@ -523,5 +523,15 @@
   "adminInternalNote": "Internal note",
   "adminReplySent": "Reply sent",
   "adminCloseTicket": "Close ticket",
-  "adminTicketClosed": "Ticket closed"
+  "adminTicketClosed": "Ticket closed",
+  "adminBookingsTitle": "Bookings",
+  "adminBookingsAll": "All",
+  "adminBookingsEmpty": "No bookings in this state",
+  "adminBookingStatusRequested": "Requested",
+  "adminBookingStatusConfirmed": "Confirmed",
+  "adminBookingStatusInProgress": "In progress",
+  "adminBookingStatusCompleted": "Completed",
+  "adminBookingStatusCancelled": "Cancelled",
+  "adminBookingStatusDeclined": "Declined",
+  "adminBookingStatusNoShow": "No show"
 }

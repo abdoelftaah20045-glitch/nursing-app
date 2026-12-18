@@ -98,6 +98,39 @@ class DemoAdminConsoleRepository implements AdminConsoleRepository {
     );
   }
 
+  final List<AdminBookingRow> _bookings = [
+    AdminBookingRow(
+      id: 'bk-1001',
+      status: 'completed',
+      scheduledStart: DateTime.utc(2026, 12, 18, 10, 0),
+      patientName: 'منى عبد الرحمن',
+      providerName: 'أمل حسن',
+      totalMinor: 25000,
+    ),
+    AdminBookingRow(
+      id: 'bk-1002',
+      status: 'confirmed',
+      scheduledStart: DateTime.utc(2026, 12, 19, 12, 30),
+      patientName: 'سامي فؤاد',
+      providerName: 'سارة منير',
+      totalMinor: 32000,
+    ),
+    AdminBookingRow(
+      id: 'bk-1003',
+      status: 'cancelled',
+      scheduledStart: DateTime.utc(2026, 12, 17, 9, 0),
+      patientName: 'هدى فتحي',
+      providerName: 'أمل حسن',
+      totalMinor: 25000,
+    ),
+  ];
+
+  @override
+  Future<List<AdminBookingRow>> fetchBookings({String? status}) async =>
+      List.unmodifiable(
+        status == null ? _bookings : _bookings.where((b) => b.status == status),
+      );
+
   final List<AdminTicketRow> _tickets = [
     AdminTicketRow(
       id: 't1',

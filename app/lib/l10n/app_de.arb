@@ -523,5 +523,15 @@
   "adminInternalNote": "Interne Notiz",
   "adminReplySent": "Antwort gesendet",
   "adminCloseTicket": "Ticket schließen",
-  "adminTicketClosed": "Ticket geschlossen"
+  "adminTicketClosed": "Ticket geschlossen",
+  "adminBookingsTitle": "Buchungen",
+  "adminBookingsAll": "Alle",
+  "adminBookingsEmpty": "Keine Buchungen in diesem Status",
+  "adminBookingStatusRequested": "Angefragt",
+  "adminBookingStatusConfirmed": "Bestätigt",
+  "adminBookingStatusInProgress": "Läuft",
+  "adminBookingStatusCompleted": "Abgeschlossen",
+  "adminBookingStatusCancelled": "Storniert",
+  "adminBookingStatusDeclined": "Abgelehnt",
+  "adminBookingStatusNoShow": "Nicht erschienen"
 }

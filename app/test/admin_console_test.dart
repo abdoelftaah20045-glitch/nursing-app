@@ -5,6 +5,7 @@ import 'package:nursing_app/core/providers.dart';
 import 'package:nursing_app/data/demo/demo_admin_console_repository.dart';
 import 'package:nursing_app/data/models/admin_console.dart';
 import 'package:nursing_app/features/admin/admin_overview_page.dart';
+import 'package:nursing_app/features/admin/admin_bookings_page.dart';
 import 'package:nursing_app/features/admin/admin_institutions_page.dart';
 import 'package:nursing_app/features/admin/admin_tickets_page.dart';
 import 'package:nursing_app/features/admin/admin_providers_page.dart';
@@ -204,5 +205,31 @@ void main() {
 
     expect(find.text(l10n.adminTicketClosed), findsOneWidget);
     expect(find.text(l10n.adminTicketsEmpty), findsOneWidget);
+  });
+
+  testWidgets('متابعة الحجوزات تعرض الطرفين والمبلغ وتفلتر بالحالة', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminBookingsPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminBookingsPage)),
+    );
+
+    expect(find.text('منى عبد الرحمن ← أمل حسن'), findsOneWidget);
+
+    await tester.tap(
+      find.widgetWithText(ChoiceChip, l10n.adminBookingStatusCancelled),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('هدى فتحي ← أمل حسن'), findsOneWidget);
+    expect(find.text('منى عبد الرحمن ← أمل حسن'), findsNothing);
   });
 }

@@ -3178,6 +3178,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم إغلاق التذكرة'**
   String get adminTicketClosed;
+
+  /// No description provided for @adminBookingsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة الحجوزات'**
+  String get adminBookingsTitle;
+
+  /// No description provided for @adminBookingsAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get adminBookingsAll;
+
+  /// No description provided for @adminBookingsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات في هذه الحالة'**
+  String get adminBookingsEmpty;
+
+  /// No description provided for @adminBookingStatusRequested.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب جديد'**
+  String get adminBookingStatusRequested;
+
+  /// No description provided for @adminBookingStatusConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكد'**
+  String get adminBookingStatusConfirmed;
+
+  /// No description provided for @adminBookingStatusInProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاري'**
+  String get adminBookingStatusInProgress;
+
+  /// No description provided for @adminBookingStatusCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get adminBookingStatusCompleted;
+
+  /// No description provided for @adminBookingStatusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغي'**
+  String get adminBookingStatusCancelled;
+
+  /// No description provided for @adminBookingStatusDeclined.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرفوض'**
+  String get adminBookingStatusDeclined;
+
+  /// No description provided for @adminBookingStatusNoShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحضر'**
+  String get adminBookingStatusNoShow;
 }
 
 class _AppLocalizationsDelegate

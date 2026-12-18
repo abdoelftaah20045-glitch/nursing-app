@@ -523,5 +523,15 @@
   "adminInternalNote": "ملاحظة داخلية",
   "adminReplySent": "تم إرسال الرد",
   "adminCloseTicket": "إغلاق التذكرة",
-  "adminTicketClosed": "تم إغلاق التذكرة"
+  "adminTicketClosed": "تم إغلاق التذكرة",
+  "adminBookingsTitle": "متابعة الحجوزات",
+  "adminBookingsAll": "الكل",
+  "adminBookingsEmpty": "لا توجد حجوزات في هذه الحالة",
+  "adminBookingStatusRequested": "طلب جديد",
+  "adminBookingStatusConfirmed": "مؤكد",
+  "adminBookingStatusInProgress": "جاري",
+  "adminBookingStatusCompleted": "مكتمل",
+  "adminBookingStatusCancelled": "ملغي",
+  "adminBookingStatusDeclined": "مرفوض",
+  "adminBookingStatusNoShow": "لم يحضر"
 }

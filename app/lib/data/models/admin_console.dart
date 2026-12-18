@@ -162,3 +162,40 @@ class AdminTicketRow {
     );
   }
 }
+
+/// حجز كما يراه الأدمن: الحالة والمبلغ، بلا أي تفاصيل طبية.
+class AdminBookingRow {
+  const AdminBookingRow({
+    required this.id,
+    required this.status,
+    required this.scheduledStart,
+    required this.patientName,
+    required this.providerName,
+    required this.totalMinor,
+  });
+
+  final String id;
+  final String status;
+  final DateTime scheduledStart;
+  final String patientName;
+  final String providerName;
+  final int totalMinor;
+
+  factory AdminBookingRow.fromMap(
+    Map<String, dynamic> map, {
+    String patientName = '—',
+    String providerName = '—',
+    int totalMinor = 0,
+  }) => AdminBookingRow(
+    id: map['id'] as String,
+    status: (map['status'] as String?) ?? 'requested',
+    scheduledStart:
+        DateTime.tryParse(
+          (map['scheduled_start'] as String?) ?? '',
+        )?.toLocal() ??
+        DateTime.fromMillisecondsSinceEpoch(0),
+    patientName: patientName,
+    providerName: providerName,
+    totalMinor: totalMinor,
+  );
+}

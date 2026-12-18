@@ -1636,4 +1636,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get adminTicketClosed => 'Ticket cerrado';
+
+  @override
+  String get adminBookingsTitle => 'Reservas';
+
+  @override
+  String get adminBookingsAll => 'Todas';
+
+  @override
+  String get adminBookingsEmpty => 'No hay reservas en este estado';
+
+  @override
+  String get adminBookingStatusRequested => 'Solicitada';
+
+  @override
+  String get adminBookingStatusConfirmed => 'Confirmada';
+
+  @override
+  String get adminBookingStatusInProgress => 'En curso';
+
+  @override
+  String get adminBookingStatusCompleted => 'Completada';
+
+  @override
+  String get adminBookingStatusCancelled => 'Cancelada';
+
+  @override
+  String get adminBookingStatusDeclined => 'Rechazada';
+
+  @override
+  String get adminBookingStatusNoShow => 'No asistió';
 }
