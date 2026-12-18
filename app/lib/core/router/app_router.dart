@@ -9,6 +9,7 @@ import '../../features/home/home_page.dart';
 import '../../features/bookings/bookings_page.dart';
 import '../../features/notifications/notifications_page.dart';
 import '../../features/nurse/nurse_profile_page.dart';
+import '../../features/nurse/nurse_availability_page.dart';
 import '../../features/nurse/nurse_services_page.dart';
 import '../../features/patient/addresses_page.dart';
 import '../../features/patient/patient_profile_page.dart';
@@ -158,6 +159,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.nurseServices,
         builder: (context, state) => const NurseServicesPage(),
+      ),
+      GoRoute(
+        path: Routes.nurseAvailability,
+        builder: (context, state) => const NurseAvailabilityPage(),
       ),
       GoRoute(
         path: Routes.blocked,

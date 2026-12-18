@@ -1,3 +1,4 @@
+import '../models/availability_rule.dart';
 import '../models/nurse_profile.dart';
 
 class NurseFailure implements Exception {
@@ -29,4 +30,19 @@ abstract class NurseRepository {
     String currency = 'EGP',
     String unit = 'visit',
   });
+
+  /// يحفظ مسار الصورة الشخصية في مخزن avatars.
+  Future<void> setAvatarPath({required String providerId, required String path});
+
+  Future<List<AvailabilityRule>> fetchAvailability(String providerId);
+
+  Future<AvailabilityRule> addAvailability({
+    required String providerId,
+    required int weekday,
+    required int startMinutes,
+    required int endMinutes,
+    String timezone = 'Africa/Cairo',
+  });
+
+  Future<void> deleteAvailability(String ruleId);
 }

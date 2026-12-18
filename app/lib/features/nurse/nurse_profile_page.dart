@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/router/routes.dart';
+import '../../core/services/media_picker.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/nurse_profile.dart';
+import '../../data/repositories/documents_repository.dart';
 import '../../data/repositories/nurse_repository.dart';
+import '../../data/repositories/storage_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
@@ -35,6 +40,8 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
   bool _saving = false;
   bool _homeVisits = true;
   bool _centerVisits = false;
+  String? _avatarPath;
+  Future<String>? _avatarUrl;
 
   @override
   void initState() {
@@ -70,7 +77,14 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
     _radius.text = profile.serviceRadiusKm?.toString() ?? '';
     _homeVisits = profile.homeVisits;
     _centerVisits = profile.centerVisits;
+    _avatarPath = profile.avatarPath;
+    _avatarUrl = _avatarPath == null ? null : _signedAvatar(_avatarPath!);
   }
+
+  /// صورة البروفايل في مخزن خاص: تُقرأ برابط موقّع قصير العمر، لا برابط عام.
+  Future<String> _signedAvatar(String path) => ref
+      .read(storageRepositoryProvider)
+      .signedUrl(bucket: 'avatars', path: path);
 
   @override
   void dispose() {
@@ -113,47 +127,193 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
     }
   }
 
+  Future<void> _pickAvatar(String providerId) async {
+    final l10n = AppLocalizations.of(context);
+    final fromCamera = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.nurseAvatarGallery),
+              onTap: () => Navigator.of(context).pop(false),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l10n.nurseAvatarCamera),
+              onTap: () => Navigator.of(context).pop(true),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (fromCamera == null) return;
+
+    final userId = ref.read(sessionProvider).value?.session?.userId;
+    if (userId == null) return;
+
+    try {
+      final media = await ref
+          .read(mediaPickerProvider)
+          .pickImage(fromCamera: fromCamera);
+      if (media == null) return;
+      final path = '$userId/avatar-${DateTime.now().millisecondsSinceEpoch}.'
+          '${media.extension}';
+      await ref
+          .read(storageRepositoryProvider)
+          .upload(
+            bucket: 'avatars',
+            path: path,
+            bytes: media.bytes,
+            contentType: media.mimeType,
+          );
+      await ref
+          .read(nurseRepositoryProvider)
+          .setAvatarPath(providerId: providerId, path: path);
+      if (!mounted) return;
+      setState(() {
+        _avatarPath = path;
+        _avatarUrl = _signedAvatar(path);
+      });
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.nurseAvatarUpdated)));
+    } on StorageFailure {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.nurseAvatarUploadFailed)));
+      }
+    } on NurseFailure {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.nurseAvatarUploadFailed)));
+      }
+    }
+  }
+
+  Widget _avatar(BuildContext context) {
+    final theme = Theme.of(context);
+    final url = _avatarUrl;
+    if (url == null) {
+      return CircleAvatar(
+        radius: 40,
+        backgroundColor: theme.colorScheme.surfaceContainerHighest,
+        child: const Icon(Icons.person_outline, size: 36),
+      );
+    }
+    Widget fallback() => CircleAvatar(
+      radius: 40,
+      backgroundColor: theme.colorScheme.surfaceContainerHighest,
+      child: const Icon(Icons.person_outline, size: 36),
+    );
+    return FutureBuilder<String>(
+      future: url,
+      builder: (context, snapshot) {
+        final link = snapshot.data;
+        if (link == null) return fallback();
+        return ClipOval(
+          child: Image.network(
+            link,
+            width: 80,
+            height: 80,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => fallback(),
+          ),
+        );
+      },
+    );
+  }
+
   Future<void> _addCredential(String providerId) async {
     final l10n = AppLocalizations.of(context);
     final title = TextEditingController();
     final issuer = TextEditingController();
     final reference = TextEditingController();
+    PickedMedia? document;
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.credentialsAdd),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: title,
-              decoration: InputDecoration(labelText: l10n.credentialTitle),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(l10n.credentialsAdd),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: title,
+                decoration: InputDecoration(labelText: l10n.credentialTitle),
+              ),
+              TextField(
+                controller: issuer,
+                decoration: InputDecoration(labelText: l10n.credentialIssuer),
+              ),
+              TextField(
+                controller: reference,
+                decoration: InputDecoration(
+                  labelText: l10n.credentialReference,
+                ),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () async {
+                  final media = await ref.read(mediaPickerProvider).pickImage();
+                  if (media != null) {
+                    setDialogState(() => document = media);
+                  }
+                },
+                icon: const Icon(Icons.attach_file),
+                label: Text(
+                  document == null
+                      ? l10n.credentialDocument
+                      : l10n.credentialDocumentReady,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.commonCancel),
             ),
-            TextField(
-              controller: issuer,
-              decoration: InputDecoration(labelText: l10n.credentialIssuer),
-            ),
-            TextField(
-              controller: reference,
-              decoration: InputDecoration(labelText: l10n.credentialReference),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.commonSave),
             ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.commonSave),
-          ),
-        ],
       ),
     );
 
     if (confirmed != true || title.text.trim().isEmpty) return;
+
+    String? documentId;
+    if (document != null) {
+      final userId = ref.read(sessionProvider).value?.session?.userId;
+      if (userId == null) return;
+      try {
+        documentId = await ref
+            .read(documentsRepositoryProvider)
+            .uploadDocument(
+              ownerProfileId: userId,
+              documentType: 'nursing_license',
+              bytes: document!.bytes,
+              mimeType: document!.mimeType,
+              fileExtension: document!.extension,
+            );
+      } on DocumentsFailure {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.credentialDocumentFailed)),
+          );
+        }
+        return;
+      }
+    }
+
     try {
       await ref
           .read(nurseRepositoryProvider)
@@ -164,6 +324,7 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
               title: title.text,
               issuer: issuer.text,
               referenceNumber: reference.text,
+              documentId: documentId,
             ),
             providerId: providerId,
           );
@@ -218,6 +379,20 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      Center(
+                        child: Stack(
+                          alignment: AlignmentDirectional.bottomEnd,
+                          children: [
+                            _avatar(context),
+                            IconButton.filledTonal(
+                              tooltip: l10n.nurseAvatarChange,
+                              onPressed: () => _pickAvatar(bundle.providerId!),
+                              icon: const Icon(Icons.photo_camera_outlined),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
                       Card(
                         child: ListTile(
                           leading: Icon(
@@ -292,6 +467,16 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                             ? null
                             : () => _save(bundle.providerId!),
                         child: Text(l10n.commonSave),
+                      ),
+                      const SizedBox(height: 8),
+                      Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.schedule_outlined),
+                          title: Text(l10n.availabilityTitle),
+                          subtitle: Text(l10n.availabilityHint),
+                          trailing: const Icon(Icons.chevron_left),
+                          onTap: () => context.push(Routes.nurseAvailability),
+                        ),
                       ),
                       const Divider(height: 40),
                       Row(

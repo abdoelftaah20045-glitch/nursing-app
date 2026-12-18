@@ -62,6 +62,7 @@ class NurseCredential {
     this.issuer,
     this.referenceNumber,
     this.expiresOn,
+    this.documentId,
     this.verificationStatus = 'unverified',
   });
 
@@ -71,6 +72,9 @@ class NurseCredential {
   final String? issuer;
   final String? referenceNumber;
   final DateTime? expiresOn;
+
+  /// مستند الترخيص في مخزن documents، إن أُرفق.
+  final String? documentId;
   final String verificationStatus;
 
   bool get isVerified => verificationStatus == 'verified';
@@ -82,6 +86,7 @@ class NurseCredential {
     issuer: map['issuer'] as String?,
     referenceNumber: map['reference_number'] as String?,
     expiresOn: DateTime.tryParse((map['expires_on'] as String?) ?? ''),
+    documentId: map['document_id'] as String?,
     verificationStatus: (map['verification_status'] as String?) ?? 'unverified',
   );
 
@@ -92,6 +97,7 @@ class NurseCredential {
     'issuer': issuer?.trim(),
     'reference_number': referenceNumber?.trim(),
     'expires_on': expiresOn?.toIso8601String().substring(0, 10),
+    if (documentId != null) 'document_id': documentId,
   };
 }
 

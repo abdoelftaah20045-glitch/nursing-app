@@ -595,4 +595,83 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingComplete => 'إنهاء الخدمة';
+
+  @override
+  String get nurseAvatarChange => 'تغيير الصورة';
+
+  @override
+  String get nurseAvatarGallery => 'من المعرض';
+
+  @override
+  String get nurseAvatarCamera => 'بكاميرا الجهاز';
+
+  @override
+  String get nurseAvatarUpdated => 'تم تحديث صورتك';
+
+  @override
+  String get nurseAvatarUploadFailed => 'تعذر رفع الصورة، حاول مرة أخرى';
+
+  @override
+  String get availabilityTitle => 'أوقات العمل';
+
+  @override
+  String get availabilityHint => 'الأوقات التي تستقبل فيها الحجوزات كل أسبوع.';
+
+  @override
+  String get availabilityEmpty => 'لم تحدد أوقات عمل بعد';
+
+  @override
+  String get availabilityAdd => 'إضافة وقت';
+
+  @override
+  String get availabilityDelete => 'حذف الوقت';
+
+  @override
+  String get availabilityWeekday => 'اليوم';
+
+  @override
+  String get availabilitySaved => 'تم حفظ وقت العمل';
+
+  @override
+  String get availabilityDeleted => 'تم حذف وقت العمل';
+
+  @override
+  String get availabilityInvalidWindow =>
+      'وقت النهاية يجب أن يكون بعد وقت البداية';
+
+  @override
+  String get fieldFrom => 'من';
+
+  @override
+  String get fieldTo => 'إلى';
+
+  @override
+  String get weekdaySunday => 'الأحد';
+
+  @override
+  String get weekdayMonday => 'الاثنين';
+
+  @override
+  String get weekdayTuesday => 'الثلاثاء';
+
+  @override
+  String get weekdayWednesday => 'الأربعاء';
+
+  @override
+  String get weekdayThursday => 'الخميس';
+
+  @override
+  String get weekdayFriday => 'الجمعة';
+
+  @override
+  String get weekdaySaturday => 'السبت';
+
+  @override
+  String get credentialDocument => 'إرفاق صورة المستند';
+
+  @override
+  String get credentialDocumentReady => 'تم اختيار صورة المستند';
+
+  @override
+  String get credentialDocumentFailed => 'تعذر إرفاق المستند';
 }

@@ -1,3 +1,4 @@
+import 'package:nursing_app/data/models/availability_rule.dart';
 import 'package:nursing_app/data/models/nurse_profile.dart';
 import 'package:nursing_app/data/repositories/nurse_repository.dart';
 
@@ -7,13 +8,17 @@ class FakeNurseRepository implements NurseRepository {
     this.profile,
     List<NurseCredential>? credentials,
     List<NurseServiceItem>? services,
+    List<AvailabilityRule>? availability,
   }) : credentials = credentials ?? <NurseCredential>[],
-       services = services ?? <NurseServiceItem>[];
+       services = services ?? <NurseServiceItem>[],
+       availability = availability ?? <AvailabilityRule>[];
 
   final String? providerId;
   NurseProfile? profile;
   final List<NurseCredential> credentials;
   final List<NurseServiceItem> services;
+  final List<AvailabilityRule> availability;
+  final List<String> avatarPaths = <String>[];
   NurseProfile? lastSaved;
   int priceUpdates = 0;
   bool fail = false;
@@ -67,5 +72,46 @@ class FakeNurseRepository implements NurseRepository {
   }) async {
     if (fail) throw const NurseFailure();
     priceUpdates++;
+  }
+
+  @override
+  Future<void> setAvatarPath({
+    required String providerId,
+    required String path,
+  }) async {
+    if (fail) throw const NurseFailure();
+    avatarPaths.add(path);
+  }
+
+  @override
+  Future<List<AvailabilityRule>> fetchAvailability(String providerId) async {
+    if (fail) throw const NurseFailure();
+    return List<AvailabilityRule>.unmodifiable(availability);
+  }
+
+  @override
+  Future<AvailabilityRule> addAvailability({
+    required String providerId,
+    required int weekday,
+    required int startMinutes,
+    required int endMinutes,
+    String timezone = 'Africa/Cairo',
+  }) async {
+    if (fail) throw const NurseFailure();
+    final rule = AvailabilityRule(
+      id: 'rule-${availability.length + 1}',
+      providerId: providerId,
+      weekday: weekday,
+      startMinutes: startMinutes,
+      endMinutes: endMinutes,
+    );
+    availability.add(rule);
+    return rule;
+  }
+
+  @override
+  Future<void> deleteAvailability(String ruleId) async {
+    if (fail) throw const NurseFailure();
+    availability.removeWhere((rule) => rule.id == ruleId);
   }
 }

@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
+import '../models/availability_rule.dart';
 import '../models/nurse_profile.dart';
 import 'nurse_repository.dart';
 
@@ -112,6 +113,73 @@ class SupabaseNurseRepository implements NurseRepository {
         'currency': currency,
         'unit': unit,
       });
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> setAvatarPath({
+    required String providerId,
+    required String path,
+  }) async {
+    try {
+      await _client
+          .from('nurse_profiles')
+          .update({'avatar_path': path})
+          .eq('provider_id', providerId);
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<List<AvailabilityRule>> fetchAvailability(String providerId) async {
+    try {
+      final rows = await _client
+          .from('availability_rules')
+          .select()
+          .eq('provider_id', providerId)
+          .order('weekday')
+          .order('start_time');
+      return rows
+          .map((row) => AvailabilityRule.fromMap(Map<String, dynamic>.from(row)))
+          .toList(growable: false);
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<AvailabilityRule> addAvailability({
+    required String providerId,
+    required int weekday,
+    required int startMinutes,
+    required int endMinutes,
+    String timezone = 'Africa/Cairo',
+  }) async {
+    try {
+      final row = await _client
+          .from('availability_rules')
+          .insert({
+            'provider_id': providerId,
+            'weekday': weekday,
+            'start_time': AvailabilityRule.timeOf(startMinutes),
+            'end_time': AvailabilityRule.timeOf(endMinutes),
+            'timezone': timezone,
+          })
+          .select()
+          .single();
+      return AvailabilityRule.fromMap(Map<String, dynamic>.from(row));
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> deleteAvailability(String ruleId) async {
+    try {
+      await _client.from('availability_rules').delete().eq('id', ruleId);
     } catch (error) {
       throw NurseFailure(detail: error.toString());
     }

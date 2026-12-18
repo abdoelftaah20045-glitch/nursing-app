@@ -601,4 +601,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingComplete => 'Complete service';
+
+  @override
+  String get nurseAvatarChange => 'Change photo';
+
+  @override
+  String get nurseAvatarGallery => 'From gallery';
+
+  @override
+  String get nurseAvatarCamera => 'From camera';
+
+  @override
+  String get nurseAvatarUpdated => 'Your photo was updated';
+
+  @override
+  String get nurseAvatarUploadFailed => 'Could not upload the photo, try again';
+
+  @override
+  String get availabilityTitle => 'Working hours';
+
+  @override
+  String get availabilityHint => 'The times you accept bookings each week.';
+
+  @override
+  String get availabilityEmpty => 'No working hours set yet';
+
+  @override
+  String get availabilityAdd => 'Add hours';
+
+  @override
+  String get availabilityDelete => 'Delete hours';
+
+  @override
+  String get availabilityWeekday => 'Day';
+
+  @override
+  String get availabilitySaved => 'Working hours saved';
+
+  @override
+  String get availabilityDeleted => 'Working hours deleted';
+
+  @override
+  String get availabilityInvalidWindow => 'End time must be after start time';
+
+  @override
+  String get fieldFrom => 'From';
+
+  @override
+  String get fieldTo => 'To';
+
+  @override
+  String get weekdaySunday => 'Sunday';
+
+  @override
+  String get weekdayMonday => 'Monday';
+
+  @override
+  String get weekdayTuesday => 'Tuesday';
+
+  @override
+  String get weekdayWednesday => 'Wednesday';
+
+  @override
+  String get weekdayThursday => 'Thursday';
+
+  @override
+  String get weekdayFriday => 'Friday';
+
+  @override
+  String get weekdaySaturday => 'Saturday';
+
+  @override
+  String get credentialDocument => 'Attach document photo';
+
+  @override
+  String get credentialDocumentReady => 'Document photo selected';
+
+  @override
+  String get credentialDocumentFailed => 'Could not attach the document';
 }

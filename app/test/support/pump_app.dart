@@ -13,6 +13,9 @@ import '../fakes/fake_nurse_repository.dart';
 import '../fakes/fake_patient_repository.dart';
 import '../fakes/fake_notifications_repository.dart';
 import '../fakes/fake_connectivity_service.dart';
+import '../fakes/fake_documents_repository.dart';
+import '../fakes/fake_media_picker.dart';
+import '../fakes/fake_storage_repository.dart';
 import '../fakes/fake_profile_repository.dart';
 
 const AppEnvironment testEnvironment = AppEnvironment(
@@ -32,6 +35,9 @@ Future<void> pumpApp(
   FakePatientRepository? patient,
   FakeBookingsRepository? bookings,
   FakeNurseRepository? nurse,
+  FakeStorageRepository? storage,
+  FakeDocumentsRepository? documents,
+  FakeMediaPicker? mediaPicker,
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
 }) async {
@@ -66,6 +72,15 @@ Future<void> pumpApp(
         ),
         nurseRepositoryProvider.overrideWithValue(
           nurse ?? FakeNurseRepository(),
+        ),
+        storageRepositoryProvider.overrideWithValue(
+          storage ?? FakeStorageRepository(),
+        ),
+        documentsRepositoryProvider.overrideWithValue(
+          documents ?? FakeDocumentsRepository(),
+        ),
+        mediaPickerProvider.overrideWithValue(
+          mediaPicker ?? FakeMediaPicker(),
         ),
       ],
       child: const NursingApp(),

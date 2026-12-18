@@ -1240,6 +1240,162 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'إنهاء الخدمة'**
   String get bookingComplete;
+
+  /// No description provided for @nurseAvatarChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير الصورة'**
+  String get nurseAvatarChange;
+
+  /// No description provided for @nurseAvatarGallery.
+  ///
+  /// In ar, this message translates to:
+  /// **'من المعرض'**
+  String get nurseAvatarGallery;
+
+  /// No description provided for @nurseAvatarCamera.
+  ///
+  /// In ar, this message translates to:
+  /// **'بكاميرا الجهاز'**
+  String get nurseAvatarCamera;
+
+  /// No description provided for @nurseAvatarUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث صورتك'**
+  String get nurseAvatarUpdated;
+
+  /// No description provided for @nurseAvatarUploadFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر رفع الصورة، حاول مرة أخرى'**
+  String get nurseAvatarUploadFailed;
+
+  /// No description provided for @availabilityTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوقات العمل'**
+  String get availabilityTitle;
+
+  /// No description provided for @availabilityHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأوقات التي تستقبل فيها الحجوزات كل أسبوع.'**
+  String get availabilityHint;
+
+  /// No description provided for @availabilityEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تحدد أوقات عمل بعد'**
+  String get availabilityEmpty;
+
+  /// No description provided for @availabilityAdd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة وقت'**
+  String get availabilityAdd;
+
+  /// No description provided for @availabilityDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الوقت'**
+  String get availabilityDelete;
+
+  /// No description provided for @availabilityWeekday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get availabilityWeekday;
+
+  /// No description provided for @availabilitySaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ وقت العمل'**
+  String get availabilitySaved;
+
+  /// No description provided for @availabilityDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف وقت العمل'**
+  String get availabilityDeleted;
+
+  /// No description provided for @availabilityInvalidWindow.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت النهاية يجب أن يكون بعد وقت البداية'**
+  String get availabilityInvalidWindow;
+
+  /// No description provided for @fieldFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get fieldFrom;
+
+  /// No description provided for @fieldTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get fieldTo;
+
+  /// No description provided for @weekdaySunday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحد'**
+  String get weekdaySunday;
+
+  /// No description provided for @weekdayMonday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاثنين'**
+  String get weekdayMonday;
+
+  /// No description provided for @weekdayTuesday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثلاثاء'**
+  String get weekdayTuesday;
+
+  /// No description provided for @weekdayWednesday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأربعاء'**
+  String get weekdayWednesday;
+
+  /// No description provided for @weekdayThursday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخميس'**
+  String get weekdayThursday;
+
+  /// No description provided for @weekdayFriday.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمعة'**
+  String get weekdayFriday;
+
+  /// No description provided for @weekdaySaturday.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبت'**
+  String get weekdaySaturday;
+
+  /// No description provided for @credentialDocument.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرفاق صورة المستند'**
+  String get credentialDocument;
+
+  /// No description provided for @credentialDocumentReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم اختيار صورة المستند'**
+  String get credentialDocumentReady;
+
+  /// No description provided for @credentialDocumentFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر إرفاق المستند'**
+  String get credentialDocumentFailed;
 }
 
 class _AppLocalizationsDelegate

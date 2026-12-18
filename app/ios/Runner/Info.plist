@@ -66,5 +66,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>لالتقاط صورة شخصية أو صورة مستند ترفعها إلى حسابك.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>لاختيار صورة شخصية أو صورة مستند من معرض الصور.</string>
 </dict>
 </plist>

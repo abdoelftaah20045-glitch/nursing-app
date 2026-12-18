@@ -17,7 +17,12 @@ import '../data/repositories/profile_repository.dart';
 import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
 import 'config/app_environment.dart';
+import '../data/repositories/documents_repository.dart';
+import '../data/repositories/storage_repository.dart';
+import '../data/repositories/supabase_documents_repository.dart';
+import '../data/repositories/supabase_storage_repository.dart';
 import 'connectivity/connectivity_service.dart';
+import 'services/media_picker.dart';
 
 /// تُستبدل في main() بالقيم المقروءة من --dart-define.
 final appEnvironmentProvider = Provider<AppEnvironment>(
@@ -67,4 +72,19 @@ final bookingsRepositoryProvider = Provider<BookingsRepository>(
 
 final nurseRepositoryProvider = Provider<NurseRepository>(
   (ref) => SupabaseNurseRepository(ref.watch(supabaseClientProvider)),
+);
+
+final storageRepositoryProvider = Provider<StorageRepository>(
+  (ref) => SupabaseStorageRepository(ref.watch(supabaseClientProvider)),
+);
+
+final documentsRepositoryProvider = Provider<DocumentsRepository>(
+  (ref) => SupabaseDocumentsRepository(
+    ref.watch(supabaseClientProvider),
+    ref.watch(storageRepositoryProvider),
+  ),
+);
+
+final mediaPickerProvider = Provider<MediaPicker>(
+  (ref) => ImagePickerMediaPicker(),
 );

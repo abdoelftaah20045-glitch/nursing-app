@@ -603,4 +603,85 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bookingComplete => 'Terminer le service';
+
+  @override
+  String get nurseAvatarChange => 'Changer la photo';
+
+  @override
+  String get nurseAvatarGallery => 'Depuis la galerie';
+
+  @override
+  String get nurseAvatarCamera => 'Depuis l\'appareil photo';
+
+  @override
+  String get nurseAvatarUpdated => 'Ta photo a été mise à jour';
+
+  @override
+  String get nurseAvatarUploadFailed =>
+      'Impossible de téléverser la photo, réessaie';
+
+  @override
+  String get availabilityTitle => 'Horaires de travail';
+
+  @override
+  String get availabilityHint =>
+      'Les moments où tu acceptes des réservations chaque semaine.';
+
+  @override
+  String get availabilityEmpty => 'Aucun horaire défini';
+
+  @override
+  String get availabilityAdd => 'Ajouter des horaires';
+
+  @override
+  String get availabilityDelete => 'Supprimer les horaires';
+
+  @override
+  String get availabilityWeekday => 'Jour';
+
+  @override
+  String get availabilitySaved => 'Horaires enregistrés';
+
+  @override
+  String get availabilityDeleted => 'Horaires supprimés';
+
+  @override
+  String get availabilityInvalidWindow =>
+      'L\'heure de fin doit suivre l\'heure de début';
+
+  @override
+  String get fieldFrom => 'De';
+
+  @override
+  String get fieldTo => 'À';
+
+  @override
+  String get weekdaySunday => 'Dimanche';
+
+  @override
+  String get weekdayMonday => 'Lundi';
+
+  @override
+  String get weekdayTuesday => 'Mardi';
+
+  @override
+  String get weekdayWednesday => 'Mercredi';
+
+  @override
+  String get weekdayThursday => 'Jeudi';
+
+  @override
+  String get weekdayFriday => 'Vendredi';
+
+  @override
+  String get weekdaySaturday => 'Samedi';
+
+  @override
+  String get credentialDocument => 'Joindre une photo du document';
+
+  @override
+  String get credentialDocumentReady => 'Photo du document sélectionnée';
+
+  @override
+  String get credentialDocumentFailed => 'Impossible de joindre le document';
 }

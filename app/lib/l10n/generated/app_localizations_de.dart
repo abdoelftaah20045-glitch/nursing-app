@@ -602,4 +602,86 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get bookingComplete => 'Leistung abschließen';
+
+  @override
+  String get nurseAvatarChange => 'Foto ändern';
+
+  @override
+  String get nurseAvatarGallery => 'Aus der Galerie';
+
+  @override
+  String get nurseAvatarCamera => 'Mit der Kamera';
+
+  @override
+  String get nurseAvatarUpdated => 'Dein Foto wurde aktualisiert';
+
+  @override
+  String get nurseAvatarUploadFailed =>
+      'Foto konnte nicht hochgeladen werden, bitte erneut versuchen';
+
+  @override
+  String get availabilityTitle => 'Arbeitszeiten';
+
+  @override
+  String get availabilityHint =>
+      'Die Zeiten, in denen du jede Woche Buchungen annimmst.';
+
+  @override
+  String get availabilityEmpty => 'Noch keine Arbeitszeiten festgelegt';
+
+  @override
+  String get availabilityAdd => 'Zeit hinzufügen';
+
+  @override
+  String get availabilityDelete => 'Zeit löschen';
+
+  @override
+  String get availabilityWeekday => 'Tag';
+
+  @override
+  String get availabilitySaved => 'Arbeitszeit gespeichert';
+
+  @override
+  String get availabilityDeleted => 'Arbeitszeit gelöscht';
+
+  @override
+  String get availabilityInvalidWindow =>
+      'Die Endzeit muss nach der Startzeit liegen';
+
+  @override
+  String get fieldFrom => 'Von';
+
+  @override
+  String get fieldTo => 'Bis';
+
+  @override
+  String get weekdaySunday => 'Sonntag';
+
+  @override
+  String get weekdayMonday => 'Montag';
+
+  @override
+  String get weekdayTuesday => 'Dienstag';
+
+  @override
+  String get weekdayWednesday => 'Mittwoch';
+
+  @override
+  String get weekdayThursday => 'Donnerstag';
+
+  @override
+  String get weekdayFriday => 'Freitag';
+
+  @override
+  String get weekdaySaturday => 'Samstag';
+
+  @override
+  String get credentialDocument => 'Dokumentfoto anhängen';
+
+  @override
+  String get credentialDocumentReady => 'Dokumentfoto ausgewählt';
+
+  @override
+  String get credentialDocumentFailed =>
+      'Dokument konnte nicht angehängt werden';
 }
