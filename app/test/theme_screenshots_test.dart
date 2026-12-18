@@ -1,0 +1,173 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:nursing_app/data/models/account.dart';
+import 'package:nursing_app/data/models/booking_summary.dart';
+import 'package:nursing_app/data/models/profile.dart';
+import 'package:nursing_app/data/models/provider_match.dart';
+import 'package:nursing_app/data/models/user_role.dart';
+
+import 'fakes/fake_auth_repository.dart';
+import 'fakes/fake_bookings_repository.dart';
+import 'fakes/fake_matching_repository.dart';
+import 'fakes/fake_profile_repository.dart';
+import 'support/pump_app.dart';
+
+const String userId = 'user-1';
+const AuthSession session = AuthSession(userId: userId, email: 'a@example.com');
+
+Profile profile() => const Profile(
+  id: userId,
+  fullName: 'منى عبد الرحمن',
+  phone: '+201000000000',
+  locale: 'ar',
+  isActive: true,
+);
+
+FakeProfileRepository patientRepo() => FakeProfileRepository(
+  profiles: {userId: profile()},
+  roles: {
+    userId: [UserRole.patient],
+  },
+);
+
+Future<void> shoot(WidgetTester tester, String name) async {
+  await tester.pumpAndSettle();
+  await expectLater(
+    find.byType(MaterialApp),
+    matchesGoldenFile('goldens/$name.png'),
+  );
+}
+
+/// يحمّل خط التطبيق في الاختبار، وإلا رُسمت الحروف العربية مربّعات.
+Future<void> loadAppFonts() async {
+  final bytes = File('assets/fonts/NotoSansArabic.ttf').readAsBytesSync();
+  final loader = FontLoader('NotoSansArabic')
+    ..addFont(Future<ByteData>.value(ByteData.view(bytes.buffer)));
+  await loader.load();
+
+  // خط أيقونات Material حتى تظهر الأيقونات في اللقطات بدل مربّعات.
+  final iconPath = File(
+    '${Platform.environment['FLUTTER_ROOT'] ?? '/home/sandbox/sdk/flutter'}'
+    '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  );
+  if (iconPath.existsSync()) {
+    final iconBytes = iconPath.readAsBytesSync();
+    final iconLoader = FontLoader('MaterialIcons')
+      ..addFont(Future<ByteData>.value(ByteData.view(iconBytes.buffer)));
+    await iconLoader.load();
+  }
+}
+
+void main() {
+  setUpAll(loadAppFonts);
+
+  for (final mode in ['light', 'dark']) {
+    testWidgets('لقطة تسجيل الدخول — $mode', (tester) async {
+      final auth = FakeAuthRepository();
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: patientRepo(),
+        preferences: {'app_theme_mode': mode},
+      );
+      await shoot(tester, '${mode}_sign_in');
+    });
+
+    testWidgets('لقطة الرئيسية — $mode', (tester) async {
+      final auth = FakeAuthRepository(initialSession: session);
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: patientRepo(),
+        preferences: {'app_theme_mode': mode},
+      );
+      await shoot(tester, '${mode}_home');
+    });
+
+    testWidgets('لقطة البحث — $mode', (tester) async {
+      final auth = FakeAuthRepository(initialSession: session);
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: patientRepo(),
+        matching: FakeMatchingRepository(
+          matches: const [
+            ProviderMatch(
+              providerId: 'p1',
+              displayName: 'ممرضة أمل حسن',
+              headline: 'تمريض منزلي وخبرة ٨ سنوات',
+              priceMinor: 25000,
+              currency: 'EGP',
+              rating: 4.8,
+              reviewsCount: 42,
+              distanceBand: '0-2',
+              isVerified: true,
+              hasAvailability: true,
+              matchScore: 4.1,
+            ),
+            ProviderMatch(
+              providerId: 'p2',
+              displayName: 'ممرض كريم فؤاد',
+              headline: 'رعاية كبار السن',
+              priceMinor: 30000,
+              currency: 'EGP',
+              rating: 4.5,
+              reviewsCount: 18,
+              distanceBand: '2-5',
+              isVerified: true,
+              matchScore: 3.4,
+            ),
+          ],
+        ),
+        preferences: {'app_theme_mode': mode},
+      );
+      await tester.tap(find.text('ابحث عن ممرض').first);
+      await shoot(tester, '${mode}_search');
+    });
+
+    testWidgets('لقطة الحجوزات — $mode', (tester) async {
+      final auth = FakeAuthRepository(initialSession: session);
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: patientRepo(),
+        bookings: FakeBookingsRepository(
+          bookings: [
+            BookingSummary(
+              id: 'b1',
+              bookingNumber: 'BK-1001',
+              status: 'confirmed',
+              bookingType: 'scheduled',
+              priceMinor: 25000,
+              currency: 'EGP',
+              scheduledStart: DateTime(2026, 12, 20, 10, 30),
+              serviceName: 'تغيير ضماد',
+              providerName: 'ممرضة أمل حسن',
+            ),
+            BookingSummary(
+              id: 'b2',
+              bookingNumber: 'BK-1002',
+              status: 'requested',
+              bookingType: 'scheduled',
+              priceMinor: 30000,
+              currency: 'EGP',
+              scheduledStart: DateTime(2026, 12, 22, 16),
+              serviceName: 'قياس ضغط وسكر',
+              providerName: 'ممرض كريم فؤاد',
+            ),
+          ],
+        ),
+        preferences: {'app_theme_mode': mode},
+      );
+      await tester.tap(find.text('حجوزاتي').first);
+      await shoot(tester, '${mode}_bookings');
+    });
+  }
+}

@@ -14,7 +14,7 @@ import '../nurse/nurse_earnings_card.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
 
-/// الشاشة الرئيسية لكل دور. المحتوى الحقيقي (الحجز والخدمات) في المرحلة القادمة،
+/// الشاشة الرئيسية لكل دور: مدخل لكل ما يحتاجه المستخدم فعليًا.
 /// وما هنا أساس ثابت: الدور، الحالات الأربع، والتنقل إلى الحساب.
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -128,22 +128,6 @@ class _RoleBody extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.construction_outlined,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(child: Text(l10n.homePlaceholderNotice)),
-              ],
-            ),
-          ),
-        ),
         Card(
           child: ListTile(
             leading: const Icon(Icons.apartment_outlined),
