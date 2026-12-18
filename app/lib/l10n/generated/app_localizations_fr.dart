@@ -733,4 +733,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get institutionStatusActive => 'Validé';
+
+  @override
+  String get commonDelete => 'Supprimer';
+
+  @override
+  String get institutionBranches => 'Succursales';
+
+  @override
+  String get institutionBranchesEmpty => 'Aucune succursale';
+
+  @override
+  String get institutionAddBranch => 'Ajouter une succursale';
+
+  @override
+  String get institutionBranchName => 'Nom de la succursale';
+
+  @override
+  String get institutionTeam => 'Équipe';
+
+  @override
+  String get institutionTeamEmpty => 'Pas encore d\'autres membres';
+
+  @override
+  String get institutionAddStaff => 'Ajouter un membre';
+
+  @override
+  String get institutionStaffEmail => 'E-mail du membre';
+
+  @override
+  String get institutionStaffRole => 'Rôle';
+
+  @override
+  String get institutionStaffTitle => 'Fonction';
+
+  @override
+  String get institutionStaffAdded => 'Membre ajouté';
+
+  @override
+  String get institutionStaffRemoved => 'Membre supprimé';
+
+  @override
+  String get institutionStaffEmailUnknown =>
+      'Aucun compte n\'est enregistré avec cet e-mail';
+
+  @override
+  String get institutionLastStaff =>
+      'Impossible de supprimer le dernier membre';
+
+  @override
+  String get institutionRoleOwner => 'Propriétaire';
 }

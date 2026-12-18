@@ -241,5 +241,21 @@
   "institutionEntryNone": "حسابك غير مرتبط بمؤسسة بعد",
   "institutionProfileTitle": "ملف المؤسسة",
   "institutionStatusPending": "بانتظار اعتماد الإدارة",
-  "institutionStatusActive": "معتمدة"
+  "institutionStatusActive": "معتمدة",
+  "commonDelete": "حذف",
+  "institutionBranches": "الفروع",
+  "institutionBranchesEmpty": "لا توجد فروع بعد",
+  "institutionAddBranch": "إضافة فرع",
+  "institutionBranchName": "اسم الفرع",
+  "institutionTeam": "الطاقم",
+  "institutionTeamEmpty": "لا يوجد موظفون غيرك بعد",
+  "institutionAddStaff": "إضافة موظف",
+  "institutionStaffEmail": "بريد الموظف",
+  "institutionStaffRole": "الدور",
+  "institutionStaffTitle": "المسمّى الوظيفي",
+  "institutionStaffAdded": "تمت إضافة الموظف",
+  "institutionStaffRemoved": "تمت إزالة الموظف",
+  "institutionStaffEmailUnknown": "لا يوجد حساب مسجّل بهذا البريد",
+  "institutionLastStaff": "لا يمكن إزالة آخر موظف",
+  "institutionRoleOwner": "مالك"
 }

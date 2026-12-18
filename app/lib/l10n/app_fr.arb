@@ -241,5 +241,21 @@
   "institutionEntryNone": "Ton compte n'est pas encore lié à un établissement",
   "institutionProfileTitle": "Profil de l'établissement",
   "institutionStatusPending": "En attente de validation par l'administration",
-  "institutionStatusActive": "Validé"
+  "institutionStatusActive": "Validé",
+  "commonDelete": "Supprimer",
+  "institutionBranches": "Succursales",
+  "institutionBranchesEmpty": "Aucune succursale",
+  "institutionAddBranch": "Ajouter une succursale",
+  "institutionBranchName": "Nom de la succursale",
+  "institutionTeam": "Équipe",
+  "institutionTeamEmpty": "Pas encore d'autres membres",
+  "institutionAddStaff": "Ajouter un membre",
+  "institutionStaffEmail": "E-mail du membre",
+  "institutionStaffRole": "Rôle",
+  "institutionStaffTitle": "Fonction",
+  "institutionStaffAdded": "Membre ajouté",
+  "institutionStaffRemoved": "Membre supprimé",
+  "institutionStaffEmailUnknown": "Aucun compte n'est enregistré avec cet e-mail",
+  "institutionLastStaff": "Impossible de supprimer le dernier membre",
+  "institutionRoleOwner": "Propriétaire"
 }

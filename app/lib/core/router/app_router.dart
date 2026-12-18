@@ -9,7 +9,9 @@ import '../../features/home/home_page.dart';
 import '../../features/bookings/bookings_page.dart';
 import '../../features/notifications/notifications_page.dart';
 import '../../features/nurse/nurse_profile_page.dart';
+import '../../features/institution/institution_branches_page.dart';
 import '../../features/institution/institution_profile_page.dart';
+import '../../features/institution/institution_team_page.dart';
 import '../../features/institution/institution_register_page.dart';
 import '../../features/nurse/nurse_availability_page.dart';
 import '../../features/nurse/nurse_services_page.dart';
@@ -173,6 +175,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.institutionProfile,
         builder: (context, state) => const InstitutionProfilePage(),
+      ),
+      GoRoute(
+        path: Routes.institutionBranches,
+        builder: (context, state) => const InstitutionBranchesPage(),
+      ),
+      GoRoute(
+        path: Routes.institutionTeam,
+        builder: (context, state) => const InstitutionTeamPage(),
       ),
       GoRoute(
         path: Routes.blocked,

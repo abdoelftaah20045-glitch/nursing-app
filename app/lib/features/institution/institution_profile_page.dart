@@ -111,6 +111,25 @@ class InstitutionProfilePage extends ConsumerWidget {
                   child: Column(
                     children: [
                       ListTile(
+                        leading: const Icon(Icons.store_outlined),
+                        title: Text(l10n.institutionBranches),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: () => context.push(Routes.institutionBranches),
+                      ),
+                      ListTile(
+                        leading: const Icon(Icons.groups_outlined),
+                        title: Text(l10n.institutionTeam),
+                        trailing: const Icon(Icons.chevron_left),
+                        onTap: () => context.push(Routes.institutionTeam),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
                         title: Text(l10n.institutionType),
                         trailing: Text(
                           institution.isAgency

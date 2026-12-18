@@ -726,4 +726,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get institutionStatusActive => 'Approved';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get institutionBranches => 'Branches';
+
+  @override
+  String get institutionBranchesEmpty => 'No branches yet';
+
+  @override
+  String get institutionAddBranch => 'Add branch';
+
+  @override
+  String get institutionBranchName => 'Branch name';
+
+  @override
+  String get institutionTeam => 'Team';
+
+  @override
+  String get institutionTeamEmpty => 'No other staff yet';
+
+  @override
+  String get institutionAddStaff => 'Add staff';
+
+  @override
+  String get institutionStaffEmail => 'Staff email';
+
+  @override
+  String get institutionStaffRole => 'Role';
+
+  @override
+  String get institutionStaffTitle => 'Job title';
+
+  @override
+  String get institutionStaffAdded => 'Staff member added';
+
+  @override
+  String get institutionStaffRemoved => 'Staff member removed';
+
+  @override
+  String get institutionStaffEmailUnknown =>
+      'No account is registered with this email';
+
+  @override
+  String get institutionLastStaff => 'You cannot remove the last staff member';
+
+  @override
+  String get institutionRoleOwner => 'Owner';
 }

@@ -1486,6 +1486,102 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'معتمدة'**
   String get institutionStatusActive;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get commonDelete;
+
+  /// No description provided for @institutionBranches.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفروع'**
+  String get institutionBranches;
+
+  /// No description provided for @institutionBranchesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد فروع بعد'**
+  String get institutionBranchesEmpty;
+
+  /// No description provided for @institutionAddBranch.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة فرع'**
+  String get institutionAddBranch;
+
+  /// No description provided for @institutionBranchName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الفرع'**
+  String get institutionBranchName;
+
+  /// No description provided for @institutionTeam.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطاقم'**
+  String get institutionTeam;
+
+  /// No description provided for @institutionTeamEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد موظفون غيرك بعد'**
+  String get institutionTeamEmpty;
+
+  /// No description provided for @institutionAddStaff.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة موظف'**
+  String get institutionAddStaff;
+
+  /// No description provided for @institutionStaffEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'بريد الموظف'**
+  String get institutionStaffEmail;
+
+  /// No description provided for @institutionStaffRole.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get institutionStaffRole;
+
+  /// No description provided for @institutionStaffTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المسمّى الوظيفي'**
+  String get institutionStaffTitle;
+
+  /// No description provided for @institutionStaffAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة الموظف'**
+  String get institutionStaffAdded;
+
+  /// No description provided for @institutionStaffRemoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إزالة الموظف'**
+  String get institutionStaffRemoved;
+
+  /// No description provided for @institutionStaffEmailUnknown.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد حساب مسجّل بهذا البريد'**
+  String get institutionStaffEmailUnknown;
+
+  /// No description provided for @institutionLastStaff.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إزالة آخر موظف'**
+  String get institutionLastStaff;
+
+  /// No description provided for @institutionRoleOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'مالك'**
+  String get institutionRoleOwner;
 }
 
 class _AppLocalizationsDelegate

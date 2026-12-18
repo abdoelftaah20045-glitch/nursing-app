@@ -241,5 +241,21 @@
   "institutionEntryNone": "Dein Konto ist noch keiner Einrichtung zugeordnet",
   "institutionProfileTitle": "Einrichtungsprofil",
   "institutionStatusPending": "Wartet auf Freigabe durch die Verwaltung",
-  "institutionStatusActive": "Freigegeben"
+  "institutionStatusActive": "Freigegeben",
+  "commonDelete": "Löschen",
+  "institutionBranches": "Filialen",
+  "institutionBranchesEmpty": "Noch keine Filialen",
+  "institutionAddBranch": "Filiale hinzufügen",
+  "institutionBranchName": "Name der Filiale",
+  "institutionTeam": "Team",
+  "institutionTeamEmpty": "Noch keine weiteren Mitarbeitenden",
+  "institutionAddStaff": "Mitarbeitende hinzufügen",
+  "institutionStaffEmail": "E-Mail der Mitarbeitenden",
+  "institutionStaffRole": "Rolle",
+  "institutionStaffTitle": "Position",
+  "institutionStaffAdded": "Mitarbeitende hinzugefügt",
+  "institutionStaffRemoved": "Mitarbeitende entfernt",
+  "institutionStaffEmailUnknown": "Mit dieser E-Mail ist kein Konto registriert",
+  "institutionLastStaff": "Die letzte Person im Team kann nicht entfernt werden",
+  "institutionRoleOwner": "Inhaber"
 }

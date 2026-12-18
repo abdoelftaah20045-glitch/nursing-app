@@ -241,5 +241,21 @@
   "institutionEntryNone": "Your account is not linked to an institution yet",
   "institutionProfileTitle": "Institution profile",
   "institutionStatusPending": "Waiting for admin approval",
-  "institutionStatusActive": "Approved"
+  "institutionStatusActive": "Approved",
+  "commonDelete": "Delete",
+  "institutionBranches": "Branches",
+  "institutionBranchesEmpty": "No branches yet",
+  "institutionAddBranch": "Add branch",
+  "institutionBranchName": "Branch name",
+  "institutionTeam": "Team",
+  "institutionTeamEmpty": "No other staff yet",
+  "institutionAddStaff": "Add staff",
+  "institutionStaffEmail": "Staff email",
+  "institutionStaffRole": "Role",
+  "institutionStaffTitle": "Job title",
+  "institutionStaffAdded": "Staff member added",
+  "institutionStaffRemoved": "Staff member removed",
+  "institutionStaffEmailUnknown": "No account is registered with this email",
+  "institutionLastStaff": "You cannot remove the last staff member",
+  "institutionRoleOwner": "Owner"
 }

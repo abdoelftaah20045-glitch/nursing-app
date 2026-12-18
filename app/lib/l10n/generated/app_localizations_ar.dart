@@ -721,4 +721,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get institutionStatusActive => 'معتمدة';
+
+  @override
+  String get commonDelete => 'حذف';
+
+  @override
+  String get institutionBranches => 'الفروع';
+
+  @override
+  String get institutionBranchesEmpty => 'لا توجد فروع بعد';
+
+  @override
+  String get institutionAddBranch => 'إضافة فرع';
+
+  @override
+  String get institutionBranchName => 'اسم الفرع';
+
+  @override
+  String get institutionTeam => 'الطاقم';
+
+  @override
+  String get institutionTeamEmpty => 'لا يوجد موظفون غيرك بعد';
+
+  @override
+  String get institutionAddStaff => 'إضافة موظف';
+
+  @override
+  String get institutionStaffEmail => 'بريد الموظف';
+
+  @override
+  String get institutionStaffRole => 'الدور';
+
+  @override
+  String get institutionStaffTitle => 'المسمّى الوظيفي';
+
+  @override
+  String get institutionStaffAdded => 'تمت إضافة الموظف';
+
+  @override
+  String get institutionStaffRemoved => 'تمت إزالة الموظف';
+
+  @override
+  String get institutionStaffEmailUnknown => 'لا يوجد حساب مسجّل بهذا البريد';
+
+  @override
+  String get institutionLastStaff => 'لا يمكن إزالة آخر موظف';
+
+  @override
+  String get institutionRoleOwner => 'مالك';
 }
