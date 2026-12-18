@@ -248,6 +248,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeViewBooking => 'Détails de la réservation';
 
   @override
+  String get homeHealthTipTitle => 'Conseil santé';
+
+  @override
+  String get homeHealthTipBody =>
+      'Bois assez d\'eau dans la journée, marche 30 minutes et mesure ta tension et ton sucre toujours à la même heure pour comparer correctement.';
+
+  @override
   String get profileTitle => 'Mon compte';
 
   @override

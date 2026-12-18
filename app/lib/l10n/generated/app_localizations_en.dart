@@ -246,6 +246,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeViewBooking => 'Booking details';
 
   @override
+  String get homeHealthTipTitle => 'Health tip';
+
+  @override
+  String get homeHealthTipBody =>
+      'Drink enough water through the day, walk 30 minutes, and measure your blood pressure and sugar at the same time each time so the numbers are comparable.';
+
+  @override
   String get profileTitle => 'My account';
 
   @override

@@ -85,6 +85,8 @@
   "homeNextVisitEmpty": "No upcoming visit. Book when you need one.",
   "homeTrackNote": "Visit tracking shows during a confirmed visit only.",
   "homeViewBooking": "Booking details",
+  "homeHealthTipTitle": "Health tip",
+  "homeHealthTipBody": "Drink enough water through the day, walk 30 minutes, and measure your blood pressure and sugar at the same time each time so the numbers are comparable.",
   "profileTitle": "My account",
   "profileFullName": "Full name",
   "profilePhone": "Phone number",

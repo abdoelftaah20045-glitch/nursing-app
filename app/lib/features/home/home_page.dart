@@ -128,6 +128,8 @@ class _RoleBody extends StatelessWidget {
           const _ServiceShortcuts(),
           const SizedBox(height: 16),
           const _NextVisitCard(),
+          const SizedBox(height: 16),
+          const _HealthTipCard(),
           const SizedBox(height: 12),
           Card(
             child: ListTile(
@@ -605,6 +607,47 @@ class _NextVisitCardState extends ConsumerState<_NextVisitCard> {
           ),
         );
       },
+    );
+  }
+}
+
+/// نصيحة صحية قصيرة: نص ثابت من التطبيق، بلا أي خدمة خارجية.
+class _HealthTipCard extends StatelessWidget {
+  const _HealthTipCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final status = AppStatusColors.of(context);
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: status.successSurface,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.lightbulb_outline_rounded, color: status.success),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.homeHealthTipTitle,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: status.success,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(l10n.homeHealthTipBody, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -249,6 +249,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeViewBooking => 'Detalles de la reserva';
 
   @override
+  String get homeHealthTipTitle => 'Consejo de salud';
+
+  @override
+  String get homeHealthTipBody =>
+      'Bebe suficiente agua durante el día, camina 30 minutos y mide tu presión y azúcar siempre a la misma hora para poder comparar bien.';
+
+  @override
   String get profileTitle => 'Mi cuenta';
 
   @override

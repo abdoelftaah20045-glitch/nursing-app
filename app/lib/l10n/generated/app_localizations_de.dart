@@ -248,6 +248,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeViewBooking => 'Buchungsdetails';
 
   @override
+  String get homeHealthTipTitle => 'Gesundheitstipp';
+
+  @override
+  String get homeHealthTipBody =>
+      'Trink über den Tag genug Wasser, geh 30 Minuten spazieren und miss Blutdruck und Zucker immer zur gleichen Zeit, damit die Werte vergleichbar sind.';
+
+  @override
   String get profileTitle => 'Mein Konto';
 
   @override

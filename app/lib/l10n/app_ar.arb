@@ -85,6 +85,8 @@
   "homeNextVisitEmpty": "مفيش زيارة قادمة — احجز لما تحتاج.",
   "homeTrackNote": "تتبع الزيارة يظهر أثناء الزيارة المؤكدة فقط.",
   "homeViewBooking": "تفاصيل الحجز",
+  "homeHealthTipTitle": "نصيحة صحية",
+  "homeHealthTipBody": "اشرب مية كفاية على مدار اليوم، وامشي ٣٠ دقيقة، وخُد ضغطك وسكرك في نفس الوقت كل مرة عشان تقدر تقارن الأرقام صح.",
   "profileTitle": "حسابي",
   "profileFullName": "الاسم الكامل",
   "profilePhone": "رقم الهاتف",

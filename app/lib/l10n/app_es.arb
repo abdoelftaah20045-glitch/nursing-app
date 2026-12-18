@@ -85,6 +85,8 @@
   "homeNextVisitEmpty": "No hay próxima visita. Reserva cuando lo necesites.",
   "homeTrackNote": "El seguimiento de la visita aparece solo durante una visita confirmada.",
   "homeViewBooking": "Detalles de la reserva",
+  "homeHealthTipTitle": "Consejo de salud",
+  "homeHealthTipBody": "Bebe suficiente agua durante el día, camina 30 minutos y mide tu presión y azúcar siempre a la misma hora para poder comparar bien.",
   "profileTitle": "Mi cuenta",
   "profileFullName": "Nombre completo",
   "profilePhone": "Número de teléfono",

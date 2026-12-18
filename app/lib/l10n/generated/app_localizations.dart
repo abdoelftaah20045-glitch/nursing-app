@@ -545,6 +545,18 @@ abstract class AppLocalizations {
   /// **'تفاصيل الحجز'**
   String get homeViewBooking;
 
+  /// No description provided for @homeHealthTipTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصيحة صحية'**
+  String get homeHealthTipTitle;
+
+  /// No description provided for @homeHealthTipBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'اشرب مية كفاية على مدار اليوم، وامشي ٣٠ دقيقة، وخُد ضغطك وسكرك في نفس الوقت كل مرة عشان تقدر تقارن الأرقام صح.'**
+  String get homeHealthTipBody;
+
   /// No description provided for @profileTitle.
   ///
   /// In ar, this message translates to:

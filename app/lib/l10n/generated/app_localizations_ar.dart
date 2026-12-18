@@ -242,6 +242,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeViewBooking => 'تفاصيل الحجز';
 
   @override
+  String get homeHealthTipTitle => 'نصيحة صحية';
+
+  @override
+  String get homeHealthTipBody =>
+      'اشرب مية كفاية على مدار اليوم، وامشي ٣٠ دقيقة، وخُد ضغطك وسكرك في نفس الوقت كل مرة عشان تقدر تقارن الأرقام صح.';
+
+  @override
   String get profileTitle => 'حسابي';
 
   @override

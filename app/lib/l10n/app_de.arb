@@ -85,6 +85,8 @@
   "homeNextVisitEmpty": "Kein kommender Besuch. Buche, wenn du einen brauchst.",
   "homeTrackNote": "Die Besuchsverfolgung erscheint nur während eines bestätigten Besuchs.",
   "homeViewBooking": "Buchungsdetails",
+  "homeHealthTipTitle": "Gesundheitstipp",
+  "homeHealthTipBody": "Trink über den Tag genug Wasser, geh 30 Minuten spazieren und miss Blutdruck und Zucker immer zur gleichen Zeit, damit die Werte vergleichbar sind.",
   "profileTitle": "Mein Konto",
   "profileFullName": "Vollständiger Name",
   "profilePhone": "Telefonnummer",
