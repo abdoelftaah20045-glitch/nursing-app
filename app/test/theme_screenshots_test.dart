@@ -1,6 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:nursing_app/app.dart';
+import 'package:nursing_app/core/config/app_environment.dart';
+import 'package:nursing_app/core/providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nursing_app/data/models/account.dart';
@@ -71,6 +76,38 @@ Future<void> loadAppFonts() async {
 
 void main() {
   setUpAll(loadAppFonts);
+
+  testWidgets('لقطة الوضع التجريبي', (tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appEnvironmentProvider.overrideWithValue(
+            const AppEnvironment(flavor: AppFlavor.development),
+          ),
+          demoModeProvider.overrideWithValue(true),
+        ],
+        child: const NursingApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField).at(0),
+      'demo@nursing.app',
+    );
+    await tester.enterText(find.byType(TextFormField).at(1), 'demo1234');
+    await tester.tap(find.widgetWithText(FilledButton, 'دخول'));
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/demo_home.png'),
+    );
+  });
 
   for (final mode in ['light', 'dark']) {
     testWidgets('لقطة تسجيل الدخول — $mode', (tester) async {

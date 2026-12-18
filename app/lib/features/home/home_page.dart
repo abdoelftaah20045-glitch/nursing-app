@@ -1126,18 +1126,38 @@ class _AvailableNursesState extends ConsumerState<_AvailableNurses> {
                               ],
                             ),
                             const Spacer(),
-                            Text(
-                              [
-                                if (match.rating > 0)
-                                  '★ ${match.rating.toStringAsFixed(1)}',
+                            Row(
+                              children: [
+                                if (match.rating > 0) ...[
+                                  Icon(
+                                    Icons.star_rounded,
+                                    size: 14,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                  const SizedBox(width: 2),
+                                  Text(
+                                    match.rating.toStringAsFixed(1),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                  const SizedBox(width: 6),
+                                ],
                                 if (match.distanceBand != null)
-                                  l10n.searchDistanceBand(match.distanceBand!),
-                              ].join(' • '),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.searchDistanceBand(
+                                        match.distanceBand!,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ),
+                              ],
                             ),
                             const SizedBox(height: 6),
                             if (match.priceMinor != null)
