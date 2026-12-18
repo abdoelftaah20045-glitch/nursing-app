@@ -1025,4 +1025,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String directoryCounts(Object nurses, Object services) {
     return '$nurses ممرض · $services خدمة';
   }
+
+  @override
+  String get areaTitle => 'منطقة عملي';
+
+  @override
+  String get areaGovernorate => 'المحافظة';
+
+  @override
+  String get areaCity => 'المدينة أو الحي الرئيسي';
+
+  @override
+  String get areaNeighborhoods => 'الأحياء التي تغطيها';
+
+  @override
+  String get areaNeighborhoodsHint => 'اكتب الأحياء مفصولة بفاصلة';
+
+  @override
+  String get areaSaved => 'تم حفظ منطقة العمل';
+
+  @override
+  String get areaRequired => 'المحافظة والمدينة مطلوبتان';
+
+  @override
+  String get areaPrivacyNote =>
+      'منطقة العمل وصف عام يظهر للمرضى. عنوان سكنك الدقيق لا يُعرض أبدًا، والموقع الحالي لا يُشارك إلا بموافقتك.';
+
+  @override
+  String get areaShareLocation => 'مشاركة موقعي الحالي';
+
+  @override
+  String get areaShareHint =>
+      'يُستخدم لحساب مسافة تقريبية فقط عند تفعيل التوفر، ويمكنك إيقافه في أي وقت.';
+
+  @override
+  String get areaLocationShared => 'تمت مشاركة موقعك';
+
+  @override
+  String get areaLocationStopped => 'تم إيقاف مشاركة الموقع';
+
+  @override
+  String get areaLocationDenied => 'لم يُسمح بالوصول للموقع';
+
+  @override
+  String get areaLocationDisabled => 'خدمة الموقع مغلقة في الجهاز';
+
+  @override
+  String get areaLocationUnavailable => 'تعذر قراءة الموقع الآن';
 }

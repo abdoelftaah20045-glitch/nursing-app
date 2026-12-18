@@ -338,5 +338,20 @@
   "directoryRequestNotes": "تفاصيل الطلب",
   "directoryRequestSent": "تم إرسال الطلب إلى المؤسسة",
   "directoryMyRequests": "طلباتي للمؤسسات",
-  "directoryCounts": "{nurses} ممرض · {services} خدمة"
+  "directoryCounts": "{nurses} ممرض · {services} خدمة",
+  "areaTitle": "منطقة عملي",
+  "areaGovernorate": "المحافظة",
+  "areaCity": "المدينة أو الحي الرئيسي",
+  "areaNeighborhoods": "الأحياء التي تغطيها",
+  "areaNeighborhoodsHint": "اكتب الأحياء مفصولة بفاصلة",
+  "areaSaved": "تم حفظ منطقة العمل",
+  "areaRequired": "المحافظة والمدينة مطلوبتان",
+  "areaPrivacyNote": "منطقة العمل وصف عام يظهر للمرضى. عنوان سكنك الدقيق لا يُعرض أبدًا، والموقع الحالي لا يُشارك إلا بموافقتك.",
+  "areaShareLocation": "مشاركة موقعي الحالي",
+  "areaShareHint": "يُستخدم لحساب مسافة تقريبية فقط عند تفعيل التوفر، ويمكنك إيقافه في أي وقت.",
+  "areaLocationShared": "تمت مشاركة موقعك",
+  "areaLocationStopped": "تم إيقاف مشاركة الموقع",
+  "areaLocationDenied": "لم يُسمح بالوصول للموقع",
+  "areaLocationDisabled": "خدمة الموقع مغلقة في الجهاز",
+  "areaLocationUnavailable": "تعذر قراءة الموقع الآن"
 }

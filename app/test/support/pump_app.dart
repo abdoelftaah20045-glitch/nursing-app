@@ -18,6 +18,7 @@ import '../fakes/fake_commission_repository.dart';
 import '../fakes/fake_directory_repository.dart';
 import '../fakes/fake_documents_repository.dart';
 import '../fakes/fake_institution_repository.dart';
+import '../fakes/fake_location_service.dart';
 import '../fakes/fake_matching_repository.dart';
 import '../fakes/fake_media_picker.dart';
 import '../fakes/fake_storage_repository.dart';
@@ -48,6 +49,7 @@ Future<void> pumpApp(
   FakeMatchingRepository? matching,
   FakeCommissionRepository? commission,
   FakeDirectoryRepository? directory,
+  FakeLocationService? location,
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
 }) async {
@@ -104,6 +106,9 @@ Future<void> pumpApp(
         ),
         directoryRepositoryProvider.overrideWithValue(
           directory ?? FakeDirectoryRepository(),
+        ),
+        locationServiceProvider.overrideWithValue(
+          location ?? FakeLocationService(),
         ),
       ],
       child: const NursingApp(),

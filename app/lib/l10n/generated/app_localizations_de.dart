@@ -1041,4 +1041,52 @@ class AppLocalizationsDe extends AppLocalizations {
   String directoryCounts(Object nurses, Object services) {
     return '$nurses Pflegekräfte · $services Leistungen';
   }
+
+  @override
+  String get areaTitle => 'Mein Einsatzgebiet';
+
+  @override
+  String get areaGovernorate => 'Gouvernement';
+
+  @override
+  String get areaCity => 'Stadt oder Hauptviertel';
+
+  @override
+  String get areaNeighborhoods => 'Viertel, die du abdeckst';
+
+  @override
+  String get areaNeighborhoodsHint => 'Viertel mit Komma trennen';
+
+  @override
+  String get areaSaved => 'Einsatzgebiet gespeichert';
+
+  @override
+  String get areaRequired => 'Gouvernement und Stadt sind erforderlich';
+
+  @override
+  String get areaPrivacyNote =>
+      'Dein Einsatzgebiet ist eine allgemeine Beschreibung für Patienten. Deine genaue Wohnadresse wird nie angezeigt, und dein aktueller Standort wird nur mit deiner Zustimmung geteilt.';
+
+  @override
+  String get areaShareLocation => 'Aktuellen Standort teilen';
+
+  @override
+  String get areaShareHint =>
+      'Wird nur für eine ungefähre Entfernung genutzt, solange du verfügbar bist; jederzeit beendbar.';
+
+  @override
+  String get areaLocationShared => 'Standort geteilt';
+
+  @override
+  String get areaLocationStopped => 'Standortfreigabe beendet';
+
+  @override
+  String get areaLocationDenied => 'Standortzugriff wurde nicht erlaubt';
+
+  @override
+  String get areaLocationDisabled => 'Ortungsdienste sind am Gerät aus';
+
+  @override
+  String get areaLocationUnavailable =>
+      'Standort konnte gerade nicht gelesen werden';
 }

@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../models/availability_rule.dart';
 import '../models/nurse_profile.dart';
+import '../models/nurse_service_area.dart';
 import 'nurse_repository.dart';
 
 class SupabaseNurseRepository implements NurseRepository {
@@ -186,6 +187,78 @@ class SupabaseNurseRepository implements NurseRepository {
   Future<void> deleteAvailability(String ruleId) async {
     try {
       await _client.from('availability_rules').delete().eq('id', ruleId);
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<NurseServiceArea?> fetchServiceArea(String providerId) async {
+    try {
+      final row = await _client
+          .from('nurse_service_areas')
+          .select()
+          .eq('provider_id', providerId)
+          .maybeSingle();
+      if (row == null) return null;
+      return NurseServiceArea.fromMap(Map<String, dynamic>.from(row));
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> saveServiceArea(NurseServiceArea area) async {
+    try {
+      await _client.from('nurse_service_areas').upsert(area.toMap());
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> shareLocation({
+    required String providerId,
+    required double latitude,
+    required double longitude,
+    String? city,
+  }) async {
+    try {
+      final now = DateTime.now().toUtc().toIso8601String();
+      await _client.from('provider_locations').upsert({
+        'provider_id': providerId,
+        'latitude': latitude,
+        'longitude': longitude,
+        'city': city,
+        'consent_at': now,
+        'shared_at': now,
+      });
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> clearLocation(String providerId) async {
+    try {
+      await _client
+          .from('provider_locations')
+          .delete()
+          .eq('provider_id', providerId);
+    } catch (error) {
+      throw NurseFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<bool> isLocationShared(String providerId) async {
+    try {
+      final row = await _client
+          .from('provider_locations')
+          .select('provider_id')
+          .eq('provider_id', providerId)
+          .maybeSingle();
+      return row != null;
     } catch (error) {
       throw NurseFailure(detail: error.toString());
     }

@@ -32,6 +32,7 @@ import '../data/repositories/storage_repository.dart';
 import '../data/repositories/supabase_documents_repository.dart';
 import '../data/repositories/supabase_storage_repository.dart';
 import 'connectivity/connectivity_service.dart';
+import 'services/location_service.dart';
 import 'services/media_picker.dart';
 
 /// تُستبدل في main() بالقيم المقروءة من --dart-define.
@@ -116,4 +117,8 @@ final commissionRepositoryProvider = Provider<CommissionRepository>(
 
 final directoryRepositoryProvider = Provider<DirectoryRepository>(
   (ref) => SupabaseDirectoryRepository(ref.watch(supabaseClientProvider)),
+);
+
+final locationServiceProvider = Provider<LocationService>(
+  (ref) => GeolocatorLocationService(),
 );

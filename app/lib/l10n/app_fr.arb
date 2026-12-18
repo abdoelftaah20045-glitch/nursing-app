@@ -338,5 +338,20 @@
   "directoryRequestNotes": "Détails de la demande",
   "directoryRequestSent": "Demande envoyée à l'établissement",
   "directoryMyRequests": "Mes demandes aux établissements",
-  "directoryCounts": "{nurses} infirmiers · {services} services"
+  "directoryCounts": "{nurses} infirmiers · {services} services",
+  "areaTitle": "Ma zone d'intervention",
+  "areaGovernorate": "Gouvernorat",
+  "areaCity": "Ville ou quartier principal",
+  "areaNeighborhoods": "Quartiers couverts",
+  "areaNeighborhoodsHint": "Sépare les quartiers par une virgule",
+  "areaSaved": "Zone d'intervention enregistrée",
+  "areaRequired": "Le gouvernorat et la ville sont obligatoires",
+  "areaPrivacyNote": "Ta zone d'intervention est une description générale visible par les patients. Ton adresse exacte n'est jamais affichée, et ta position actuelle n'est partagée qu'avec ton accord.",
+  "areaShareLocation": "Partager ma position actuelle",
+  "areaShareHint": "Utilisée uniquement pour estimer une distance approximative quand tu es disponible ; arrêtable à tout moment.",
+  "areaLocationShared": "Position partagée",
+  "areaLocationStopped": "Partage de position arrêté",
+  "areaLocationDenied": "Accès à la position refusé",
+  "areaLocationDisabled": "La localisation est désactivée sur cet appareil",
+  "areaLocationUnavailable": "Impossible de lire la position maintenant"
 }

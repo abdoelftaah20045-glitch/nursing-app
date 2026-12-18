@@ -338,5 +338,20 @@
   "directoryRequestNotes": "Details der Anfrage",
   "directoryRequestSent": "Anfrage an die Einrichtung gesendet",
   "directoryMyRequests": "Meine Anfragen an Einrichtungen",
-  "directoryCounts": "{nurses} Pflegekräfte · {services} Leistungen"
+  "directoryCounts": "{nurses} Pflegekräfte · {services} Leistungen",
+  "areaTitle": "Mein Einsatzgebiet",
+  "areaGovernorate": "Gouvernement",
+  "areaCity": "Stadt oder Hauptviertel",
+  "areaNeighborhoods": "Viertel, die du abdeckst",
+  "areaNeighborhoodsHint": "Viertel mit Komma trennen",
+  "areaSaved": "Einsatzgebiet gespeichert",
+  "areaRequired": "Gouvernement und Stadt sind erforderlich",
+  "areaPrivacyNote": "Dein Einsatzgebiet ist eine allgemeine Beschreibung für Patienten. Deine genaue Wohnadresse wird nie angezeigt, und dein aktueller Standort wird nur mit deiner Zustimmung geteilt.",
+  "areaShareLocation": "Aktuellen Standort teilen",
+  "areaShareHint": "Wird nur für eine ungefähre Entfernung genutzt, solange du verfügbar bist; jederzeit beendbar.",
+  "areaLocationShared": "Standort geteilt",
+  "areaLocationStopped": "Standortfreigabe beendet",
+  "areaLocationDenied": "Standortzugriff wurde nicht erlaubt",
+  "areaLocationDisabled": "Ortungsdienste sind am Gerät aus",
+  "areaLocationUnavailable": "Standort konnte gerade nicht gelesen werden"
 }

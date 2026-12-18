@@ -1031,4 +1031,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String directoryCounts(Object nurses, Object services) {
     return '$nurses nurses · $services services';
   }
+
+  @override
+  String get areaTitle => 'My service area';
+
+  @override
+  String get areaGovernorate => 'Governorate';
+
+  @override
+  String get areaCity => 'City or main district';
+
+  @override
+  String get areaNeighborhoods => 'Neighborhoods you cover';
+
+  @override
+  String get areaNeighborhoodsHint => 'Separate neighborhoods with a comma';
+
+  @override
+  String get areaSaved => 'Service area saved';
+
+  @override
+  String get areaRequired => 'Governorate and city are required';
+
+  @override
+  String get areaPrivacyNote =>
+      'Your service area is a general description shown to patients. Your exact home address is never shown, and your current location is shared only with your consent.';
+
+  @override
+  String get areaShareLocation => 'Share my current location';
+
+  @override
+  String get areaShareHint =>
+      'Used only to estimate an approximate distance while you are available; you can stop it anytime.';
+
+  @override
+  String get areaLocationShared => 'Your location was shared';
+
+  @override
+  String get areaLocationStopped => 'Location sharing stopped';
+
+  @override
+  String get areaLocationDenied => 'Location access was not allowed';
+
+  @override
+  String get areaLocationDisabled => 'Location services are off on this device';
+
+  @override
+  String get areaLocationUnavailable => 'Could not read the location right now';
 }

@@ -338,5 +338,20 @@
   "directoryRequestNotes": "Request details",
   "directoryRequestSent": "Request sent to the institution",
   "directoryMyRequests": "My institution requests",
-  "directoryCounts": "{nurses} nurses · {services} services"
+  "directoryCounts": "{nurses} nurses · {services} services",
+  "areaTitle": "My service area",
+  "areaGovernorate": "Governorate",
+  "areaCity": "City or main district",
+  "areaNeighborhoods": "Neighborhoods you cover",
+  "areaNeighborhoodsHint": "Separate neighborhoods with a comma",
+  "areaSaved": "Service area saved",
+  "areaRequired": "Governorate and city are required",
+  "areaPrivacyNote": "Your service area is a general description shown to patients. Your exact home address is never shown, and your current location is shared only with your consent.",
+  "areaShareLocation": "Share my current location",
+  "areaShareHint": "Used only to estimate an approximate distance while you are available; you can stop it anytime.",
+  "areaLocationShared": "Your location was shared",
+  "areaLocationStopped": "Location sharing stopped",
+  "areaLocationDenied": "Location access was not allowed",
+  "areaLocationDisabled": "Location services are off on this device",
+  "areaLocationUnavailable": "Could not read the location right now"
 }

@@ -338,5 +338,20 @@
   "directoryRequestNotes": "Detalles de la solicitud",
   "directoryRequestSent": "Solicitud enviada a la institución",
   "directoryMyRequests": "Mis solicitudes a instituciones",
-  "directoryCounts": "{nurses} enfermeros · {services} servicios"
+  "directoryCounts": "{nurses} enfermeros · {services} servicios",
+  "areaTitle": "Mi zona de trabajo",
+  "areaGovernorate": "Gobernación",
+  "areaCity": "Ciudad o distrito principal",
+  "areaNeighborhoods": "Barrios que cubres",
+  "areaNeighborhoodsHint": "Separa los barrios con una coma",
+  "areaSaved": "Zona de trabajo guardada",
+  "areaRequired": "La gobernación y la ciudad son obligatorias",
+  "areaPrivacyNote": "Tu zona de trabajo es una descripción general visible para los pacientes. Tu dirección exacta nunca se muestra, y tu ubicación actual solo se comparte con tu consentimiento.",
+  "areaShareLocation": "Compartir mi ubicación actual",
+  "areaShareHint": "Se usa solo para estimar una distancia aproximada mientras estás disponible; puedes detenerlo cuando quieras.",
+  "areaLocationShared": "Ubicación compartida",
+  "areaLocationStopped": "Se detuvo el uso compartido de la ubicación",
+  "areaLocationDenied": "No se permitió el acceso a la ubicación",
+  "areaLocationDisabled": "La ubicación está desactivada en este dispositivo",
+  "areaLocationUnavailable": "No se pudo leer la ubicación ahora"
 }

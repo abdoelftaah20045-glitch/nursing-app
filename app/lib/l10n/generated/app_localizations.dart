@@ -2068,6 +2068,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{nurses} ممرض · {services} خدمة'**
   String directoryCounts(Object nurses, Object services);
+
+  /// No description provided for @areaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'منطقة عملي'**
+  String get areaTitle;
+
+  /// No description provided for @areaGovernorate.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظة'**
+  String get areaGovernorate;
+
+  /// No description provided for @areaCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدينة أو الحي الرئيسي'**
+  String get areaCity;
+
+  /// No description provided for @areaNeighborhoods.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحياء التي تغطيها'**
+  String get areaNeighborhoods;
+
+  /// No description provided for @areaNeighborhoodsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب الأحياء مفصولة بفاصلة'**
+  String get areaNeighborhoodsHint;
+
+  /// No description provided for @areaSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ منطقة العمل'**
+  String get areaSaved;
+
+  /// No description provided for @areaRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحافظة والمدينة مطلوبتان'**
+  String get areaRequired;
+
+  /// No description provided for @areaPrivacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'منطقة العمل وصف عام يظهر للمرضى. عنوان سكنك الدقيق لا يُعرض أبدًا، والموقع الحالي لا يُشارك إلا بموافقتك.'**
+  String get areaPrivacyNote;
+
+  /// No description provided for @areaShareLocation.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة موقعي الحالي'**
+  String get areaShareLocation;
+
+  /// No description provided for @areaShareHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستخدم لحساب مسافة تقريبية فقط عند تفعيل التوفر، ويمكنك إيقافه في أي وقت.'**
+  String get areaShareHint;
+
+  /// No description provided for @areaLocationShared.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت مشاركة موقعك'**
+  String get areaLocationShared;
+
+  /// No description provided for @areaLocationStopped.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف مشاركة الموقع'**
+  String get areaLocationStopped;
+
+  /// No description provided for @areaLocationDenied.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسمح بالوصول للموقع'**
+  String get areaLocationDenied;
+
+  /// No description provided for @areaLocationDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمة الموقع مغلقة في الجهاز'**
+  String get areaLocationDisabled;
+
+  /// No description provided for @areaLocationUnavailable.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر قراءة الموقع الآن'**
+  String get areaLocationUnavailable;
 }
 
 class _AppLocalizationsDelegate

@@ -490,6 +490,15 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                       const SizedBox(height: 8),
                       Card(
                         child: ListTile(
+                          leading: const Icon(Icons.map_outlined),
+                          title: Text(l10n.areaTitle),
+                          subtitle: Text(l10n.areaPrivacyNote),
+                          trailing: const Icon(Icons.chevron_left),
+                          onTap: () => context.push(Routes.nurseServiceArea),
+                        ),
+                      ),
+                      Card(
+                        child: ListTile(
                           leading: const Icon(Icons.schedule_outlined),
                           title: Text(l10n.availabilityTitle),
                           subtitle: Text(l10n.availabilityHint),

@@ -1,5 +1,6 @@
 import 'package:nursing_app/data/models/availability_rule.dart';
 import 'package:nursing_app/data/models/nurse_profile.dart';
+import 'package:nursing_app/data/models/nurse_service_area.dart';
 import 'package:nursing_app/data/repositories/nurse_repository.dart';
 
 class FakeNurseRepository implements NurseRepository {
@@ -9,6 +10,8 @@ class FakeNurseRepository implements NurseRepository {
     List<NurseCredential>? credentials,
     List<NurseServiceItem>? services,
     List<AvailabilityRule>? availability,
+    this.serviceArea,
+    this.sharedLocation,
   }) : credentials = credentials ?? <NurseCredential>[],
        services = services ?? <NurseServiceItem>[],
        availability = availability ?? <AvailabilityRule>[];
@@ -19,6 +22,9 @@ class FakeNurseRepository implements NurseRepository {
   final List<NurseServiceItem> services;
   final List<AvailabilityRule> availability;
   final List<String> avatarPaths = <String>[];
+  NurseServiceArea? serviceArea;
+  ({double latitude, double longitude, String? city})? sharedLocation;
+  int clearLocationCalls = 0;
   NurseProfile? lastSaved;
   int priceUpdates = 0;
   bool fail = false;
@@ -113,5 +119,41 @@ class FakeNurseRepository implements NurseRepository {
   Future<void> deleteAvailability(String ruleId) async {
     if (fail) throw const NurseFailure();
     availability.removeWhere((rule) => rule.id == ruleId);
+  }
+
+  @override
+  Future<NurseServiceArea?> fetchServiceArea(String providerId) async {
+    if (fail) throw const NurseFailure();
+    return serviceArea;
+  }
+
+  @override
+  Future<void> saveServiceArea(NurseServiceArea area) async {
+    if (fail) throw const NurseFailure();
+    serviceArea = area;
+  }
+
+  @override
+  Future<void> shareLocation({
+    required String providerId,
+    required double latitude,
+    required double longitude,
+    String? city,
+  }) async {
+    if (fail) throw const NurseFailure();
+    sharedLocation = (latitude: latitude, longitude: longitude, city: city);
+  }
+
+  @override
+  Future<void> clearLocation(String providerId) async {
+    if (fail) throw const NurseFailure();
+    clearLocationCalls += 1;
+    sharedLocation = null;
+  }
+
+  @override
+  Future<bool> isLocationShared(String providerId) async {
+    if (fail) throw const NurseFailure();
+    return sharedLocation != null;
   }
 }

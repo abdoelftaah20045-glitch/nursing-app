@@ -1041,4 +1041,53 @@ class AppLocalizationsFr extends AppLocalizations {
   String directoryCounts(Object nurses, Object services) {
     return '$nurses infirmiers · $services services';
   }
+
+  @override
+  String get areaTitle => 'Ma zone d\'intervention';
+
+  @override
+  String get areaGovernorate => 'Gouvernorat';
+
+  @override
+  String get areaCity => 'Ville ou quartier principal';
+
+  @override
+  String get areaNeighborhoods => 'Quartiers couverts';
+
+  @override
+  String get areaNeighborhoodsHint => 'Sépare les quartiers par une virgule';
+
+  @override
+  String get areaSaved => 'Zone d\'intervention enregistrée';
+
+  @override
+  String get areaRequired => 'Le gouvernorat et la ville sont obligatoires';
+
+  @override
+  String get areaPrivacyNote =>
+      'Ta zone d\'intervention est une description générale visible par les patients. Ton adresse exacte n\'est jamais affichée, et ta position actuelle n\'est partagée qu\'avec ton accord.';
+
+  @override
+  String get areaShareLocation => 'Partager ma position actuelle';
+
+  @override
+  String get areaShareHint =>
+      'Utilisée uniquement pour estimer une distance approximative quand tu es disponible ; arrêtable à tout moment.';
+
+  @override
+  String get areaLocationShared => 'Position partagée';
+
+  @override
+  String get areaLocationStopped => 'Partage de position arrêté';
+
+  @override
+  String get areaLocationDenied => 'Accès à la position refusé';
+
+  @override
+  String get areaLocationDisabled =>
+      'La localisation est désactivée sur cet appareil';
+
+  @override
+  String get areaLocationUnavailable =>
+      'Impossible de lire la position maintenant';
 }

@@ -17,6 +17,7 @@ abstract final class Routes {
   static const String nurseProfile = '/nurse/profile';
   static const String nurseServices = '/nurse/services';
   static const String nurseAvailability = '/nurse/availability';
+  static const String nurseServiceArea = '/nurse/service-area';
   static const String catalog = '/catalog';
   static const String search = '/search';
   static const String commissionRules = '/admin/commission-rules';
