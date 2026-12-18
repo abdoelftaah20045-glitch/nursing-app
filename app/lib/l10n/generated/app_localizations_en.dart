@@ -1563,4 +1563,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminProviderSuspended => 'Provider suspended';
+
+  @override
+  String get adminInstitutionsTitle => 'Institutions';
+
+  @override
+  String get adminInstitutionsEmpty => 'No institutions in this state';
+
+  @override
+  String get adminInstitutionStatusPending => 'Awaiting approval';
+
+  @override
+  String get adminInstitutionStatusActive => 'Approved';
+
+  @override
+  String get adminInstitutionStatusSuspended => 'Suspended';
+
+  @override
+  String get adminInstitutionStatusClosed => 'Closed';
+
+  @override
+  String get adminInstitutionReason => 'Reason';
+
+  @override
+  String get adminInstitutionUpdated => 'Institution updated';
 }

@@ -1552,4 +1552,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminProviderSuspended => 'تم تعليق مقدّم الخدمة';
+
+  @override
+  String get adminInstitutionsTitle => 'المؤسسات والاعتماد';
+
+  @override
+  String get adminInstitutionsEmpty => 'لا توجد مؤسسات في هذه الحالة';
+
+  @override
+  String get adminInstitutionStatusPending => 'بانتظار الاعتماد';
+
+  @override
+  String get adminInstitutionStatusActive => 'معتمدة';
+
+  @override
+  String get adminInstitutionStatusSuspended => 'موقوفة';
+
+  @override
+  String get adminInstitutionStatusClosed => 'مغلقة';
+
+  @override
+  String get adminInstitutionReason => 'سبب التعليق';
+
+  @override
+  String get adminInstitutionUpdated => 'تم تحديث حالة المؤسسة';
 }

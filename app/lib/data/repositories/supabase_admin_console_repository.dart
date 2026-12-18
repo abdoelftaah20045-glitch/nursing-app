@@ -103,6 +103,28 @@ class SupabaseAdminConsoleRepository implements AdminConsoleRepository {
   }
 
   @override
+  Future<List<AdminInstitutionRow>> fetchInstitutions({String? status}) async {
+    try {
+      var query = _client
+          .from('institutions')
+          .select('id, name_ar, type, status');
+      if (status != null) {
+        query = query.eq('status', status);
+      }
+      final rows = await query.order('created_at').limit(200);
+      return rows
+          .map(
+            (row) => AdminInstitutionRow.fromMap(
+              Map<String, dynamic>.from(row as Map),
+            ),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw AdminConsoleFailure(detail: error.toString());
+    }
+  }
+
+  @override
   Future<void> setInstitutionStatus({
     required String institutionId,
     required String status,

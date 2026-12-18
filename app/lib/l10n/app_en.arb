@@ -504,5 +504,13 @@
   "adminSuspend": "Suspend",
   "adminSuspendReason": "Reason for suspension",
   "adminProviderApproved": "Provider approved",
-  "adminProviderSuspended": "Provider suspended"
+  "adminProviderSuspended": "Provider suspended",
+  "adminInstitutionsTitle": "Institutions",
+  "adminInstitutionsEmpty": "No institutions in this state",
+  "adminInstitutionStatusPending": "Awaiting approval",
+  "adminInstitutionStatusActive": "Approved",
+  "adminInstitutionStatusSuspended": "Suspended",
+  "adminInstitutionStatusClosed": "Closed",
+  "adminInstitutionReason": "Reason",
+  "adminInstitutionUpdated": "Institution updated"
 }

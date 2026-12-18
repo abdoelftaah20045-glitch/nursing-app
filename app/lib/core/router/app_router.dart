@@ -11,6 +11,7 @@ import '../../features/notifications/notifications_page.dart';
 import '../../features/nurse/nurse_profile_page.dart';
 import '../../features/admin/admin_catalog_page.dart';
 import '../../features/admin/admin_overview_page.dart';
+import '../../features/admin/admin_institutions_page.dart';
 import '../../features/admin/admin_providers_page.dart';
 import '../../features/admin/commission_rules_page.dart';
 import '../../features/catalog/catalog_page.dart';
@@ -264,6 +265,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.adminProviders,
         builder: (context, state) => const AdminProvidersPage(),
+      ),
+      GoRoute(
+        path: Routes.adminInstitutions,
+        builder: (context, state) => const AdminInstitutionsPage(),
       ),
       GoRoute(
         path: Routes.commissionRules,

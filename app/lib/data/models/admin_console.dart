@@ -105,3 +105,26 @@ class AdminProviderRow {
         status: (map['status'] as String?) ?? 'draft',
       );
 }
+
+/// مؤسسة في قائمة مراجعة الأدمن.
+class AdminInstitutionRow {
+  const AdminInstitutionRow({
+    required this.id,
+    required this.name,
+    required this.type,
+    required this.status,
+  });
+
+  final String id;
+  final String name;
+  final String type;
+  final String status;
+
+  factory AdminInstitutionRow.fromMap(Map<String, dynamic> map) =>
+      AdminInstitutionRow(
+        id: map['id'] as String,
+        name: (map['name_ar'] as String?) ?? (map['name_en'] as String?) ?? '—',
+        type: (map['type'] as String?) ?? 'agency',
+        status: (map['status'] as String?) ?? 'pending',
+      );
+}

@@ -504,5 +504,13 @@
   "adminSuspend": "Suspender",
   "adminSuspendReason": "Motivo de la suspensión",
   "adminProviderApproved": "Proveedor aprobado",
-  "adminProviderSuspended": "Proveedor suspendido"
+  "adminProviderSuspended": "Proveedor suspendido",
+  "adminInstitutionsTitle": "Instituciones",
+  "adminInstitutionsEmpty": "No hay instituciones en este estado",
+  "adminInstitutionStatusPending": "Pendiente de aprobación",
+  "adminInstitutionStatusActive": "Aprobada",
+  "adminInstitutionStatusSuspended": "Suspendida",
+  "adminInstitutionStatusClosed": "Cerrada",
+  "adminInstitutionReason": "Motivo",
+  "adminInstitutionUpdated": "Institución actualizada"
 }

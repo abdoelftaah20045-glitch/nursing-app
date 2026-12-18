@@ -504,5 +504,13 @@
   "adminSuspend": "تعليق",
   "adminSuspendReason": "سبب التعليق",
   "adminProviderApproved": "تم اعتماد مقدّم الخدمة",
-  "adminProviderSuspended": "تم تعليق مقدّم الخدمة"
+  "adminProviderSuspended": "تم تعليق مقدّم الخدمة",
+  "adminInstitutionsTitle": "المؤسسات والاعتماد",
+  "adminInstitutionsEmpty": "لا توجد مؤسسات في هذه الحالة",
+  "adminInstitutionStatusPending": "بانتظار الاعتماد",
+  "adminInstitutionStatusActive": "معتمدة",
+  "adminInstitutionStatusSuspended": "موقوفة",
+  "adminInstitutionStatusClosed": "مغلقة",
+  "adminInstitutionReason": "سبب التعليق",
+  "adminInstitutionUpdated": "تم تحديث حالة المؤسسة"
 }

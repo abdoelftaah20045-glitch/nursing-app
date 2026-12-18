@@ -1578,4 +1578,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get adminProviderSuspended => 'Anbieter gesperrt';
+
+  @override
+  String get adminInstitutionsTitle => 'Einrichtungen';
+
+  @override
+  String get adminInstitutionsEmpty => 'Keine Einrichtungen in diesem Status';
+
+  @override
+  String get adminInstitutionStatusPending => 'In Prüfung';
+
+  @override
+  String get adminInstitutionStatusActive => 'Genehmigt';
+
+  @override
+  String get adminInstitutionStatusSuspended => 'Gesperrt';
+
+  @override
+  String get adminInstitutionStatusClosed => 'Geschlossen';
+
+  @override
+  String get adminInstitutionReason => 'Grund';
+
+  @override
+  String get adminInstitutionUpdated => 'Einrichtung aktualisiert';
 }

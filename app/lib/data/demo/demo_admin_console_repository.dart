@@ -98,10 +98,43 @@ class DemoAdminConsoleRepository implements AdminConsoleRepository {
     );
   }
 
+  final List<AdminInstitutionRow> _institutions = [
+    const AdminInstitutionRow(
+      id: 'i1',
+      name: 'وكالة رعاية الإسكندرية',
+      type: 'agency',
+      status: 'pending',
+    ),
+    const AdminInstitutionRow(
+      id: 'i2',
+      name: 'مستشفى النيل',
+      type: 'hospital',
+      status: 'active',
+    ),
+  ];
+
+  @override
+  Future<List<AdminInstitutionRow>> fetchInstitutions({String? status}) async =>
+      List.unmodifiable(
+        status == null
+            ? _institutions
+            : _institutions.where((i) => i.status == status),
+      );
+
   @override
   Future<void> setInstitutionStatus({
     required String institutionId,
     required String status,
     String? reason,
-  }) async {}
+  }) async {
+    final index = _institutions.indexWhere((i) => i.id == institutionId);
+    if (index == -1) return;
+    final current = _institutions[index];
+    _institutions[index] = AdminInstitutionRow(
+      id: current.id,
+      name: current.name,
+      type: current.type,
+      status: status,
+    );
+  }
 }

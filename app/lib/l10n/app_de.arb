@@ -504,5 +504,13 @@
   "adminSuspend": "Sperren",
   "adminSuspendReason": "Sperrgrund",
   "adminProviderApproved": "Anbieter genehmigt",
-  "adminProviderSuspended": "Anbieter gesperrt"
+  "adminProviderSuspended": "Anbieter gesperrt",
+  "adminInstitutionsTitle": "Einrichtungen",
+  "adminInstitutionsEmpty": "Keine Einrichtungen in diesem Status",
+  "adminInstitutionStatusPending": "In Prüfung",
+  "adminInstitutionStatusActive": "Genehmigt",
+  "adminInstitutionStatusSuspended": "Gesperrt",
+  "adminInstitutionStatusClosed": "Geschlossen",
+  "adminInstitutionReason": "Grund",
+  "adminInstitutionUpdated": "Einrichtung aktualisiert"
 }

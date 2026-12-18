@@ -32,6 +32,8 @@ abstract class AdminConsoleRepository {
     String? reason,
   });
 
+  Future<List<AdminInstitutionRow>> fetchInstitutions({String? status});
+
   Future<void> setInstitutionStatus({
     required String institutionId,
     required String status,

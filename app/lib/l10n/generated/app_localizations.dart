@@ -3064,6 +3064,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تعليق مقدّم الخدمة'**
   String get adminProviderSuspended;
+
+  /// No description provided for @adminInstitutionsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'المؤسسات والاعتماد'**
+  String get adminInstitutionsTitle;
+
+  /// No description provided for @adminInstitutionsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مؤسسات في هذه الحالة'**
+  String get adminInstitutionsEmpty;
+
+  /// No description provided for @adminInstitutionStatusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار الاعتماد'**
+  String get adminInstitutionStatusPending;
+
+  /// No description provided for @adminInstitutionStatusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمدة'**
+  String get adminInstitutionStatusActive;
+
+  /// No description provided for @adminInstitutionStatusSuspended.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوفة'**
+  String get adminInstitutionStatusSuspended;
+
+  /// No description provided for @adminInstitutionStatusClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة'**
+  String get adminInstitutionStatusClosed;
+
+  /// No description provided for @adminInstitutionReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب التعليق'**
+  String get adminInstitutionReason;
+
+  /// No description provided for @adminInstitutionUpdated.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحديث حالة المؤسسة'**
+  String get adminInstitutionUpdated;
 }
 
 class _AppLocalizationsDelegate
