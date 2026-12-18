@@ -206,6 +206,19 @@ void main() {
       await shoot(tester, '${mode}_search');
     });
 
+    testWidgets('لقطة الحساب — $mode', (tester) async {
+      final auth = FakeAuthRepository(initialSession: session);
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: patientRepo(),
+        preferences: {'app_theme_mode': mode},
+      );
+      await tester.tap(find.text('حسابي').first);
+      await shoot(tester, '${mode}_profile');
+    });
+
     testWidgets('لقطة الحجوزات — $mode', (tester) async {
       final auth = FakeAuthRepository(initialSession: session);
       addTearDown(auth.dispose);
