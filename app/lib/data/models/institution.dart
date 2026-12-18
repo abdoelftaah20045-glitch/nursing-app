@@ -166,3 +166,21 @@ class ServiceRequestItem {
     );
   }
 }
+
+/// ممرض مسند إلى المؤسسة.
+class InstitutionNurse {
+  const InstitutionNurse({required this.providerId, required this.displayName});
+
+  final String providerId;
+  final String displayName;
+
+  factory InstitutionNurse.fromMap(Map<String, dynamic> map) {
+    final provider = map['provider'];
+    return InstitutionNurse(
+      providerId: map['provider_id'] as String,
+      displayName: provider is Map
+          ? ((provider['display_name'] as String?) ?? '')
+          : '',
+    );
+  }
+}

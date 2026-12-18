@@ -1582,6 +1582,126 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مالك'**
   String get institutionRoleOwner;
+
+  /// No description provided for @institutionShifts.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورديات'**
+  String get institutionShifts;
+
+  /// No description provided for @institutionShiftsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد ورديات بعد'**
+  String get institutionShiftsEmpty;
+
+  /// No description provided for @institutionAddShift.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة وردية'**
+  String get institutionAddShift;
+
+  /// No description provided for @institutionShiftStaff.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموظف'**
+  String get institutionShiftStaff;
+
+  /// No description provided for @institutionShiftStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get institutionShiftStart;
+
+  /// No description provided for @institutionShiftEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get institutionShiftEnd;
+
+  /// No description provided for @institutionCancelShift.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الوردية'**
+  String get institutionCancelShift;
+
+  /// No description provided for @institutionShiftCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغاة'**
+  String get institutionShiftCancelled;
+
+  /// No description provided for @institutionRequests.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبات الخدمة'**
+  String get institutionRequests;
+
+  /// No description provided for @institutionRequestsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد طلبات خدمة'**
+  String get institutionRequestsEmpty;
+
+  /// No description provided for @institutionAssignNurse.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد ممرض'**
+  String get institutionAssignNurse;
+
+  /// No description provided for @institutionNursesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ممرضون مسندون للمؤسسة'**
+  String get institutionNursesEmpty;
+
+  /// No description provided for @institutionRequestAssigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إسناد الطلب'**
+  String get institutionRequestAssigned;
+
+  /// No description provided for @institutionRequestNew.
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get institutionRequestNew;
+
+  /// No description provided for @institutionRequestAssignedStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'مُسند'**
+  String get institutionRequestAssignedStatus;
+
+  /// No description provided for @institutionRequestScheduled.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجدول'**
+  String get institutionRequestScheduled;
+
+  /// No description provided for @institutionRequestCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get institutionRequestCompleted;
+
+  /// No description provided for @institutionRequestCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get institutionRequestCancelled;
+
+  /// No description provided for @institutionBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'حجوزات المؤسسة'**
+  String get institutionBookings;
+
+  /// No description provided for @institutionBookingsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد حجوزات للمؤسسة'**
+  String get institutionBookingsEmpty;
 }
 
 class _AppLocalizationsDelegate

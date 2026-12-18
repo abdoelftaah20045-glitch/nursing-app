@@ -75,6 +75,8 @@ abstract class InstitutionRepository {
 
   Future<void> cancelShift(String shiftId);
 
+  Future<List<InstitutionNurse>> fetchNurses(String institutionId);
+
   Future<List<ServiceRequestItem>> fetchRequests(String institutionId);
 
   Future<void> assignRequest({

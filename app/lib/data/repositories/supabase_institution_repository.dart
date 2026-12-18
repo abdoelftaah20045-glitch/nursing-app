@@ -257,6 +257,24 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
   }
 
   @override
+  Future<List<InstitutionNurse>> fetchNurses(String institutionId) async {
+    try {
+      final rows = await _client
+          .from('institution_nurses')
+          .select('provider_id, provider:providers(display_name)')
+          .eq('institution_id', institutionId)
+          .eq('is_active', true);
+      return rows
+          .map(
+            (row) => InstitutionNurse.fromMap(Map<String, dynamic>.from(row)),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  @override
   Future<List<ServiceRequestItem>> fetchRequests(String institutionId) async {
     try {
       final rows = await _client

@@ -21,6 +21,9 @@ abstract final class Routes {
   static const String institutionProfile = '/institution/profile';
   static const String institutionBranches = '/institution/branches';
   static const String institutionTeam = '/institution/team';
+  static const String institutionShifts = '/institution/shifts';
+  static const String institutionRequests = '/institution/requests';
+  static const String institutionBookings = '/institution/bookings';
   static const String blocked = '/blocked';
   static const String unsupported = '/unsupported';
   static const String error = '/error';

@@ -8,11 +8,13 @@ class FakeInstitutionRepository implements InstitutionRepository {
     List<InstitutionBranch>? branches,
     List<InstitutionStaffMember>? staff,
     List<InstitutionShift>? shifts,
+    List<InstitutionNurse>? nurses,
     List<ServiceRequestItem>? requests,
     List<BookingSummary>? bookings,
   }) : branches = branches ?? <InstitutionBranch>[],
        staff = staff ?? <InstitutionStaffMember>[],
        shifts = shifts ?? <InstitutionShift>[],
+       nurses = nurses ?? <InstitutionNurse>[],
        requests = requests ?? <ServiceRequestItem>[],
        bookings = bookings ?? <BookingSummary>[];
 
@@ -20,6 +22,7 @@ class FakeInstitutionRepository implements InstitutionRepository {
   final List<InstitutionBranch> branches;
   final List<InstitutionStaffMember> staff;
   final List<InstitutionShift> shifts;
+  final List<InstitutionNurse> nurses;
   final List<ServiceRequestItem> requests;
   final List<BookingSummary> bookings;
   final List<Map<String, String>> registrations = <Map<String, String>>[];
@@ -182,6 +185,12 @@ class FakeInstitutionRepository implements InstitutionRepository {
       note: shift.note,
       isCancelled: true,
     );
+  }
+
+  @override
+  Future<List<InstitutionNurse>> fetchNurses(String institutionId) async {
+    if (fail) throw const InstitutionFailure();
+    return List<InstitutionNurse>.unmodifiable(nurses);
   }
 
   @override

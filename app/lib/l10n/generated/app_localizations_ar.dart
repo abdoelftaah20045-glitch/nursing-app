@@ -769,4 +769,64 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get institutionRoleOwner => 'مالك';
+
+  @override
+  String get institutionShifts => 'الورديات';
+
+  @override
+  String get institutionShiftsEmpty => 'لا توجد ورديات بعد';
+
+  @override
+  String get institutionAddShift => 'إضافة وردية';
+
+  @override
+  String get institutionShiftStaff => 'الموظف';
+
+  @override
+  String get institutionShiftStart => 'من';
+
+  @override
+  String get institutionShiftEnd => 'إلى';
+
+  @override
+  String get institutionCancelShift => 'إلغاء الوردية';
+
+  @override
+  String get institutionShiftCancelled => 'ملغاة';
+
+  @override
+  String get institutionRequests => 'طلبات الخدمة';
+
+  @override
+  String get institutionRequestsEmpty => 'لا توجد طلبات خدمة';
+
+  @override
+  String get institutionAssignNurse => 'إسناد ممرض';
+
+  @override
+  String get institutionNursesEmpty => 'لا يوجد ممرضون مسندون للمؤسسة';
+
+  @override
+  String get institutionRequestAssigned => 'تم إسناد الطلب';
+
+  @override
+  String get institutionRequestNew => 'جديد';
+
+  @override
+  String get institutionRequestAssignedStatus => 'مُسند';
+
+  @override
+  String get institutionRequestScheduled => 'مجدول';
+
+  @override
+  String get institutionRequestCompleted => 'مكتمل';
+
+  @override
+  String get institutionRequestCancelled => 'ملغى';
+
+  @override
+  String get institutionBookings => 'حجوزات المؤسسة';
+
+  @override
+  String get institutionBookingsEmpty => 'لا توجد حجوزات للمؤسسة';
 }

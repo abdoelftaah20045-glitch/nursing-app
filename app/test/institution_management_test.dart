@@ -126,4 +126,94 @@ void main() {
 
     expect(institutions.staff, hasLength(1));
   });
+
+  testWidgets('إضافة وردية ثم إلغاؤها', (tester) async {
+    final auth = FakeAuthRepository(initialSession: session);
+    addTearDown(auth.dispose);
+    final institutions = FakeInstitutionRepository(
+      institution: agency,
+      staff: [
+        const InstitutionStaffMember(
+          profileId: userId,
+          fullName: 'منى',
+          title: 'مالك',
+        ),
+      ],
+    );
+
+    await pumpApp(
+      tester,
+      auth: auth,
+      profiles: staffProfileRepo(),
+      institution: institutions,
+    );
+
+    await tester.tap(find.text('ملف المؤسسة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الورديات'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('لا توجد ورديات بعد'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'إضافة وردية'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.widgetWithText(FilledButton, 'حفظ'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(institutions.shifts, hasLength(1));
+    expect(institutions.shifts.single.profileId, userId);
+
+    await tester.tap(find.byIcon(Icons.event_busy_outlined));
+    await tester.pumpAndSettle();
+
+    expect(institutions.shifts.single.isCancelled, isTrue);
+    expect(find.text('ملغاة'), findsOneWidget);
+  });
+
+  testWidgets('إسناد طلب خدمة لممرض', (tester) async {
+    final auth = FakeAuthRepository(initialSession: session);
+    addTearDown(auth.dispose);
+    final institutions = FakeInstitutionRepository(
+      institution: agency,
+      nurses: const [
+        InstitutionNurse(providerId: 'prov-1', displayName: 'ممرضة أمل'),
+      ],
+      requests: [
+        ServiceRequestItem(
+          id: 'req-1',
+          status: 'new',
+          createdAt: DateTime(2026, 12, 18, 9),
+          patientName: 'مريض أول',
+          notes: 'تغيير ضماد',
+        ),
+      ],
+    );
+
+    await pumpApp(
+      tester,
+      auth: auth,
+      profiles: staffProfileRepo(),
+      institution: institutions,
+    );
+
+    await tester.tap(find.text('ملف المؤسسة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('طلبات الخدمة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('مريض أول'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, 'إسناد ممرض'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ممرضة أمل'));
+    await tester.pumpAndSettle();
+
+    expect(institutions.requests.single.status, 'assigned');
+    expect(institutions.requests.single.assignedProviderId, 'prov-1');
+  });
 }

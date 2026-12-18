@@ -783,4 +783,66 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get institutionRoleOwner => 'Propriétaire';
+
+  @override
+  String get institutionShifts => 'Gardes';
+
+  @override
+  String get institutionShiftsEmpty => 'Aucune garde';
+
+  @override
+  String get institutionAddShift => 'Ajouter une garde';
+
+  @override
+  String get institutionShiftStaff => 'Membre du personnel';
+
+  @override
+  String get institutionShiftStart => 'De';
+
+  @override
+  String get institutionShiftEnd => 'À';
+
+  @override
+  String get institutionCancelShift => 'Annuler la garde';
+
+  @override
+  String get institutionShiftCancelled => 'Annulée';
+
+  @override
+  String get institutionRequests => 'Demandes de service';
+
+  @override
+  String get institutionRequestsEmpty => 'Aucune demande de service';
+
+  @override
+  String get institutionAssignNurse => 'Assigner un infirmier';
+
+  @override
+  String get institutionNursesEmpty =>
+      'Aucun infirmier assigné à cet établissement';
+
+  @override
+  String get institutionRequestAssigned => 'Demande assignée';
+
+  @override
+  String get institutionRequestNew => 'Nouvelle';
+
+  @override
+  String get institutionRequestAssignedStatus => 'Assignée';
+
+  @override
+  String get institutionRequestScheduled => 'Planifiée';
+
+  @override
+  String get institutionRequestCompleted => 'Terminée';
+
+  @override
+  String get institutionRequestCancelled => 'Annulée';
+
+  @override
+  String get institutionBookings => 'Réservations de l\'établissement';
+
+  @override
+  String get institutionBookingsEmpty =>
+      'Aucune réservation pour cet établissement';
 }

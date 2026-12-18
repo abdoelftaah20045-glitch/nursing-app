@@ -775,4 +775,64 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get institutionRoleOwner => 'Owner';
+
+  @override
+  String get institutionShifts => 'Shifts';
+
+  @override
+  String get institutionShiftsEmpty => 'No shifts yet';
+
+  @override
+  String get institutionAddShift => 'Add shift';
+
+  @override
+  String get institutionShiftStaff => 'Staff member';
+
+  @override
+  String get institutionShiftStart => 'From';
+
+  @override
+  String get institutionShiftEnd => 'To';
+
+  @override
+  String get institutionCancelShift => 'Cancel shift';
+
+  @override
+  String get institutionShiftCancelled => 'Cancelled';
+
+  @override
+  String get institutionRequests => 'Service requests';
+
+  @override
+  String get institutionRequestsEmpty => 'No service requests';
+
+  @override
+  String get institutionAssignNurse => 'Assign a nurse';
+
+  @override
+  String get institutionNursesEmpty => 'No nurses assigned to this institution';
+
+  @override
+  String get institutionRequestAssigned => 'Request assigned';
+
+  @override
+  String get institutionRequestNew => 'New';
+
+  @override
+  String get institutionRequestAssignedStatus => 'Assigned';
+
+  @override
+  String get institutionRequestScheduled => 'Scheduled';
+
+  @override
+  String get institutionRequestCompleted => 'Completed';
+
+  @override
+  String get institutionRequestCancelled => 'Cancelled';
+
+  @override
+  String get institutionBookings => 'Institution bookings';
+
+  @override
+  String get institutionBookingsEmpty => 'No bookings for this institution';
 }

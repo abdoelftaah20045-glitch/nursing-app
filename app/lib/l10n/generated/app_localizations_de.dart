@@ -783,4 +783,66 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get institutionRoleOwner => 'Inhaber';
+
+  @override
+  String get institutionShifts => 'Schichten';
+
+  @override
+  String get institutionShiftsEmpty => 'Noch keine Schichten';
+
+  @override
+  String get institutionAddShift => 'Schicht hinzufügen';
+
+  @override
+  String get institutionShiftStaff => 'Mitarbeitende Person';
+
+  @override
+  String get institutionShiftStart => 'Von';
+
+  @override
+  String get institutionShiftEnd => 'Bis';
+
+  @override
+  String get institutionCancelShift => 'Schicht absagen';
+
+  @override
+  String get institutionShiftCancelled => 'Abgesagt';
+
+  @override
+  String get institutionRequests => 'Serviceanfragen';
+
+  @override
+  String get institutionRequestsEmpty => 'Keine Serviceanfragen';
+
+  @override
+  String get institutionAssignNurse => 'Pflegekraft zuweisen';
+
+  @override
+  String get institutionNursesEmpty =>
+      'Dieser Einrichtung sind keine Pflegekräfte zugewiesen';
+
+  @override
+  String get institutionRequestAssigned => 'Anfrage zugewiesen';
+
+  @override
+  String get institutionRequestNew => 'Neu';
+
+  @override
+  String get institutionRequestAssignedStatus => 'Zugewiesen';
+
+  @override
+  String get institutionRequestScheduled => 'Geplant';
+
+  @override
+  String get institutionRequestCompleted => 'Abgeschlossen';
+
+  @override
+  String get institutionRequestCancelled => 'Storniert';
+
+  @override
+  String get institutionBookings => 'Buchungen der Einrichtung';
+
+  @override
+  String get institutionBookingsEmpty =>
+      'Keine Buchungen für diese Einrichtung';
 }
