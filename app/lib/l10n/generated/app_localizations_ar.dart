@@ -1072,6 +1072,57 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchBookAction => 'احجز الزيارة';
 
   @override
+  String get nursePublicTitle => 'بروفايل الممرض';
+
+  @override
+  String get nursePublicBook => 'احجز زيارة';
+
+  @override
+  String get nursePublicMissing => 'مقدّم الخدمة ده مش متاح';
+
+  @override
+  String get nursePublicAbout => 'نبذة';
+
+  @override
+  String get nursePublicCredentials => 'الشهادات والدورات';
+
+  @override
+  String get nursePublicServices => 'الخدمات والأسعار';
+
+  @override
+  String get nursePublicArea => 'مناطق العمل';
+
+  @override
+  String get nursePublicAreaNote =>
+      'مناطق تقريبية فقط — مفيش عنوان دقيق ولا موقع مباشر.';
+
+  @override
+  String get nursePublicReviews => 'تقييمات المرضى';
+
+  @override
+  String get nursePublicYears => 'سنوات الخبرة';
+
+  @override
+  String get nursePublicVisits => 'زيارة مكتملة';
+
+  @override
+  String get nursePublicResponse => 'متوسط الاستجابة';
+
+  @override
+  String nursePublicMinutes(Object minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String get nursePublicVerified => 'موثّق';
+
+  @override
+  String get nursePublicPending => 'قيد التحقق';
+
+  @override
+  String get nursePublicAskPrice => 'اسأل عن السعر';
+
+  @override
   String get bookingCreateTitle => 'حجز زيارة';
 
   @override

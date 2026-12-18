@@ -1092,6 +1092,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchBookAction => 'Besuch buchen';
 
   @override
+  String get nursePublicTitle => 'Pflegekraft-Profil';
+
+  @override
+  String get nursePublicBook => 'Besuch buchen';
+
+  @override
+  String get nursePublicMissing => 'Dieser Anbieter ist nicht verfügbar';
+
+  @override
+  String get nursePublicAbout => 'Über';
+
+  @override
+  String get nursePublicCredentials => 'Zertifikate und Kurse';
+
+  @override
+  String get nursePublicServices => 'Leistungen und Preise';
+
+  @override
+  String get nursePublicArea => 'Einsatzgebiete';
+
+  @override
+  String get nursePublicAreaNote =>
+      'Nur ungefähre Gebiete — keine genaue Adresse, kein Live-Standort.';
+
+  @override
+  String get nursePublicReviews => 'Patientenbewertungen';
+
+  @override
+  String get nursePublicYears => 'Jahre Erfahrung';
+
+  @override
+  String get nursePublicVisits => 'Abgeschlossene Besuche';
+
+  @override
+  String get nursePublicResponse => 'Ø Antwortzeit';
+
+  @override
+  String nursePublicMinutes(Object minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String get nursePublicVerified => 'Geprüft';
+
+  @override
+  String get nursePublicPending => 'Ausstehend';
+
+  @override
+  String get nursePublicAskPrice => 'Preis erfragen';
+
+  @override
   String get bookingCreateTitle => 'Besuch buchen';
 
   @override

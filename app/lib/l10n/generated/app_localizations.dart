@@ -2147,6 +2147,102 @@ abstract class AppLocalizations {
   /// **'احجز الزيارة'**
   String get searchBookAction;
 
+  /// No description provided for @nursePublicTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بروفايل الممرض'**
+  String get nursePublicTitle;
+
+  /// No description provided for @nursePublicBook.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز زيارة'**
+  String get nursePublicBook;
+
+  /// No description provided for @nursePublicMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدّم الخدمة ده مش متاح'**
+  String get nursePublicMissing;
+
+  /// No description provided for @nursePublicAbout.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة'**
+  String get nursePublicAbout;
+
+  /// No description provided for @nursePublicCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهادات والدورات'**
+  String get nursePublicCredentials;
+
+  /// No description provided for @nursePublicServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمات والأسعار'**
+  String get nursePublicServices;
+
+  /// No description provided for @nursePublicArea.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق العمل'**
+  String get nursePublicArea;
+
+  /// No description provided for @nursePublicAreaNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق تقريبية فقط — مفيش عنوان دقيق ولا موقع مباشر.'**
+  String get nursePublicAreaNote;
+
+  /// No description provided for @nursePublicReviews.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمات المرضى'**
+  String get nursePublicReviews;
+
+  /// No description provided for @nursePublicYears.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنوات الخبرة'**
+  String get nursePublicYears;
+
+  /// No description provided for @nursePublicVisits.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيارة مكتملة'**
+  String get nursePublicVisits;
+
+  /// No description provided for @nursePublicResponse.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الاستجابة'**
+  String get nursePublicResponse;
+
+  /// No description provided for @nursePublicMinutes.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} دقيقة'**
+  String nursePublicMinutes(Object minutes);
+
+  /// No description provided for @nursePublicVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثّق'**
+  String get nursePublicVerified;
+
+  /// No description provided for @nursePublicPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التحقق'**
+  String get nursePublicPending;
+
+  /// No description provided for @nursePublicAskPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسأل عن السعر'**
+  String get nursePublicAskPrice;
+
   /// No description provided for @bookingCreateTitle.
   ///
   /// In ar, this message translates to:

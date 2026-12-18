@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'design_tokens.dart';
+
 /// هوية التطبيق: أزرق طبي + أبيض، وخط Noto Sans Arabic.
 /// كل الألوان والأحجام هنا فقط؛ لا لون مكتوب داخل أي شاشة.
 ///
@@ -227,6 +229,12 @@ class AppTheme {
           fontWeight: FontWeight.w700,
         ),
       ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          iconSize: AppSizes.iconLarge,
+          minimumSize: const Size(44, 44),
+        ),
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: brightness == Brightness.light
             ? Colors.white
@@ -247,15 +255,15 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: AppRadius.controlBorder,
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: AppRadius.controlBorder,
           borderSide: BorderSide(color: scheme.outlineVariant),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: AppRadius.controlBorder,
           borderSide: BorderSide(color: scheme.primary, width: 1.6),
         ),
         filled: true,
@@ -263,30 +271,23 @@ class AppTheme {
             ? Colors.white
             : AppColors.darkSurfaceHigh,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
+          horizontal: AppSpacing.m,
           vertical: 14,
         ),
         labelStyle: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          textStyle: text.labelLarge?.copyWith(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-          ),
+          minimumSize: const Size.fromHeight(AppSizes.control),
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.controlBorder),
+          textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          minimumSize: const Size.fromHeight(52),
+          minimumSize: const Size.fromHeight(AppSizes.control),
           side: BorderSide(color: scheme.outlineVariant),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: AppRadius.controlBorder),
           textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w600),
         ),
       ),
@@ -302,7 +303,7 @@ class AppTheme {
             : AppColors.darkSurface,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: AppRadius.cardBorder,
           side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
@@ -345,7 +346,10 @@ class AppTheme {
         color: scheme.primary,
         linearTrackColor: scheme.primaryContainer,
       ),
-      iconTheme: IconThemeData(color: scheme.onSurfaceVariant, size: 22),
+      iconTheme: IconThemeData(
+        color: scheme.onSurfaceVariant,
+        size: AppSizes.iconLarge,
+      ),
     );
   }
 
@@ -361,32 +365,43 @@ class AppTheme {
             fontWeight: FontWeight.w700,
           ),
           headlineSmall: base.headlineSmall?.copyWith(
+            fontSize: AppText.screenTitle,
             fontWeight: FontWeight.w700,
+            letterSpacing: 0,
           ),
           titleLarge: base.titleLarge?.copyWith(
-            fontSize: 20,
+            fontSize: AppText.screenTitle,
             fontWeight: FontWeight.w700,
             letterSpacing: 0,
           ),
           titleMedium: base.titleMedium?.copyWith(
-            fontSize: 17,
+            fontSize: AppText.sectionTitle,
             fontWeight: FontWeight.w600,
             letterSpacing: 0,
           ),
           titleSmall: base.titleSmall?.copyWith(
-            fontSize: 15,
+            fontSize: AppText.body,
             fontWeight: FontWeight.w600,
             letterSpacing: 0,
           ),
-          bodyLarge: base.bodyLarge?.copyWith(fontSize: 16, height: 1.5),
-          bodyMedium: base.bodyMedium?.copyWith(fontSize: 14, height: 1.5),
-          bodySmall: base.bodySmall?.copyWith(fontSize: 13, height: 1.45),
+          bodyLarge: base.bodyLarge?.copyWith(
+            fontSize: AppText.body,
+            height: 1.5,
+          ),
+          bodyMedium: base.bodyMedium?.copyWith(
+            fontSize: AppText.body,
+            height: 1.5,
+          ),
+          bodySmall: base.bodySmall?.copyWith(
+            fontSize: AppText.secondary,
+            height: 1.45,
+          ),
           labelLarge: base.labelLarge?.copyWith(
-            fontSize: 15,
+            fontSize: AppText.body,
             fontWeight: FontWeight.w600,
           ),
           labelMedium: base.labelMedium?.copyWith(
-            fontSize: 13,
+            fontSize: AppText.secondary,
             fontWeight: FontWeight.w600,
           ),
         )

@@ -173,150 +173,161 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                     itemBuilder: (context, index) {
                       final match = matches[index];
                       return Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 22,
-                                    backgroundColor:
-                                        theme.colorScheme.primaryContainer,
-                                    child: Text(
-                                      match.displayName.isEmpty
-                                          ? '•'
-                                          : match.displayName.characters.first,
-                                      style: theme.textTheme.titleMedium
-                                          ?.copyWith(
-                                            fontFamily: AppTheme.fontFamily,
-                                            color: theme
-                                                .colorScheme
-                                                .onPrimaryContainer,
-                                          ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                match.displayName,
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style:
-                                                    theme.textTheme.titleMedium,
-                                              ),
-                                            ),
-                                            if (match.isVerified) ...[
-                                              const SizedBox(width: 4),
-                                              Icon(
-                                                Icons.verified_rounded,
-                                                size: 16,
-                                                color:
-                                                    theme.colorScheme.primary,
-                                              ),
-                                            ],
-                                          ],
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          match.headline ?? l10n.searchTitle,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.bodySmall
-                                              ?.copyWith(
-                                                color: theme
-                                                    .colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  if (match.priceMinor != null)
-                                    Text(
-                                      formatMinor(
-                                        match.priceMinor!,
-                                        match.currency,
-                                      ),
-                                      style: theme.textTheme.titleSmall
-                                          ?.copyWith(
-                                            color: theme.colorScheme.primary,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 8,
-                                runSpacing: 6,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  if (match.reviewsCount > 0)
-                                    _MetaPill(
-                                      icon: Icons.star_rounded,
-                                      label: l10n.searchRatingValue(
-                                        match.rating.toStringAsFixed(1),
-                                        match.reviewsCount,
-                                      ),
-                                    )
-                                  else
-                                    _MetaPill(
-                                      icon: Icons.star_border_rounded,
-                                      label: l10n.searchRatingAny,
-                                    ),
-                                  if (match.distanceBand != null)
-                                    _MetaPill(
-                                      icon: Icons.place_outlined,
-                                      label: l10n.searchDistanceBand(
-                                        match.distanceBand!,
-                                      ),
-                                    ),
-                                  if (match.hasAvailability)
-                                    _MetaPill(
-                                      icon: Icons.event_available_outlined,
-                                      label: l10n.reasonAvailability,
-                                    ),
-                                ],
-                              ),
-                              const SizedBox(height: 10),
-                              SizedBox(
-                                width: double.infinity,
-                                child: FilledButton.tonal(
-                                  onPressed: () => context.push(
-                                    '${Routes.searchBooking}?provider=${match.providerId}',
-                                  ),
-                                  child: Text(l10n.searchBookAction),
-                                ),
-                              ),
-                              if (match.matchReasons.isNotEmpty) ...[
-                                const SizedBox(height: 8),
-                                Wrap(
-                                  spacing: 6,
-                                  runSpacing: 6,
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => context.push(
+                            '${Routes.nursePublicProfile}?provider=${match.providerId}',
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    for (final reason in match.matchReasons)
-                                      Chip(
-                                        label: Text(
-                                          _reasonLabel(l10n, reason),
-                                          style: theme.textTheme.labelSmall,
+                                    CircleAvatar(
+                                      radius: 22,
+                                      backgroundColor:
+                                          theme.colorScheme.primaryContainer,
+                                      child: Text(
+                                        match.displayName.isEmpty
+                                            ? '•'
+                                            : match
+                                                  .displayName
+                                                  .characters
+                                                  .first,
+                                        style: theme.textTheme.titleMedium
+                                            ?.copyWith(
+                                              fontFamily: AppTheme.fontFamily,
+                                              color: theme
+                                                  .colorScheme
+                                                  .onPrimaryContainer,
+                                            ),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Flexible(
+                                                child: Text(
+                                                  match.displayName,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: theme
+                                                      .textTheme
+                                                      .titleMedium,
+                                                ),
+                                              ),
+                                              if (match.isVerified) ...[
+                                                const SizedBox(width: 4),
+                                                Icon(
+                                                  Icons.verified_rounded,
+                                                  size: 16,
+                                                  color:
+                                                      theme.colorScheme.primary,
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            match.headline ?? l10n.searchTitle,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color: theme
+                                                      .colorScheme
+                                                      .onSurfaceVariant,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    if (match.priceMinor != null)
+                                      Text(
+                                        formatMinor(
+                                          match.priceMinor!,
+                                          match.currency,
                                         ),
-                                        visualDensity: VisualDensity.compact,
+                                        style: theme.textTheme.titleSmall
+                                            ?.copyWith(
+                                              color: theme.colorScheme.primary,
+                                              fontWeight: FontWeight.w700,
+                                            ),
                                       ),
                                   ],
                                 ),
+                                const SizedBox(height: 10),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 6,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    if (match.reviewsCount > 0)
+                                      _MetaPill(
+                                        icon: Icons.star_rounded,
+                                        label: l10n.searchRatingValue(
+                                          match.rating.toStringAsFixed(1),
+                                          match.reviewsCount,
+                                        ),
+                                      )
+                                    else
+                                      _MetaPill(
+                                        icon: Icons.star_border_rounded,
+                                        label: l10n.searchRatingAny,
+                                      ),
+                                    if (match.distanceBand != null)
+                                      _MetaPill(
+                                        icon: Icons.place_outlined,
+                                        label: l10n.searchDistanceBand(
+                                          match.distanceBand!,
+                                        ),
+                                      ),
+                                    if (match.hasAvailability)
+                                      _MetaPill(
+                                        icon: Icons.event_available_outlined,
+                                        label: l10n.reasonAvailability,
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 10),
+                                SizedBox(
+                                  width: double.infinity,
+                                  child: FilledButton.tonal(
+                                    onPressed: () => context.push(
+                                      '${Routes.searchBooking}?provider=${match.providerId}',
+                                    ),
+                                    child: Text(l10n.searchBookAction),
+                                  ),
+                                ),
+                                if (match.matchReasons.isNotEmpty) ...[
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 6,
+                                    children: [
+                                      for (final reason in match.matchReasons)
+                                        Chip(
+                                          label: Text(
+                                            _reasonLabel(l10n, reason),
+                                            style: theme.textTheme.labelSmall,
+                                          ),
+                                          visualDensity: VisualDensity.compact,
+                                        ),
+                                    ],
+                                  ),
+                                ],
                               ],
-                            ],
+                            ),
                           ),
                         ),
                       );

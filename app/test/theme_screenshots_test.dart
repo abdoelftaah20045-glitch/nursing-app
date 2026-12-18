@@ -13,6 +13,8 @@ import 'fakes/fake_auth_repository.dart';
 import 'fakes/fake_bookings_repository.dart';
 import 'fakes/fake_matching_repository.dart';
 import 'fakes/fake_nurse_repository.dart';
+import 'package:nursing_app/data/demo/fake_public_profile_repository.dart';
+import 'package:nursing_app/data/models/nurse_public_profile.dart';
 import 'package:nursing_app/data/models/nurse_profile.dart';
 import 'fakes/fake_catalog_repository.dart';
 import 'fakes/fake_directory_repository.dart';
@@ -247,6 +249,92 @@ void main() {
       );
       await tester.tap(find.text('ملفي المهني').first);
       await shoot(tester, '${mode}_nurse_profile');
+    });
+
+    testWidgets('لقطة بروفايل الممرض للمريض — $mode', (tester) async {
+      final auth = FakeAuthRepository(initialSession: session);
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: patientRepo(),
+        matching: FakeMatchingRepository(
+          matches: const [
+            ProviderMatch(
+              providerId: 'p1',
+              displayName: 'ممرضة أمل حسن',
+              headline: 'تمريض منزلي وخبرة ٨ سنوات',
+              priceMinor: 25000,
+              rating: 4.8,
+              reviewsCount: 42,
+              distanceBand: '0-2',
+              isVerified: true,
+            ),
+          ],
+        ),
+        publicProfiles: FakePublicProfileRepository(
+          profiles: {
+            'p1': const NursePublicProfile(
+              providerId: 'p1',
+              name: 'ممرضة أمل حسن',
+              headline: 'تمريض منزلي وخبرة ٨ سنوات',
+              about:
+                  'ممرضة معتمدة بخبرة ٨ سنوات في التمريض المنزلي والعناية '
+                  'بالجروح والحالات المزمنة.',
+              isVerified: true,
+              rating: 4.8,
+              reviewsCount: 42,
+              yearsExperience: 8,
+              completedVisits: 264,
+              responseMinutes: 12,
+              credentials: [
+                PublicCredential(
+                  title: 'ترخيص تمريض',
+                  issuer: 'وزارة الصحة والسكان',
+                  year: 2018,
+                  verified: true,
+                ),
+                PublicCredential(
+                  title: 'دورة العناية بالجروح المزمنة',
+                  issuer: 'نقابة التمريض',
+                  year: 2021,
+                  verified: true,
+                ),
+              ],
+              services: [
+                PublicService(
+                  providerServiceId: 'ps1',
+                  name: 'تغيير ضماد',
+                  priceMinor: 25000,
+                ),
+                PublicService(
+                  providerServiceId: 'ps2',
+                  name: 'حقن عضلي',
+                  priceMinor: 18000,
+                ),
+              ],
+              area: PublicServiceArea(
+                governorate: 'الإسكندرية',
+                city: 'الإسكندرية',
+                neighborhoods: ['سموحة', 'سيدي جابر'],
+              ),
+              reviews: [
+                PublicReview(
+                  authorName: 'منى',
+                  rating: 5,
+                  comment: 'دقيقة في المواعيد ومطمّنة جدًا.',
+                  createdAt: null,
+                ),
+              ],
+            ),
+          },
+        ),
+        preferences: {'app_theme_mode': mode},
+      );
+      await tester.tap(find.text('اطلب ممرض الآن'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('ممرضة أمل حسن'));
+      await shoot(tester, '${mode}_nurse_public');
     });
 
     testWidgets('لقطة الحساب — $mode', (tester) async {

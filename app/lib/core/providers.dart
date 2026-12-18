@@ -17,6 +17,9 @@ import '../data/repositories/profile_repository.dart';
 import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
 import '../data/demo/demo_backend.dart';
+import '../data/demo/demo_public_profile_repository.dart';
+import '../data/repositories/public_profile_repository.dart';
+import '../data/repositories/supabase_public_profile_repository.dart';
 import 'config/app_environment.dart';
 import '../data/repositories/catalog_admin_repository.dart';
 import '../data/repositories/catalog_repository.dart';
@@ -118,6 +121,12 @@ final documentsRepositoryProvider = Provider<DocumentsRepository>(
     ref.watch(supabaseClientProvider),
     ref.watch(storageRepositoryProvider),
   ),
+);
+
+final publicProfileRepositoryProvider = Provider<PublicProfileRepository>(
+  (ref) => ref.watch(demoModeProvider)
+      ? const DemoPublicProfileRepository()
+      : SupabasePublicProfileRepository(ref.watch(supabaseClientProvider)),
 );
 
 final mediaPickerProvider = Provider<MediaPicker>(

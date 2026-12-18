@@ -1092,6 +1092,57 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchBookAction => 'Réserver la visite';
 
   @override
+  String get nursePublicTitle => 'Profil de l\'infirmier';
+
+  @override
+  String get nursePublicBook => 'Réserver une visite';
+
+  @override
+  String get nursePublicMissing => 'Ce prestataire n\'est pas disponible';
+
+  @override
+  String get nursePublicAbout => 'À propos';
+
+  @override
+  String get nursePublicCredentials => 'Certificats et formations';
+
+  @override
+  String get nursePublicServices => 'Services et tarifs';
+
+  @override
+  String get nursePublicArea => 'Zones d\'intervention';
+
+  @override
+  String get nursePublicAreaNote =>
+      'Zones approximatives uniquement — pas d’adresse exacte ni de position en direct.';
+
+  @override
+  String get nursePublicReviews => 'Avis des patients';
+
+  @override
+  String get nursePublicYears => 'Années d\'expérience';
+
+  @override
+  String get nursePublicVisits => 'Visites terminées';
+
+  @override
+  String get nursePublicResponse => 'Réponse moyenne';
+
+  @override
+  String nursePublicMinutes(Object minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get nursePublicVerified => 'Vérifié';
+
+  @override
+  String get nursePublicPending => 'En attente';
+
+  @override
+  String get nursePublicAskPrice => 'Demander le prix';
+
+  @override
   String get bookingCreateTitle => 'Réserver une visite';
 
   @override
