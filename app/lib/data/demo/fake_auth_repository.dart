@@ -74,6 +74,14 @@ class FakeAuthRepository implements AuthRepository {
     lastResetEmail = email;
   }
 
+  /// آخر كلمة مرور حُدّثت من رابط الاستعادة (للاختبار).
+  String? lastUpdatedPassword;
+
+  @override
+  Future<void> updatePassword(String password) async {
+    lastUpdatedPassword = password;
+  }
+
   void emit(AuthSession? session) {
     _current = session;
     if (!_controller.isClosed) _controller.add(session);

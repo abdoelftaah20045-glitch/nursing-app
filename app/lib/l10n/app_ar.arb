@@ -557,5 +557,20 @@
   "welcomeHaveAccount": "عندي حساب — دخول",
   "welcomePointVerifiedDesc": "كل ممرض بيتوثّق قبل أول زيارة",
   "welcomePointFastDesc": "اختار الخدمة والوقت وأكّد في خطوتين",
-  "welcomePointTrackDesc": "تعرف الممرض وصل إمتى وتتابع الزيارة"
+  "welcomePointTrackDesc": "تعرف الممرض وصل إمتى وتتابع الزيارة",
+  "authCallbackWorking": "بنجهّز حسابك",
+  "authCallbackWorkingHint": "لحظة واحدة وبنأكّد الرابط",
+  "authCallbackConfirmed": "تم تأكيد حسابك",
+  "authCallbackConfirmedHint": "تقدر تدخل دلوقتي وتحجز أول زيارة",
+  "authCallbackNewPassword": "كلمة مرور جديدة",
+  "authCallbackNewPasswordHint": "اكتب كلمة المرور الجديدة مرتين",
+  "authCallbackPasswordSaved": "تم تغيير كلمة المرور",
+  "authCallbackPasswordSavedHint": "تقدر تدخل بكلمة المرور الجديدة",
+  "authCallbackFailed": "الرابط مش صالح أو انتهت صلاحيته",
+  "authCallbackFailedHint": "اطلب رابطًا جديدًا من شاشة الدخول",
+  "authCallbackBackToSignIn": "رجوع للدخول",
+  "authCallbackGoHome": "يلا ندخل",
+  "authPasswordConfirmLabel": "تأكيد كلمة المرور",
+  "authPasswordSave": "حفظ كلمة المرور",
+  "authPasswordMismatch": "كلمتا المرور مش متطابقتين"
 }

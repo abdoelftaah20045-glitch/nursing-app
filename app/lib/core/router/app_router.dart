@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../providers.dart';
 import '../../features/auth/forgot_password_page.dart';
+import '../../features/auth/auth_callback_page.dart';
 import '../../features/auth/sign_in_page.dart';
 import '../../features/auth/sign_up_page.dart';
 import '../../features/home/home_page.dart';
@@ -100,6 +101,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       final account = session.value;
       final signedIn = account?.isSignedIn ?? false;
 
+      // شاشة رابط البريد متاحة قبل الدخول وبعده (تأكيد حساب أو كلمة مرور جديدة).
+      if (location == Routes.authCallback) return null;
+
       if (!signedIn) {
         return onAuthRoute ? null : Routes.signIn;
       }
@@ -131,6 +135,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.splash,
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: Routes.authCallback,
+        builder: (context, state) =>
+            AuthCallbackPage(kind: authCallbackKind(state.uri)),
       ),
       GoRoute(
         path: Routes.welcome,

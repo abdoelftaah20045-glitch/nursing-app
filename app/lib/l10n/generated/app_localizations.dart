@@ -3340,6 +3340,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعرف الممرض وصل إمتى وتتابع الزيارة'**
   String get welcomePointTrackDesc;
+
+  /// No description provided for @authCallbackWorking.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنجهّز حسابك'**
+  String get authCallbackWorking;
+
+  /// No description provided for @authCallbackWorkingHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لحظة واحدة وبنأكّد الرابط'**
+  String get authCallbackWorkingHint;
+
+  /// No description provided for @authCallbackConfirmed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تأكيد حسابك'**
+  String get authCallbackConfirmed;
+
+  /// No description provided for @authCallbackConfirmedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تدخل دلوقتي وتحجز أول زيارة'**
+  String get authCallbackConfirmedHint;
+
+  /// No description provided for @authCallbackNewPassword.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة مرور جديدة'**
+  String get authCallbackNewPassword;
+
+  /// No description provided for @authCallbackNewPasswordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب كلمة المرور الجديدة مرتين'**
+  String get authCallbackNewPasswordHint;
+
+  /// No description provided for @authCallbackPasswordSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة المرور'**
+  String get authCallbackPasswordSaved;
+
+  /// No description provided for @authCallbackPasswordSavedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدر تدخل بكلمة المرور الجديدة'**
+  String get authCallbackPasswordSavedHint;
+
+  /// No description provided for @authCallbackFailed.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرابط مش صالح أو انتهت صلاحيته'**
+  String get authCallbackFailed;
+
+  /// No description provided for @authCallbackFailedHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب رابطًا جديدًا من شاشة الدخول'**
+  String get authCallbackFailedHint;
+
+  /// No description provided for @authCallbackBackToSignIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع للدخول'**
+  String get authCallbackBackToSignIn;
+
+  /// No description provided for @authCallbackGoHome.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا ندخل'**
+  String get authCallbackGoHome;
+
+  /// No description provided for @authPasswordConfirmLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد كلمة المرور'**
+  String get authPasswordConfirmLabel;
+
+  /// No description provided for @authPasswordSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كلمة المرور'**
+  String get authPasswordSave;
+
+  /// No description provided for @authPasswordMismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور مش متطابقتين'**
+  String get authPasswordMismatch;
 }
 
 class _AppLocalizationsDelegate

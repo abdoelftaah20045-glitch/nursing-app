@@ -72,5 +72,18 @@
 	<string>لاختيار صورة شخصية أو صورة مستند من معرض الصور.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>لمشاركة موقعك الحالي عند تفعيل التوفر لحساب مسافة تقريبية فقط.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>nursing</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>nursing</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

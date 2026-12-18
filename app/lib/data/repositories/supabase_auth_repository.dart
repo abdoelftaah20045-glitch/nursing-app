@@ -6,6 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 import '../models/account.dart';
 import 'auth_repository.dart';
 
+/// رابط العودة الموحّد من رسائل البريد (مُسجّل في AndroidManifest وInfo.plist).
+const String authCallbackUrl = 'nursing://auth-callback';
+
 /// تنفيذ المصادقة على Supabase Auth (بريد + كلمة مرور).
 /// رقم الهاتف لا يُستخدم لتسجيل الدخول؛ يُرسل كبيان في الملف الشخصي فقط.
 class SupabaseAuthRepository implements AuthRepository {
@@ -47,6 +50,7 @@ class SupabaseAuthRepository implements AuthRepository {
       final response = await _client.auth.signUp(
         email: email.trim(),
         password: password,
+        emailRedirectTo: authCallbackUrl,
         data: <String, dynamic>{
           'full_name': fullName.trim(),
           if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
@@ -75,7 +79,19 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> sendPasswordReset(String email) async {
     try {
-      await _client.auth.resetPasswordForEmail(email.trim());
+      await _client.auth.resetPasswordForEmail(
+        email.trim(),
+        redirectTo: authCallbackUrl,
+      );
+    } catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  @override
+  Future<void> updatePassword(String password) async {
+    try {
+      await _client.auth.updateUser(sb.UserAttributes(password: password));
     } catch (error) {
       throw _failure(error);
     }

@@ -1705,4 +1705,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get welcomePointTrackDesc => 'تعرف الممرض وصل إمتى وتتابع الزيارة';
+
+  @override
+  String get authCallbackWorking => 'بنجهّز حسابك';
+
+  @override
+  String get authCallbackWorkingHint => 'لحظة واحدة وبنأكّد الرابط';
+
+  @override
+  String get authCallbackConfirmed => 'تم تأكيد حسابك';
+
+  @override
+  String get authCallbackConfirmedHint => 'تقدر تدخل دلوقتي وتحجز أول زيارة';
+
+  @override
+  String get authCallbackNewPassword => 'كلمة مرور جديدة';
+
+  @override
+  String get authCallbackNewPasswordHint => 'اكتب كلمة المرور الجديدة مرتين';
+
+  @override
+  String get authCallbackPasswordSaved => 'تم تغيير كلمة المرور';
+
+  @override
+  String get authCallbackPasswordSavedHint => 'تقدر تدخل بكلمة المرور الجديدة';
+
+  @override
+  String get authCallbackFailed => 'الرابط مش صالح أو انتهت صلاحيته';
+
+  @override
+  String get authCallbackFailedHint => 'اطلب رابطًا جديدًا من شاشة الدخول';
+
+  @override
+  String get authCallbackBackToSignIn => 'رجوع للدخول';
+
+  @override
+  String get authCallbackGoHome => 'يلا ندخل';
+
+  @override
+  String get authPasswordConfirmLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get authPasswordSave => 'حفظ كلمة المرور';
+
+  @override
+  String get authPasswordMismatch => 'كلمتا المرور مش متطابقتين';
 }

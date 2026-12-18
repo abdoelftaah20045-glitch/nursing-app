@@ -57,4 +57,7 @@ abstract class AuthRepository {
   Future<void> signOut();
 
   Future<void> sendPasswordReset(String email);
+
+  /// يحدّث كلمة المرور بعد فتح رابط الاستعادة.
+  Future<void> updatePassword(String password);
 }

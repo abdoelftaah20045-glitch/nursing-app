@@ -125,6 +125,13 @@ jobs:
             # الفشل الحقيقي هو انهيار تطبيقنا، وده بنفحصه من pidof ومن الـlogcat.
             adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }} || echo "monkey exit: $?"
             sleep 5
+            echo "== رابط العودة nursing://auth-callback =="
+            adb shell am start -W -a android.intent.action.VIEW -d 'nursing://auth-callback#access_token=t&refresh_token=r&type=signup' com.nursingapp.nursing_app || true
+            sleep 5
+            adb shell dumpsys activity activities > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/activities.txt
+            grep -E "mResumedActivity|topResumedActivity" artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/activities.txt | head -3 || true
+            adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/03-auth-callback.png
+            adb shell dumpsys activity activities | grep -q "com.nursingapp.nursing_app" || { echo "رابط العودة لم يفتح التطبيق" >&2; exit 1; }
             adb logcat -d -v brief > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/logcat.txt
             # كل سطر يُنفَّذ في shell مستقل، فالفحص في سطر واحد.
             adb shell pidof com.nursingapp.nursing_app >/dev/null || { echo "التطبيق مات بعد جولة الأحداث" >&2; exit 1; }

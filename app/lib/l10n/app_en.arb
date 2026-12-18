@@ -550,5 +550,20 @@
   "welcomeHaveAccount": "I already have an account",
   "welcomePointVerifiedDesc": "Every nurse is verified before the first visit",
   "welcomePointFastDesc": "Pick the service and time, confirm in two steps",
-  "welcomePointTrackDesc": "See when the nurse arrives and follow the visit"
+  "welcomePointTrackDesc": "See when the nurse arrives and follow the visit",
+  "authCallbackWorking": "Finishing up",
+  "authCallbackWorkingHint": "One moment while we verify the link",
+  "authCallbackConfirmed": "Your account is confirmed",
+  "authCallbackConfirmedHint": "You can sign in now and book your first visit",
+  "authCallbackNewPassword": "New password",
+  "authCallbackNewPasswordHint": "Enter the new password twice",
+  "authCallbackPasswordSaved": "Password changed",
+  "authCallbackPasswordSavedHint": "You can sign in with the new password",
+  "authCallbackFailed": "This link is invalid or has expired",
+  "authCallbackFailedHint": "Request a new link from the sign-in screen",
+  "authCallbackBackToSignIn": "Back to sign in",
+  "authCallbackGoHome": "Continue",
+  "authPasswordConfirmLabel": "Confirm password",
+  "authPasswordSave": "Save password",
+  "authPasswordMismatch": "The passwords do not match"
 }

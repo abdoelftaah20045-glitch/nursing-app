@@ -25,6 +25,7 @@ abstract final class Routes {
   static const String nursePublicProfile = '/search/nurse';
   static const String nurseEarnings = '/nurse/earnings';
   static const String welcome = '/welcome';
+  static const String authCallback = '/auth-callback';
   static const String adminOverview = '/admin';
   static const String adminProviders = '/admin/providers';
   static const String adminInstitutions = '/admin/institutions';
@@ -61,6 +62,7 @@ abstract final class Routes {
     signIn,
     signUp,
     forgotPassword,
+    authCallback,
   ];
 
   static String homeFor(UserRole role) => switch (role) {

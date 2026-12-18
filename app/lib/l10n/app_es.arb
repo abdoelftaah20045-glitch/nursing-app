@@ -550,5 +550,20 @@
   "welcomeHaveAccount": "Ya tengo cuenta",
   "welcomePointVerifiedDesc": "Cada enfermera se verifica antes de la primera visita",
   "welcomePointFastDesc": "Elige el servicio y la hora y confirma en dos pasos",
-  "welcomePointTrackDesc": "Mira cuándo llega la enfermera y sigue la visita"
+  "welcomePointTrackDesc": "Mira cuándo llega la enfermera y sigue la visita",
+  "authCallbackWorking": "Terminando",
+  "authCallbackWorkingHint": "Un momento mientras verificamos el enlace",
+  "authCallbackConfirmed": "Tu cuenta está confirmada",
+  "authCallbackConfirmedHint": "Ya puedes entrar y reservar tu primera visita",
+  "authCallbackNewPassword": "Nueva contraseña",
+  "authCallbackNewPasswordHint": "Escribe la nueva contraseña dos veces",
+  "authCallbackPasswordSaved": "Contraseña cambiada",
+  "authCallbackPasswordSavedHint": "Puedes entrar con la nueva contraseña",
+  "authCallbackFailed": "Este enlace no es válido o caducó",
+  "authCallbackFailedHint": "Pide un enlace nuevo desde la pantalla de acceso",
+  "authCallbackBackToSignIn": "Volver al acceso",
+  "authCallbackGoHome": "Continuar",
+  "authPasswordConfirmLabel": "Confirmar contraseña",
+  "authPasswordSave": "Guardar contraseña",
+  "authPasswordMismatch": "Las contraseñas no coinciden"
 }

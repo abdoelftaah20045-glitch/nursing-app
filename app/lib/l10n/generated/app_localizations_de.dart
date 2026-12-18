@@ -1729,4 +1729,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get welcomePointTrackDesc => 'Sehen Sie, wann die Pflegekraft kommt';
+
+  @override
+  String get authCallbackWorking => 'Wird abgeschlossen';
+
+  @override
+  String get authCallbackWorkingHint => 'Einen Moment, wir prüfen den Link';
+
+  @override
+  String get authCallbackConfirmed => 'Konto bestätigt';
+
+  @override
+  String get authCallbackConfirmedHint => 'Sie können sich jetzt anmelden';
+
+  @override
+  String get authCallbackNewPassword => 'Neues Passwort';
+
+  @override
+  String get authCallbackNewPasswordHint => 'Neues Passwort zweimal eingeben';
+
+  @override
+  String get authCallbackPasswordSaved => 'Passwort geändert';
+
+  @override
+  String get authCallbackPasswordSavedHint =>
+      'Sie können sich mit dem neuen Passwort anmelden';
+
+  @override
+  String get authCallbackFailed => 'Dieser Link ist ungültig oder abgelaufen';
+
+  @override
+  String get authCallbackFailedHint => 'Fordern Sie einen neuen Link an';
+
+  @override
+  String get authCallbackBackToSignIn => 'Zurück zur Anmeldung';
+
+  @override
+  String get authCallbackGoHome => 'Weiter';
+
+  @override
+  String get authPasswordConfirmLabel => 'Passwort bestätigen';
+
+  @override
+  String get authPasswordSave => 'Passwort speichern';
+
+  @override
+  String get authPasswordMismatch => 'Die Passwörter stimmen nicht überein';
 }

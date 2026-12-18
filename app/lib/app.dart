@@ -1,18 +1,50 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/localization/locale_controller.dart';
 import 'core/providers.dart';
 import 'core/router/app_router.dart';
+import 'core/router/routes.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
+import 'features/auth/auth_callback_page.dart';
 import 'l10n/generated/app_localizations.dart';
 
-class NursingApp extends ConsumerWidget {
+class NursingApp extends ConsumerStatefulWidget {
   const NursingApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<NursingApp> createState() => _NursingAppState();
+}
+
+class _NursingAppState extends ConsumerState<NursingApp> {
+  StreamSubscription<Uri>? _links;
+
+  @override
+  void initState() {
+    super.initState();
+    // روابط العودة من البريد (تأكيد الحساب / إعادة تعيين كلمة المرور).
+    // Supabase يعالج التوكن بنفسه، وهنا نوجّه المستخدم لشاشة النتيجة.
+    _links = AppLinks().uriLinkStream.listen(_handleLink);
+  }
+
+  void _handleLink(Uri uri) {
+    if (!isAuthCallbackLink(uri)) return;
+    if (!mounted) return;
+    ref.read(routerProvider).go('${Routes.authCallback}?${uri.fragment}');
+  }
+
+  @override
+  void dispose() {
+    _links?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final environment = ref.watch(appEnvironmentProvider);
     final demoMode = ref.watch(demoModeProvider);
     if (!environment.isValid && !demoMode) {

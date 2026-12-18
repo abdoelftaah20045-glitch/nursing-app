@@ -550,5 +550,20 @@
   "welcomeHaveAccount": "Ich habe schon ein Konto",
   "welcomePointVerifiedDesc": "Jede Pflegekraft wird vor dem ersten Besuch geprüft",
   "welcomePointFastDesc": "Leistung und Zeit wählen, in zwei Schritten bestätigen",
-  "welcomePointTrackDesc": "Sehen Sie, wann die Pflegekraft kommt"
+  "welcomePointTrackDesc": "Sehen Sie, wann die Pflegekraft kommt",
+  "authCallbackWorking": "Wird abgeschlossen",
+  "authCallbackWorkingHint": "Einen Moment, wir prüfen den Link",
+  "authCallbackConfirmed": "Konto bestätigt",
+  "authCallbackConfirmedHint": "Sie können sich jetzt anmelden",
+  "authCallbackNewPassword": "Neues Passwort",
+  "authCallbackNewPasswordHint": "Neues Passwort zweimal eingeben",
+  "authCallbackPasswordSaved": "Passwort geändert",
+  "authCallbackPasswordSavedHint": "Sie können sich mit dem neuen Passwort anmelden",
+  "authCallbackFailed": "Dieser Link ist ungültig oder abgelaufen",
+  "authCallbackFailedHint": "Fordern Sie einen neuen Link an",
+  "authCallbackBackToSignIn": "Zurück zur Anmeldung",
+  "authCallbackGoHome": "Weiter",
+  "authPasswordConfirmLabel": "Passwort bestätigen",
+  "authPasswordSave": "Passwort speichern",
+  "authPasswordMismatch": "Die Passwörter stimmen nicht überein"
 }

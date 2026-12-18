@@ -1730,4 +1730,54 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get welcomePointTrackDesc =>
       'Mira cuándo llega la enfermera y sigue la visita';
+
+  @override
+  String get authCallbackWorking => 'Terminando';
+
+  @override
+  String get authCallbackWorkingHint =>
+      'Un momento mientras verificamos el enlace';
+
+  @override
+  String get authCallbackConfirmed => 'Tu cuenta está confirmada';
+
+  @override
+  String get authCallbackConfirmedHint =>
+      'Ya puedes entrar y reservar tu primera visita';
+
+  @override
+  String get authCallbackNewPassword => 'Nueva contraseña';
+
+  @override
+  String get authCallbackNewPasswordHint =>
+      'Escribe la nueva contraseña dos veces';
+
+  @override
+  String get authCallbackPasswordSaved => 'Contraseña cambiada';
+
+  @override
+  String get authCallbackPasswordSavedHint =>
+      'Puedes entrar con la nueva contraseña';
+
+  @override
+  String get authCallbackFailed => 'Este enlace no es válido o caducó';
+
+  @override
+  String get authCallbackFailedHint =>
+      'Pide un enlace nuevo desde la pantalla de acceso';
+
+  @override
+  String get authCallbackBackToSignIn => 'Volver al acceso';
+
+  @override
+  String get authCallbackGoHome => 'Continuar';
+
+  @override
+  String get authPasswordConfirmLabel => 'Confirmar contraseña';
+
+  @override
+  String get authPasswordSave => 'Guardar contraseña';
+
+  @override
+  String get authPasswordMismatch => 'Las contraseñas no coinciden';
 }

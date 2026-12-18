@@ -19,6 +19,10 @@ String authFailureText(AppLocalizations l10n, AuthFailureKind kind) =>
       AuthFailureKind.unknown => l10n.errorUnexpected,
     };
 
+/// يستخرج نوع الفشل من أي استثناء مصادقة، وغير المصادقة يُعتبر غير معروف.
+AuthFailureKind authFailureKindOf(Object error) =>
+    error is AuthFailure ? error.kind : AuthFailureKind.unknown;
+
 String profileFailureText(AppLocalizations l10n, ProfileFailureKind kind) =>
     switch (kind) {
       ProfileFailureKind.network => l10n.errorNetwork,
