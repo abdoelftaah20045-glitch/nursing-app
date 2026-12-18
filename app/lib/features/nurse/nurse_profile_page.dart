@@ -399,7 +399,6 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                             ref.watch(sessionProvider).value?.displayName ?? '',
                         verified: verified,
                         yearsExperience: bundle.profile?.yearsExperience ?? 0,
-                        servicesCount: bundle.credentials.length,
                         credentialsCount: bundle.credentials.length,
                         onChangeAvatar: () => _pickAvatar(bundle.providerId!),
                         changeAvatarTooltip: l10n.nurseAvatarChange,
@@ -570,7 +569,6 @@ class _NurseHeader extends StatelessWidget {
     required this.name,
     required this.verified,
     required this.yearsExperience,
-    required this.servicesCount,
     required this.credentialsCount,
     required this.onChangeAvatar,
     required this.changeAvatarTooltip,
@@ -580,7 +578,6 @@ class _NurseHeader extends StatelessWidget {
   final String name;
   final bool verified;
   final int yearsExperience;
-  final int servicesCount;
   final int credentialsCount;
   final VoidCallback onChangeAvatar;
   final String changeAvatarTooltip;
@@ -660,10 +657,6 @@ class _NurseHeader extends StatelessWidget {
                     _Stat(
                       value: '$yearsExperience',
                       label: l10n.nurseStatYears,
-                    ),
-                    _Stat(
-                      value: '$servicesCount',
-                      label: l10n.nurseStatServices,
                     ),
                     _Stat(
                       value: '$credentialsCount',

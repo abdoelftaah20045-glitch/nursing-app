@@ -12,6 +12,8 @@ import 'package:nursing_app/data/models/user_role.dart';
 import 'fakes/fake_auth_repository.dart';
 import 'fakes/fake_bookings_repository.dart';
 import 'fakes/fake_matching_repository.dart';
+import 'fakes/fake_nurse_repository.dart';
+import 'package:nursing_app/data/models/nurse_profile.dart';
 import 'fakes/fake_catalog_repository.dart';
 import 'fakes/fake_directory_repository.dart';
 import 'fakes/fake_patient_repository.dart';
@@ -204,6 +206,47 @@ void main() {
       );
       await tester.tap(find.text('ابحث عن ممرض').first);
       await shoot(tester, '${mode}_search');
+    });
+
+    testWidgets('لقطة الملف المهني للممرض — $mode', (tester) async {
+      final auth = FakeAuthRepository(initialSession: session);
+      addTearDown(auth.dispose);
+      await pumpApp(
+        tester,
+        auth: auth,
+        profiles: FakeProfileRepository(
+          profiles: {userId: profile()},
+          roles: {
+            userId: const [UserRole.nurse],
+          },
+        ),
+        nurse: FakeNurseRepository(
+          providerId: 'provider-1',
+          profile: const NurseProfile(
+            providerId: 'provider-1',
+            yearsExperience: 8,
+            about: 'تمريض منزلي ورعاية كبار السن.',
+            verificationStatus: 'verified',
+          ),
+          credentials: const [
+            NurseCredential(
+              id: 'c1',
+              kind: 'nursing_license',
+              title: 'ترخيص تمريض',
+              verificationStatus: 'approved',
+            ),
+            NurseCredential(
+              id: 'c2',
+              kind: 'first_aid',
+              title: 'إسعافات أولية',
+              verificationStatus: 'approved',
+            ),
+          ],
+        ),
+        preferences: {'app_theme_mode': mode},
+      );
+      await tester.tap(find.text('ملفي المهني').first);
+      await shoot(tester, '${mode}_nurse_profile');
     });
 
     testWidgets('لقطة الحساب — $mode', (tester) async {
