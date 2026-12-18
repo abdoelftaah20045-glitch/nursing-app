@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../bookings/bookings_page.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
+import '../shell/home_bottom_bar.dart';
 
 /// البحث والمطابقة: تصفية بالسعر والتقييم، وترتيب، وأسباب مطابقة واضحة.
 class SearchPage extends ConsumerStatefulWidget {
@@ -62,6 +63,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
 
     return AppScaffold(
       title: l10n.searchTitle,
+      bottomBar: HomeBottomBar(
+        index: 2,
+        homeRoute: homeRouteForRole(
+          ref.read(sessionProvider).value?.primaryRole,
+        ),
+      ),
       actions: [
         IconButton(
           tooltip: l10n.commonBack,

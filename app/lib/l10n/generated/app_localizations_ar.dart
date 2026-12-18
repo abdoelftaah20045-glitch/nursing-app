@@ -1062,6 +1062,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get bookingCreated => 'تم إرسال طلب الحجز، وفي انتظار قبول الممرض';
 
   @override
+  String get bookingDetailsTitle => 'تفاصيل الحجز';
+
+  @override
+  String get bookingNumberLabel => 'رقم الحجز';
+
+  @override
+  String get bookingProviderLabel => 'مقدّم الخدمة';
+
+  @override
+  String get bookingPriceLabel => 'السعر';
+
+  @override
+  String get bookingNursePhone => 'رقم الممرض';
+
+  @override
+  String get bookingNursePhoneLocked => 'يظهر بعد قبول الحجز';
+
+  @override
+  String get bookingNursePhoneHint =>
+      'الرقم متاح لصاحب الحجز بعد القبول وأثناء الزيارة فقط.';
+
+  @override
   String get reasonRated => 'له تقييمات';
 
   @override

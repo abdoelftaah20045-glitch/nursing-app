@@ -1072,6 +1072,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Booking request sent, waiting for the nurse to accept';
 
   @override
+  String get bookingDetailsTitle => 'Booking details';
+
+  @override
+  String get bookingNumberLabel => 'Booking number';
+
+  @override
+  String get bookingProviderLabel => 'Provider';
+
+  @override
+  String get bookingPriceLabel => 'Price';
+
+  @override
+  String get bookingNursePhone => 'Nurse phone';
+
+  @override
+  String get bookingNursePhoneLocked => 'Shown after the booking is accepted';
+
+  @override
+  String get bookingNursePhoneHint =>
+      'The number is available to the patient only after acceptance and during the visit.';
+
+  @override
   String get reasonRated => 'Has reviews';
 
   @override

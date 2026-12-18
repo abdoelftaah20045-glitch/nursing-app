@@ -1083,6 +1083,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Buchungsanfrage gesendet, wartet auf Bestätigung';
 
   @override
+  String get bookingDetailsTitle => 'Buchungsdetails';
+
+  @override
+  String get bookingNumberLabel => 'Buchungsnummer';
+
+  @override
+  String get bookingProviderLabel => 'Anbieter';
+
+  @override
+  String get bookingPriceLabel => 'Preis';
+
+  @override
+  String get bookingNursePhone => 'Telefon der Pflegekraft';
+
+  @override
+  String get bookingNursePhoneLocked =>
+      'Sichtbar, sobald die Buchung angenommen ist';
+
+  @override
+  String get bookingNursePhoneHint =>
+      'Die Nummer sieht der Patient nur nach Annahme und während des Besuchs.';
+
+  @override
   String get reasonRated => 'Hat Bewertungen';
 
   @override

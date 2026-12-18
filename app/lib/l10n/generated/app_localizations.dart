@@ -2129,6 +2129,48 @@ abstract class AppLocalizations {
   /// **'تم إرسال طلب الحجز، وفي انتظار قبول الممرض'**
   String get bookingCreated;
 
+  /// No description provided for @bookingDetailsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الحجز'**
+  String get bookingDetailsTitle;
+
+  /// No description provided for @bookingNumberLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الحجز'**
+  String get bookingNumberLabel;
+
+  /// No description provided for @bookingProviderLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدّم الخدمة'**
+  String get bookingProviderLabel;
+
+  /// No description provided for @bookingPriceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعر'**
+  String get bookingPriceLabel;
+
+  /// No description provided for @bookingNursePhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الممرض'**
+  String get bookingNursePhone;
+
+  /// No description provided for @bookingNursePhoneLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر بعد قبول الحجز'**
+  String get bookingNursePhoneLocked;
+
+  /// No description provided for @bookingNursePhoneHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم متاح لصاحب الحجز بعد القبول وأثناء الزيارة فقط.'**
+  String get bookingNursePhoneHint;
+
   /// No description provided for @reasonRated.
   ///
   /// In ar, this message translates to:

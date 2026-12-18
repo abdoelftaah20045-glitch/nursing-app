@@ -1083,6 +1083,29 @@ class AppLocalizationsEs extends AppLocalizations {
       'Solicitud enviada, esperando confirmación del enfermero';
 
   @override
+  String get bookingDetailsTitle => 'Detalles de la reserva';
+
+  @override
+  String get bookingNumberLabel => 'Número de reserva';
+
+  @override
+  String get bookingProviderLabel => 'Proveedor';
+
+  @override
+  String get bookingPriceLabel => 'Precio';
+
+  @override
+  String get bookingNursePhone => 'Teléfono del enfermero';
+
+  @override
+  String get bookingNursePhoneLocked =>
+      'Se muestra cuando se acepta la reserva';
+
+  @override
+  String get bookingNursePhoneHint =>
+      'El número solo está disponible para el paciente tras la aceptación y durante la visita.';
+
+  @override
   String get reasonRated => 'Tiene reseñas';
 
   @override

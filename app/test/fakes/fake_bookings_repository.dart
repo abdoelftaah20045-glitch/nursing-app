@@ -1,4 +1,5 @@
 import 'package:nursing_app/data/models/booking_summary.dart';
+import 'package:nursing_app/data/models/provider_contact.dart';
 import 'package:nursing_app/data/repositories/bookings_repository.dart';
 
 class FakeBookingsRepository implements BookingsRepository {
@@ -8,6 +9,7 @@ class FakeBookingsRepository implements BookingsRepository {
   final List<BookingSummary> bookings;
   final List<(String, String)> statusUpdates = <(String, String)>[];
   final List<Map<String, Object?>> created = <Map<String, Object?>>[];
+  ProviderContact? contact;
   bool fail = false;
 
   @override
@@ -47,5 +49,11 @@ class FakeBookingsRepository implements BookingsRepository {
       'booking_type': bookingType,
     });
     return 'booking-new-${created.length}';
+  }
+
+  @override
+  Future<ProviderContact?> fetchProviderContact(String bookingId) async {
+    if (fail) throw const BookingsFailure();
+    return contact;
   }
 }

@@ -153,7 +153,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                       child: Text(l10n.authForgotPasswordLink),
                     ),
                     const Divider(height: 32),
-                    OutlinedButton(
+                    TextButton(
                       onPressed: _busy ? null : () => context.go(Routes.signUp),
                       child: Text(l10n.authSignUpLink),
                     ),

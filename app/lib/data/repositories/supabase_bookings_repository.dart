@@ -1,6 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
 import '../models/booking_summary.dart';
+import '../models/provider_contact.dart';
 import 'bookings_repository.dart';
 
 class SupabaseBookingsRepository implements BookingsRepository {
@@ -86,6 +87,23 @@ class SupabaseBookingsRepository implements BookingsRepository {
           .select('id')
           .single();
       return row['id'] as String;
+    } catch (error) {
+      throw BookingsFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<ProviderContact?> fetchProviderContact(String bookingId) async {
+    try {
+      final rows = await _client.rpc(
+        'booking_provider_contact',
+        params: {'p_booking': bookingId},
+      );
+      final list = (rows as List);
+      if (list.isEmpty) return null;
+      return ProviderContact.fromMap(
+        Map<String, dynamic>.from(list.first as Map),
+      );
     } catch (error) {
       throw BookingsFailure(detail: error.toString());
     }

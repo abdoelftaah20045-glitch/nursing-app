@@ -12,6 +12,7 @@ abstract final class Routes {
   static const String notifications = '/notifications';
   static const String support = '/support';
   static const String bookings = '/bookings';
+  static const String bookingDetails = '/bookings/details';
   static const String patientProfile = '/patient/profile';
   static const String addresses = '/patient/addresses';
   static const String nurseProfile = '/nurse/profile';

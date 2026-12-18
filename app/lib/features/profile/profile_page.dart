@@ -9,7 +9,9 @@ import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/widgets/state_views.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/models/account.dart';
+import '../../data/models/user_role.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -17,6 +19,7 @@ import '../auth/auth_messages.dart';
 import '../auth/validators.dart';
 import '../session/session_controller.dart';
 import '../shell/app_scaffold.dart';
+import '../shell/home_bottom_bar.dart';
 
 class ProfilePage extends ConsumerStatefulWidget {
   const ProfilePage({super.key});
@@ -110,6 +113,12 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
 
     return AppScaffold(
       title: l10n.profileTitle,
+      bottomBar: HomeBottomBar(
+        index: 3,
+        homeRoute: homeRouteForRole(
+          ref.read(sessionProvider).value?.primaryRole,
+        ),
+      ),
       actions: [
         IconButton(
           tooltip: l10n.commonBack,
@@ -136,8 +145,14 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           final themeMode = ref.watch(themeControllerProvider);
 
           return ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
+              _ProfileHeader(
+                name: account.profile?.fullName ?? '',
+                role: role,
+                email: account.session?.email,
+              ),
+              const SizedBox(height: 20),
               Form(
                 key: _formKey,
                 child: Column(
@@ -244,6 +259,81 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           );
         },
       ),
+    );
+  }
+}
+
+/// رأس صفحة الحساب: غلاف أزرق + أفاتار بالحرف + الاسم والدور.
+class _ProfileHeader extends StatelessWidget {
+  const _ProfileHeader({required this.name, required this.role, this.email});
+
+  final String name;
+  final UserRole? role;
+  final String? email;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final initial = name.trim().isEmpty ? '•' : name.trim().characters.first;
+
+    return Column(
+      children: [
+        Container(
+          height: 96,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: [theme.colorScheme.primary, AppColors.brandDark],
+            ),
+          ),
+        ),
+        Transform.translate(
+          offset: const Offset(0, -34),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(
+                  color: theme.scaffoldBackgroundColor,
+                  shape: BoxShape.circle,
+                ),
+                child: CircleAvatar(
+                  radius: 38,
+                  backgroundColor: theme.colorScheme.primaryContainer,
+                  child: Text(
+                    initial,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      color: theme.colorScheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(name, style: theme.textTheme.titleLarge),
+              if (role != null)
+                Text(
+                  roleText(l10n, role!),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              if (email != null && email!.isNotEmpty) ...[
+                const SizedBox(height: 2),
+                Text(
+                  email!,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

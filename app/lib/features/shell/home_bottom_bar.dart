@@ -2,7 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
+import '../../data/models/user_role.dart';
 import '../../l10n/generated/app_localizations.dart';
+
+/// مسار الرئيسية حسب دور الحساب — يستخدمه الشريط السفلي في كل الشاشات.
+String homeRouteForRole(UserRole? role) => switch (role) {
+  UserRole.patient => Routes.patientHome,
+  UserRole.nurse => Routes.nurseHome,
+  UserRole.agencyStaff => Routes.agencyHome,
+  UserRole.hospitalStaff => Routes.hospitalHome,
+  UserRole.superAdmin => Routes.adminHome,
+  null => Routes.patientHome,
+};
 
 /// شريط التنقل السفلي الموحّد: أربع تابات بأيقونة ونص.
 class HomeBottomBar extends StatelessWidget {
