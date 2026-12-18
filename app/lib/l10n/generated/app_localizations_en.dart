@@ -1670,4 +1670,37 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorEmailInvalid => 'That email address is not valid';
+
+  @override
+  String get errorPhoneInvalid =>
+      'That phone number is not valid. Use international format, e.g. +201012345678';
+
+  @override
+  String get errorSignupDisabled =>
+      'Sign-up is currently disabled on the server. Try later or contact support';
+
+  @override
+  String get errorServer =>
+      'The server rejected the request. Try again, and tell us if it repeats';
+
+  @override
+  String get welcomeTagline => 'Trusted nursing care at home';
+
+  @override
+  String get welcomePointVerified => 'A verified nurse at your home';
+
+  @override
+  String get welcomePointFast => 'Book in a minute';
+
+  @override
+  String get welcomePointTrack => 'Track the visit as it happens';
+
+  @override
+  String get welcomeStart => 'Let\'s start';
+
+  @override
+  String get welcomeHaveAccount => 'I already have an account';
 }

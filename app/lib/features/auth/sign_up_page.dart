@@ -8,6 +8,7 @@ import '../../data/models/user_role.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'auth_messages.dart';
+import 'phone_input.dart';
 import 'validators.dart';
 
 class SignUpPage extends ConsumerStatefulWidget {
@@ -54,7 +55,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
             email: _email.text,
             password: _password.text,
             fullName: _name.text,
-            phone: _phone.text,
+            phone: normalizePhone(_phone.text),
             requestedRole: _accountType.dbValue,
           );
       if (mounted && outcome.needsEmailConfirmation) {
@@ -148,6 +149,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                       keyboardType: TextInputType.emailAddress,
                       autofillHints: const [AutofillHints.email],
                       textInputAction: TextInputAction.next,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.left,
                       decoration: InputDecoration(
                         labelText: l10n.authEmailLabel,
                       ),
@@ -159,6 +162,9 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                       controller: _phone,
                       keyboardType: TextInputType.phone,
                       textInputAction: TextInputAction.next,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.left,
+                      inputFormatters: const [PhoneInputFormatter()],
                       decoration: InputDecoration(
                         labelText: l10n.authPhoneLabel,
                         hintText: l10n.authPhoneHint,
@@ -172,6 +178,8 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
                     TextFormField(
                       controller: _password,
                       obscureText: true,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.left,
                       autofillHints: const [AutofillHints.newPassword],
                       decoration: InputDecoration(
                         labelText: l10n.authPasswordLabel,

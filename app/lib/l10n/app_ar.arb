@@ -544,5 +544,15 @@
         "type": "int"
       }
     }
-  }
+  },
+  "errorEmailInvalid": "البريد الإلكتروني غير صالح",
+  "errorPhoneInvalid": "رقم التليفون غير صالح. اكتبه بالصيغة الدولية مثل ‎+201012345678",
+  "errorSignupDisabled": "التسجيل متوقف حاليًا على الخادم. جرّب لاحقًا أو تواصل مع الدعم",
+  "errorServer": "الخادم رفض الطلب. جرّب تاني، ولو تكرر ابعتلنا التفاصيل",
+  "welcomeTagline": "رعاية تمريض موثوقة في بيتك",
+  "welcomePointVerified": "ممرض موثّق في بيتك",
+  "welcomePointFast": "احجز في دقيقة",
+  "welcomePointTrack": "تابع الزيارة لحظة بلحظة",
+  "welcomeStart": "يلا نبدأ",
+  "welcomeHaveAccount": "عندي حساب — دخول"
 }

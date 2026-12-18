@@ -1686,4 +1686,36 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorEmailInvalid => 'Cette adresse e-mail n\'est pas valide';
+
+  @override
+  String get errorPhoneInvalid =>
+      'Ce numéro n\'est pas valide. Utilisez le format international, p. ex. +201012345678';
+
+  @override
+  String get errorSignupDisabled =>
+      'L\'inscription est désactivée sur le serveur';
+
+  @override
+  String get errorServer => 'Le serveur a refusé la demande';
+
+  @override
+  String get welcomeTagline => 'Des soins infirmiers de confiance à domicile';
+
+  @override
+  String get welcomePointVerified => 'Une infirmière vérifiée chez vous';
+
+  @override
+  String get welcomePointFast => 'Réservez en une minute';
+
+  @override
+  String get welcomePointTrack => 'Suivez la visite en temps réel';
+
+  @override
+  String get welcomeStart => 'Commençons';
+
+  @override
+  String get welcomeHaveAccount => 'J\'ai déjà un compte';
 }

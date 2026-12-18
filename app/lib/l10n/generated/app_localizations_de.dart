@@ -1686,4 +1686,36 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorEmailInvalid => 'Diese E-Mail-Adresse ist ungültig';
+
+  @override
+  String get errorPhoneInvalid =>
+      'Diese Telefonnummer ist ungültig. Bitte im internationalen Format, z. B. +201012345678';
+
+  @override
+  String get errorSignupDisabled =>
+      'Die Registrierung ist derzeit serverseitig deaktiviert';
+
+  @override
+  String get errorServer => 'Der Server hat die Anfrage abgelehnt';
+
+  @override
+  String get welcomeTagline => 'Vertrauensvolle Pflege zu Hause';
+
+  @override
+  String get welcomePointVerified => 'Eine geprüfte Pflegekraft bei Ihnen';
+
+  @override
+  String get welcomePointFast => 'In einer Minute buchen';
+
+  @override
+  String get welcomePointTrack => 'Verfolgen Sie den Besuch';
+
+  @override
+  String get welcomeStart => 'Loslegen';
+
+  @override
+  String get welcomeHaveAccount => 'Ich habe schon ein Konto';
 }

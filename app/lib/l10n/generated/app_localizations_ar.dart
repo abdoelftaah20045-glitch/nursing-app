@@ -1663,4 +1663,37 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorEmailInvalid => 'البريد الإلكتروني غير صالح';
+
+  @override
+  String get errorPhoneInvalid =>
+      'رقم التليفون غير صالح. اكتبه بالصيغة الدولية مثل ‎+201012345678';
+
+  @override
+  String get errorSignupDisabled =>
+      'التسجيل متوقف حاليًا على الخادم. جرّب لاحقًا أو تواصل مع الدعم';
+
+  @override
+  String get errorServer =>
+      'الخادم رفض الطلب. جرّب تاني، ولو تكرر ابعتلنا التفاصيل';
+
+  @override
+  String get welcomeTagline => 'رعاية تمريض موثوقة في بيتك';
+
+  @override
+  String get welcomePointVerified => 'ممرض موثّق في بيتك';
+
+  @override
+  String get welcomePointFast => 'احجز في دقيقة';
+
+  @override
+  String get welcomePointTrack => 'تابع الزيارة لحظة بلحظة';
+
+  @override
+  String get welcomeStart => 'يلا نبدأ';
+
+  @override
+  String get welcomeHaveAccount => 'عندي حساب — دخول';
 }

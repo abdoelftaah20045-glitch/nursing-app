@@ -59,7 +59,11 @@ Future<void> pumpApp(
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
 }) async {
-  SharedPreferences.setMockInitialValues(preferences);
+  // شاشة الترحيب تُعدّ مشاهدة في الاختبارات إلا لو الاختبار قال غير ذلك.
+  SharedPreferences.setMockInitialValues({
+    'welcome_seen': true,
+    ...preferences,
+  });
 
   // مقاس هاتف حقيقي بدل 800x600 الافتراضي، فتُبنى الشاشات الطويلة كاملة.
   tester.view.physicalSize = const Size(1080, 2400);

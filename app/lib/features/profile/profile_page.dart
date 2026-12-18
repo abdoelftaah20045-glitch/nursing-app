@@ -60,7 +60,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
           .updateProfile(
             userId: account.session!.userId,
             fullName: _name.text,
-            phone: _phone.text,
+            phone: normalizePhone(_phone.text),
           );
       ref.read(sessionProvider.notifier).refresh();
       if (mounted) {

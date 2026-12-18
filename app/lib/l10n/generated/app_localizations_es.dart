@@ -1686,4 +1686,36 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorEmailInvalid => 'Ese correo no es válido';
+
+  @override
+  String get errorPhoneInvalid =>
+      'Ese número no es válido. Usa el formato internacional, p. ej. +201012345678';
+
+  @override
+  String get errorSignupDisabled =>
+      'El registro está desactivado en el servidor';
+
+  @override
+  String get errorServer => 'El servidor rechazó la solicitud';
+
+  @override
+  String get welcomeTagline => 'Cuidado de enfermería de confianza en casa';
+
+  @override
+  String get welcomePointVerified => 'Una enfermera verificada en tu casa';
+
+  @override
+  String get welcomePointFast => 'Reserva en un minuto';
+
+  @override
+  String get welcomePointTrack => 'Sigue la visita en tiempo real';
+
+  @override
+  String get welcomeStart => 'Empecemos';
+
+  @override
+  String get welcomeHaveAccount => 'Ya tengo cuenta';
 }

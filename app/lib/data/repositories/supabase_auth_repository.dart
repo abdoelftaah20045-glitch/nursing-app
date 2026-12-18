@@ -96,6 +96,11 @@ class SupabaseAuthRepository implements AuthRepository {
         'email_not_confirmed' => AuthFailureKind.emailNotConfirmed,
         'user_already_exists' || 'email_exists' => AuthFailureKind.emailInUse,
         'weak_password' => AuthFailureKind.weakPassword,
+        'email_address_invalid' ||
+        'validation_failed' => AuthFailureKind.emailInvalid,
+        'phone_exists' || 'invalid_phone' => AuthFailureKind.invalidPhone,
+        'signup_disabled' ||
+        'email_provider_disabled' => AuthFailureKind.signupDisabled,
         'over_email_send_rate_limit' ||
         'over_request_rate_limit' => AuthFailureKind.rateLimited,
         _ when message.contains('rate limit') => AuthFailureKind.rateLimited,
@@ -106,6 +111,14 @@ class SupabaseAuthRepository implements AuthRepository {
         _ => AuthFailureKind.unknown,
       };
       return AuthFailure(kind, detail: '${error.code ?? ''} ${error.message}');
+    }
+    if (error is sb.PostgrestException) {
+      final kind = switch (error.code) {
+        '23505' => AuthFailureKind.emailInUse,
+        '23514' => AuthFailureKind.invalidPhone,
+        _ => AuthFailureKind.serverError,
+      };
+      return AuthFailure(kind, detail: '${error.code} ${error.message}');
     }
     if (error is sb.AuthRetryableFetchException || error is SocketException) {
       return AuthFailure(AuthFailureKind.network, detail: error.toString());

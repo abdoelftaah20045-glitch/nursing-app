@@ -537,5 +537,15 @@
   "adminPaymentsTitle": "Pagos y comisión",
   "adminDailyRevenue": "Ingresos, últimos 30 días",
   "adminDailyRevenueEmpty": "No hay reservas en los últimos 30 días",
-  "adminBookingsCount": "{count, plural, =1{1 reserva} other{{count} reservas}}"
+  "adminBookingsCount": "{count, plural, =1{1 reserva} other{{count} reservas}}",
+  "errorEmailInvalid": "Ese correo no es válido",
+  "errorPhoneInvalid": "Ese número no es válido. Usa el formato internacional, p. ej. +201012345678",
+  "errorSignupDisabled": "El registro está desactivado en el servidor",
+  "errorServer": "El servidor rechazó la solicitud",
+  "welcomeTagline": "Cuidado de enfermería de confianza en casa",
+  "welcomePointVerified": "Una enfermera verificada en tu casa",
+  "welcomePointFast": "Reserva en un minuto",
+  "welcomePointTrack": "Sigue la visita en tiempo real",
+  "welcomeStart": "Empecemos",
+  "welcomeHaveAccount": "Ya tengo cuenta"
 }

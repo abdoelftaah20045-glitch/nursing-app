@@ -15,8 +15,8 @@ void main() {
     });
 
     test('أي قيمة أخرى تعني حسب النظام', () {
-      expect(parseThemeMode(null), ThemeMode.system);
-      expect(parseThemeMode('neon'), ThemeMode.system);
+      expect(parseThemeMode(null), ThemeMode.light);
+      expect(parseThemeMode('neon'), ThemeMode.light);
     });
   });
 

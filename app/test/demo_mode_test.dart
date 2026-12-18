@@ -73,7 +73,10 @@ void main() {
   });
 
   testWidgets('التطبيق يقلع بلا خادم ويوصل لشاشة دخول شغالة', (tester) async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
+    // شاشة الترحيب مغطاة في welcome_test؛ هنا نختبر الإقلاع للدخول.
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'welcome_seen': true,
+    });
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);

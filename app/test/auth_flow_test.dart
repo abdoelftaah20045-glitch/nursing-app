@@ -64,7 +64,7 @@ void main() {
     expect(find.text('تأكيد البريد الإلكتروني'), findsOneWidget);
   });
 
-  testWidgets('رقم هاتف محلي يُرفض برسالة واضحة', (tester) async {
+  testWidgets('رقم محلي يُحوّل تلقائيًا إلى +20 قبل الإرسال', (tester) async {
     final auth = FakeAuthRepository();
     addTearDown(auth.dispose);
 
@@ -84,10 +84,32 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'إنشاء الحساب'));
     await tester.pumpAndSettle();
 
-    expect(auth.lastSignUp, isNull);
-    expect(
-      find.text('أدخل رقمًا دوليًا يبدأ بـ + ثم رمز الدولة'),
-      findsOneWidget,
+    expect(auth.lastSignUp?['phone'], '+201012345678');
+  });
+
+  testWidgets('علامة + مقبولة في خانة التليفون', (tester) async {
+    final auth = FakeAuthRepository();
+    addTearDown(auth.dispose);
+
+    await pumpApp(tester, auth: auth, profiles: FakeProfileRepository());
+
+    await tester.tap(find.text('إنشاء حساب جديد'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'مريم أحمد');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'nurse@example.com',
     );
+    await tester.enterText(
+      find.byType(TextFormField).at(2),
+      '+20 101 234 5678',
+    );
+    await tester.enterText(find.byType(TextFormField).at(3), 'password123');
+
+    await tester.tap(find.widgetWithText(FilledButton, 'إنشاء الحساب'));
+    await tester.pumpAndSettle();
+
+    expect(auth.lastSignUp?['phone'], '+201012345678');
   });
 }

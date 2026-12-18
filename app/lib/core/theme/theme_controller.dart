@@ -5,11 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers.dart';
 
-/// يقرأ قيمة المظهر المحفوظة. أي قيمة غير معروفة تعني "حسب النظام".
+/// يقرأ قيمة المظهر المحفوظة. الافتراضي للمستخدم الجديد **نهاري**،
+/// و"حسب النظام" اختيار صريح فقط. أي قيمة غير معروفة تعني نهاري.
 ThemeMode parseThemeMode(String? value) => switch (value) {
-  'light' => ThemeMode.light,
   'dark' => ThemeMode.dark,
-  _ => ThemeMode.system,
+  'system' => ThemeMode.system,
+  _ => ThemeMode.light,
 };
 
 final themeControllerProvider = NotifierProvider<ThemeController, ThemeMode>(
@@ -25,7 +26,7 @@ class ThemeController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
     unawaited(_restore());
-    return ThemeMode.system;
+    return ThemeMode.light;
   }
 
   Future<void> _restore() async {

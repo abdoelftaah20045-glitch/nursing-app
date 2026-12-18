@@ -124,6 +124,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                               keyboardType: TextInputType.emailAddress,
                               autofillHints: const [AutofillHints.email],
                               textInputAction: TextInputAction.next,
+                              textDirection: TextDirection.ltr,
+                              textAlign: TextAlign.left,
                               decoration: InputDecoration(
                                 labelText: l10n.authEmailLabel,
                               ),
@@ -134,6 +136,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                             TextFormField(
                               controller: _password,
                               obscureText: true,
+                              textDirection: TextDirection.ltr,
+                              textAlign: TextAlign.left,
                               autofillHints: const [AutofillHints.password],
                               textInputAction: TextInputAction.done,
                               onFieldSubmitted: (_) => _submit(),

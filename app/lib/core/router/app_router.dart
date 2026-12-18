@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../providers.dart';
 import '../../features/auth/forgot_password_page.dart';
 import '../../features/auth/sign_in_page.dart';
 import '../../features/auth/sign_up_page.dart';
@@ -41,6 +42,7 @@ import '../../features/nurse/nurse_services_page.dart';
 import '../../features/patient/addresses_page.dart';
 import '../../features/patient/patient_profile_page.dart';
 import '../../features/onboarding/onboarding_page.dart';
+import '../../features/onboarding/welcome_page.dart';
 import '../../features/session/blocked_page.dart';
 import '../../features/settings/settings_page.dart';
 import '../../features/support/support_page.dart';
@@ -60,6 +62,12 @@ final routerProvider = Provider<GoRouter>((ref) {
     sessionProvider,
     (_, next) => refresh.value = next,
   );
+  // شاشة الترحيب تُقرأ من التخزين المحلي بشكل غير متزامن؛ بدون هذا الاستماع
+  // يبقى الراوتر على قراره الأول ولا يظهر الترحيب في أول تثبيت.
+  ref.listen<bool?>(
+    welcomeSeenProvider,
+    (_, next) => refresh.value = AsyncValue.data(next),
+  );
   ref.onDispose(refresh.dispose);
 
   final router = GoRouter(
@@ -69,6 +77,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       final session = ref.read(sessionProvider);
       final location = state.matchedLocation;
       final onAuthRoute = Routes.authRoutes.contains(location);
+
+      // شاشة الترحيب مرة واحدة عند أول تثبيت، قبل أي شيء آخر.
+      final welcome = ref.read(welcomeSeenProvider);
+      if (welcome == false) {
+        return location == Routes.welcome ? null : Routes.welcome;
+      }
+      if (welcome == true && location == Routes.welcome) {
+        return Routes.signIn;
+      }
 
       // لا نعرف بعد من المستخدم: شاشة الإقلاع.
       if (session.isLoading && !session.hasValue) {
@@ -114,6 +131,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.splash,
         builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: Routes.welcome,
+        builder: (context, state) => const WelcomePage(),
       ),
       GoRoute(
         path: Routes.signIn,

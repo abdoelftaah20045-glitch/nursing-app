@@ -56,7 +56,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
           .updateProfile(
             userId: account.session!.userId,
             fullName: _name.text,
-            phone: _phone.text,
+            phone: normalizePhone(_phone.text),
           );
       ref.read(sessionProvider.notifier).refresh();
     } on ProfileFailure catch (failure) {
@@ -118,6 +118,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                         TextFormField(
                           controller: _phone,
                           keyboardType: TextInputType.phone,
+                          textDirection: TextDirection.ltr,
+                          textAlign: TextAlign.left,
                           decoration: InputDecoration(
                             labelText: l10n.authPhoneLabel,
                             hintText: l10n.authPhoneHint,

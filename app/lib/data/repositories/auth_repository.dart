@@ -5,9 +5,13 @@ enum AuthFailureKind {
   invalidCredentials,
   emailNotConfirmed,
   emailInUse,
+  emailInvalid,
+  invalidPhone,
+  signupDisabled,
   weakPassword,
   rateLimited,
   network,
+  serverError,
   unknown,
 }
 

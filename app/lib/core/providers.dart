@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -92,6 +94,35 @@ final unreadNotificationsProvider = FutureProvider.autoDispose<int>((
 final sharedPreferencesProvider = FutureProvider<SharedPreferences>(
   (ref) => SharedPreferences.getInstance(),
 );
+
+/// هل شاهد المستخدم شاشة الترحيب؟
+/// `null` = لسه بنقرأ من التخزين المحلي، وبعدها true/false.
+final welcomeSeenProvider = NotifierProvider<WelcomeSeenController, bool?>(
+  WelcomeSeenController.new,
+);
+
+class WelcomeSeenController extends Notifier<bool?> {
+  static const String storageKey = 'welcome_seen';
+
+  @override
+  bool? build() {
+    unawaited(_restore());
+    return null;
+  }
+
+  Future<void> _restore() async {
+    final prefs = await ref.read(sharedPreferencesProvider.future);
+    if (!ref.mounted || state != null) return;
+    state = prefs.getBool(storageKey) ?? false;
+  }
+
+  /// تُسجَّل المشاهدة فورًا في الذاكرة ثم في التخزين، فلا يعود الترحيب يظهر.
+  Future<void> markSeen() async {
+    state = true;
+    final prefs = await ref.read(sharedPreferencesProvider.future);
+    await prefs.setBool(storageKey, true);
+  }
+}
 
 final connectivityServiceProvider = Provider<ConnectivityService>(
   (ref) => PluginConnectivityService(),

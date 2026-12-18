@@ -9,9 +9,13 @@ String authFailureText(AppLocalizations l10n, AuthFailureKind kind) =>
       AuthFailureKind.invalidCredentials => l10n.errorInvalidCredentials,
       AuthFailureKind.emailNotConfirmed => l10n.errorEmailNotConfirmed,
       AuthFailureKind.emailInUse => l10n.errorEmailInUse,
+      AuthFailureKind.emailInvalid => l10n.errorEmailInvalid,
+      AuthFailureKind.invalidPhone => l10n.errorPhoneInvalid,
+      AuthFailureKind.signupDisabled => l10n.errorSignupDisabled,
       AuthFailureKind.weakPassword => l10n.errorWeakPassword,
       AuthFailureKind.rateLimited => l10n.errorRateLimited,
       AuthFailureKind.network => l10n.errorNetwork,
+      AuthFailureKind.serverError => l10n.errorServer,
       AuthFailureKind.unknown => l10n.errorUnexpected,
     };
 

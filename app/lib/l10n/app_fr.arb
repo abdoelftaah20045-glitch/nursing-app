@@ -537,5 +537,15 @@
   "adminPaymentsTitle": "Paiements et commission",
   "adminDailyRevenue": "Revenus, 30 derniers jours",
   "adminDailyRevenueEmpty": "Aucune réservation ces 30 derniers jours",
-  "adminBookingsCount": "{count, plural, =1{1 réservation} other{{count} réservations}}"
+  "adminBookingsCount": "{count, plural, =1{1 réservation} other{{count} réservations}}",
+  "errorEmailInvalid": "Cette adresse e-mail n'est pas valide",
+  "errorPhoneInvalid": "Ce numéro n'est pas valide. Utilisez le format international, p. ex. +201012345678",
+  "errorSignupDisabled": "L'inscription est désactivée sur le serveur",
+  "errorServer": "Le serveur a refusé la demande",
+  "welcomeTagline": "Des soins infirmiers de confiance à domicile",
+  "welcomePointVerified": "Une infirmière vérifiée chez vous",
+  "welcomePointFast": "Réservez en une minute",
+  "welcomePointTrack": "Suivez la visite en temps réel",
+  "welcomeStart": "Commençons",
+  "welcomeHaveAccount": "J'ai déjà un compte"
 }

@@ -537,5 +537,15 @@
   "adminPaymentsTitle": "Payments and commission",
   "adminDailyRevenue": "Revenue, last 30 days",
   "adminDailyRevenueEmpty": "No bookings in the last 30 days",
-  "adminBookingsCount": "{count, plural, =1{1 booking} other{{count} bookings}}"
+  "adminBookingsCount": "{count, plural, =1{1 booking} other{{count} bookings}}",
+  "errorEmailInvalid": "That email address is not valid",
+  "errorPhoneInvalid": "That phone number is not valid. Use international format, e.g. +201012345678",
+  "errorSignupDisabled": "Sign-up is currently disabled on the server. Try later or contact support",
+  "errorServer": "The server rejected the request. Try again, and tell us if it repeats",
+  "welcomeTagline": "Trusted nursing care at home",
+  "welcomePointVerified": "A verified nurse at your home",
+  "welcomePointFast": "Book in a minute",
+  "welcomePointTrack": "Track the visit as it happens",
+  "welcomeStart": "Let's start",
+  "welcomeHaveAccount": "I already have an account"
 }

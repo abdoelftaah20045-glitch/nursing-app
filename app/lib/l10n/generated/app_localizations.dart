@@ -3262,6 +3262,66 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count, plural, zero{لا حجوزات} one{حجز واحد} two{حجزان} few{{count} حجوزات} many{{count} حجزًا} other{{count} حجز}}'**
   String adminBookingsCount(int count);
+
+  /// No description provided for @errorEmailInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني غير صالح'**
+  String get errorEmailInvalid;
+
+  /// No description provided for @errorPhoneInvalid.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم التليفون غير صالح. اكتبه بالصيغة الدولية مثل ‎+201012345678'**
+  String get errorPhoneInvalid;
+
+  /// No description provided for @errorSignupDisabled.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسجيل متوقف حاليًا على الخادم. جرّب لاحقًا أو تواصل مع الدعم'**
+  String get errorSignupDisabled;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخادم رفض الطلب. جرّب تاني، ولو تكرر ابعتلنا التفاصيل'**
+  String get errorServer;
+
+  /// No description provided for @welcomeTagline.
+  ///
+  /// In ar, this message translates to:
+  /// **'رعاية تمريض موثوقة في بيتك'**
+  String get welcomeTagline;
+
+  /// No description provided for @welcomePointVerified.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممرض موثّق في بيتك'**
+  String get welcomePointVerified;
+
+  /// No description provided for @welcomePointFast.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز في دقيقة'**
+  String get welcomePointFast;
+
+  /// No description provided for @welcomePointTrack.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع الزيارة لحظة بلحظة'**
+  String get welcomePointTrack;
+
+  /// No description provided for @welcomeStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا نبدأ'**
+  String get welcomeStart;
+
+  /// No description provided for @welcomeHaveAccount.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندي حساب — دخول'**
+  String get welcomeHaveAccount;
 }
 
 class _AppLocalizationsDelegate
