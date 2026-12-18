@@ -685,4 +685,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get credentialDocumentFailed => 'No se pudo adjuntar el documento';
+
+  @override
+  String get institutionRegisterTitle => 'Registrar una institución';
+
+  @override
+  String get institutionRegisterIntro =>
+      'Completa los datos de tu institución. Queda pendiente hasta que un administrador la apruebe.';
+
+  @override
+  String get institutionName => 'Nombre de la institución';
+
+  @override
+  String get institutionType => 'Tipo';
+
+  @override
+  String get institutionTypeAgency => 'Agencia de enfermería';
+
+  @override
+  String get institutionTypeHospital => 'Hospital';
+
+  @override
+  String get institutionContactEmail => 'Correo de contacto';
+
+  @override
+  String get institutionContactPhone => 'Teléfono de contacto';
+
+  @override
+  String get institutionCity => 'Ciudad';
+
+  @override
+  String get institutionAddress => 'Dirección';
+
+  @override
+  String get institutionRegistered =>
+      'Registro enviado, pendiente de aprobación';
+
+  @override
+  String get institutionEntryNone =>
+      'Tu cuenta aún no está vinculada a una institución';
+
+  @override
+  String get institutionProfileTitle => 'Perfil de la institución';
+
+  @override
+  String get institutionStatusPending =>
+      'Pendiente de aprobación por la administración';
+
+  @override
+  String get institutionStatusActive => 'Aprobada';
 }

@@ -226,5 +226,20 @@
   "weekdaySaturday": "Samstag",
   "credentialDocument": "Dokumentfoto anhängen",
   "credentialDocumentReady": "Dokumentfoto ausgewählt",
-  "credentialDocumentFailed": "Dokument konnte nicht angehängt werden"
+  "credentialDocumentFailed": "Dokument konnte nicht angehängt werden",
+  "institutionRegisterTitle": "Einrichtung registrieren",
+  "institutionRegisterIntro": "Fülle die Daten deiner Einrichtung aus. Sie bleibt ausstehend, bis ein Admin sie freigibt.",
+  "institutionName": "Name der Einrichtung",
+  "institutionType": "Typ",
+  "institutionTypeAgency": "Pflegeagentur",
+  "institutionTypeHospital": "Krankenhaus",
+  "institutionContactEmail": "Kontakt-E-Mail",
+  "institutionContactPhone": "Kontakttelefon",
+  "institutionCity": "Stadt",
+  "institutionAddress": "Adresse",
+  "institutionRegistered": "Registrierung gesendet, wartet auf Freigabe",
+  "institutionEntryNone": "Dein Konto ist noch keiner Einrichtung zugeordnet",
+  "institutionProfileTitle": "Einrichtungsprofil",
+  "institutionStatusPending": "Wartet auf Freigabe durch die Verwaltung",
+  "institutionStatusActive": "Freigegeben"
 }

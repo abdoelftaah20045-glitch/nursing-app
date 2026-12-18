@@ -1396,6 +1396,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعذر إرفاق المستند'**
   String get credentialDocumentFailed;
+
+  /// No description provided for @institutionRegisterTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل مؤسسة'**
+  String get institutionRegisterTitle;
+
+  /// No description provided for @institutionRegisterIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'املأ بيانات مؤسستك. تبقى بحالة انتظار حتى يعتمدها المشرف العام.'**
+  String get institutionRegisterIntro;
+
+  /// No description provided for @institutionName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المؤسسة'**
+  String get institutionName;
+
+  /// No description provided for @institutionType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get institutionType;
+
+  /// No description provided for @institutionTypeAgency.
+  ///
+  /// In ar, this message translates to:
+  /// **'وكالة تمريض'**
+  String get institutionTypeAgency;
+
+  /// No description provided for @institutionTypeHospital.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستشفى'**
+  String get institutionTypeHospital;
+
+  /// No description provided for @institutionContactEmail.
+  ///
+  /// In ar, this message translates to:
+  /// **'بريد التواصل'**
+  String get institutionContactEmail;
+
+  /// No description provided for @institutionContactPhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاتف التواصل'**
+  String get institutionContactPhone;
+
+  /// No description provided for @institutionCity.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدينة'**
+  String get institutionCity;
+
+  /// No description provided for @institutionAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get institutionAddress;
+
+  /// No description provided for @institutionRegistered.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال طلب تسجيل المؤسسة، وهو بانتظار الاعتماد'**
+  String get institutionRegistered;
+
+  /// No description provided for @institutionEntryNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'حسابك غير مرتبط بمؤسسة بعد'**
+  String get institutionEntryNone;
+
+  /// No description provided for @institutionProfileTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف المؤسسة'**
+  String get institutionProfileTitle;
+
+  /// No description provided for @institutionStatusPending.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار اعتماد الإدارة'**
+  String get institutionStatusPending;
+
+  /// No description provided for @institutionStatusActive.
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمدة'**
+  String get institutionStatusActive;
 }
 
 class _AppLocalizationsDelegate

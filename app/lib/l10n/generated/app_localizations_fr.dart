@@ -684,4 +684,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get credentialDocumentFailed => 'Impossible de joindre le document';
+
+  @override
+  String get institutionRegisterTitle => 'Enregistrer un établissement';
+
+  @override
+  String get institutionRegisterIntro =>
+      'Remplis les informations de ton établissement. Il reste en attente jusqu\'à validation par un administrateur.';
+
+  @override
+  String get institutionName => 'Nom de l\'établissement';
+
+  @override
+  String get institutionType => 'Type';
+
+  @override
+  String get institutionTypeAgency => 'Agence de soins';
+
+  @override
+  String get institutionTypeHospital => 'Hôpital';
+
+  @override
+  String get institutionContactEmail => 'E-mail de contact';
+
+  @override
+  String get institutionContactPhone => 'Téléphone de contact';
+
+  @override
+  String get institutionCity => 'Ville';
+
+  @override
+  String get institutionAddress => 'Adresse';
+
+  @override
+  String get institutionRegistered =>
+      'Inscription envoyée, en attente de validation';
+
+  @override
+  String get institutionEntryNone =>
+      'Ton compte n\'est pas encore lié à un établissement';
+
+  @override
+  String get institutionProfileTitle => 'Profil de l\'établissement';
+
+  @override
+  String get institutionStatusPending =>
+      'En attente de validation par l\'administration';
+
+  @override
+  String get institutionStatusActive => 'Validé';
 }

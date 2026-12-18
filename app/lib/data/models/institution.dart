@@ -86,9 +86,7 @@ class InstitutionStaffMember {
     final profile = map['profile'];
     return InstitutionStaffMember(
       profileId: map['profile_id'] as String,
-      fullName: profile is Map
-          ? ((profile['full_name'] as String?) ?? '')
-          : '',
+      fullName: profile is Map ? ((profile['full_name'] as String?) ?? '') : '',
       title: map['title'] as String?,
       isActive: (map['is_active'] as bool?) ?? true,
     );

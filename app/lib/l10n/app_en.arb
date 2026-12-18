@@ -226,5 +226,20 @@
   "weekdaySaturday": "Saturday",
   "credentialDocument": "Attach document photo",
   "credentialDocumentReady": "Document photo selected",
-  "credentialDocumentFailed": "Could not attach the document"
+  "credentialDocumentFailed": "Could not attach the document",
+  "institutionRegisterTitle": "Register an institution",
+  "institutionRegisterIntro": "Fill in your institution details. It stays pending until an admin approves it.",
+  "institutionName": "Institution name",
+  "institutionType": "Type",
+  "institutionTypeAgency": "Nursing agency",
+  "institutionTypeHospital": "Hospital",
+  "institutionContactEmail": "Contact email",
+  "institutionContactPhone": "Contact phone",
+  "institutionCity": "City",
+  "institutionAddress": "Address",
+  "institutionRegistered": "Registration sent, waiting for approval",
+  "institutionEntryNone": "Your account is not linked to an institution yet",
+  "institutionProfileTitle": "Institution profile",
+  "institutionStatusPending": "Waiting for admin approval",
+  "institutionStatusActive": "Approved"
 }

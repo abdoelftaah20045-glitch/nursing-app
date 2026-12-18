@@ -226,5 +226,20 @@
   "weekdaySaturday": "السبت",
   "credentialDocument": "إرفاق صورة المستند",
   "credentialDocumentReady": "تم اختيار صورة المستند",
-  "credentialDocumentFailed": "تعذر إرفاق المستند"
+  "credentialDocumentFailed": "تعذر إرفاق المستند",
+  "institutionRegisterTitle": "تسجيل مؤسسة",
+  "institutionRegisterIntro": "املأ بيانات مؤسستك. تبقى بحالة انتظار حتى يعتمدها المشرف العام.",
+  "institutionName": "اسم المؤسسة",
+  "institutionType": "النوع",
+  "institutionTypeAgency": "وكالة تمريض",
+  "institutionTypeHospital": "مستشفى",
+  "institutionContactEmail": "بريد التواصل",
+  "institutionContactPhone": "هاتف التواصل",
+  "institutionCity": "المدينة",
+  "institutionAddress": "العنوان",
+  "institutionRegistered": "تم إرسال طلب تسجيل المؤسسة، وهو بانتظار الاعتماد",
+  "institutionEntryNone": "حسابك غير مرتبط بمؤسسة بعد",
+  "institutionProfileTitle": "ملف المؤسسة",
+  "institutionStatusPending": "بانتظار اعتماد الإدارة",
+  "institutionStatusActive": "معتمدة"
 }

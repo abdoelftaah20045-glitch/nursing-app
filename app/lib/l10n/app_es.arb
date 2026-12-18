@@ -226,5 +226,20 @@
   "weekdaySaturday": "Sábado",
   "credentialDocument": "Adjuntar foto del documento",
   "credentialDocumentReady": "Foto del documento elegida",
-  "credentialDocumentFailed": "No se pudo adjuntar el documento"
+  "credentialDocumentFailed": "No se pudo adjuntar el documento",
+  "institutionRegisterTitle": "Registrar una institución",
+  "institutionRegisterIntro": "Completa los datos de tu institución. Queda pendiente hasta que un administrador la apruebe.",
+  "institutionName": "Nombre de la institución",
+  "institutionType": "Tipo",
+  "institutionTypeAgency": "Agencia de enfermería",
+  "institutionTypeHospital": "Hospital",
+  "institutionContactEmail": "Correo de contacto",
+  "institutionContactPhone": "Teléfono de contacto",
+  "institutionCity": "Ciudad",
+  "institutionAddress": "Dirección",
+  "institutionRegistered": "Registro enviado, pendiente de aprobación",
+  "institutionEntryNone": "Tu cuenta aún no está vinculada a una institución",
+  "institutionProfileTitle": "Perfil de la institución",
+  "institutionStatusPending": "Pendiente de aprobación por la administración",
+  "institutionStatusActive": "Aprobada"
 }

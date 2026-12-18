@@ -14,6 +14,7 @@ import '../fakes/fake_patient_repository.dart';
 import '../fakes/fake_notifications_repository.dart';
 import '../fakes/fake_connectivity_service.dart';
 import '../fakes/fake_documents_repository.dart';
+import '../fakes/fake_institution_repository.dart';
 import '../fakes/fake_media_picker.dart';
 import '../fakes/fake_storage_repository.dart';
 import '../fakes/fake_profile_repository.dart';
@@ -38,6 +39,7 @@ Future<void> pumpApp(
   FakeStorageRepository? storage,
   FakeDocumentsRepository? documents,
   FakeMediaPicker? mediaPicker,
+  FakeInstitutionRepository? institution,
   AppEnvironment environment = testEnvironment,
   Map<String, Object> preferences = const <String, Object>{},
 }) async {

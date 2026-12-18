@@ -674,4 +674,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get credentialDocumentFailed => 'تعذر إرفاق المستند';
+
+  @override
+  String get institutionRegisterTitle => 'تسجيل مؤسسة';
+
+  @override
+  String get institutionRegisterIntro =>
+      'املأ بيانات مؤسستك. تبقى بحالة انتظار حتى يعتمدها المشرف العام.';
+
+  @override
+  String get institutionName => 'اسم المؤسسة';
+
+  @override
+  String get institutionType => 'النوع';
+
+  @override
+  String get institutionTypeAgency => 'وكالة تمريض';
+
+  @override
+  String get institutionTypeHospital => 'مستشفى';
+
+  @override
+  String get institutionContactEmail => 'بريد التواصل';
+
+  @override
+  String get institutionContactPhone => 'هاتف التواصل';
+
+  @override
+  String get institutionCity => 'المدينة';
+
+  @override
+  String get institutionAddress => 'العنوان';
+
+  @override
+  String get institutionRegistered =>
+      'تم إرسال طلب تسجيل المؤسسة، وهو بانتظار الاعتماد';
+
+  @override
+  String get institutionEntryNone => 'حسابك غير مرتبط بمؤسسة بعد';
+
+  @override
+  String get institutionProfileTitle => 'ملف المؤسسة';
+
+  @override
+  String get institutionStatusPending => 'بانتظار اعتماد الإدارة';
+
+  @override
+  String get institutionStatusActive => 'معتمدة';
 }

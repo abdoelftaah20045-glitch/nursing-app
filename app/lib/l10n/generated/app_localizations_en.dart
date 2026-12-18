@@ -679,4 +679,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get credentialDocumentFailed => 'Could not attach the document';
+
+  @override
+  String get institutionRegisterTitle => 'Register an institution';
+
+  @override
+  String get institutionRegisterIntro =>
+      'Fill in your institution details. It stays pending until an admin approves it.';
+
+  @override
+  String get institutionName => 'Institution name';
+
+  @override
+  String get institutionType => 'Type';
+
+  @override
+  String get institutionTypeAgency => 'Nursing agency';
+
+  @override
+  String get institutionTypeHospital => 'Hospital';
+
+  @override
+  String get institutionContactEmail => 'Contact email';
+
+  @override
+  String get institutionContactPhone => 'Contact phone';
+
+  @override
+  String get institutionCity => 'City';
+
+  @override
+  String get institutionAddress => 'Address';
+
+  @override
+  String get institutionRegistered => 'Registration sent, waiting for approval';
+
+  @override
+  String get institutionEntryNone =>
+      'Your account is not linked to an institution yet';
+
+  @override
+  String get institutionProfileTitle => 'Institution profile';
+
+  @override
+  String get institutionStatusPending => 'Waiting for admin approval';
+
+  @override
+  String get institutionStatusActive => 'Approved';
 }

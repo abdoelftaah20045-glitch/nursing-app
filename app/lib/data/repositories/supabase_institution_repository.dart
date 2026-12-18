@@ -10,17 +10,17 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
   final sb.SupabaseClient _client;
 
   InstitutionFailure _failure(Object error) {
-    final text = error.toString();
-    if (text.contains('لا يوجد حساب مسجّل بهذا البريد')) {
-      return const InstitutionFailure(kind: 'email_unknown');
+    // أكواد SQLSTATE التي ترفعها دوال قاعدة البيانات، بلا نصوص عربية في الكود.
+    if (error is sb.PostgrestException) {
+      return switch (error.code) {
+        'P0002' => const InstitutionFailure(kind: 'email_unknown'),
+        '23514' => const InstitutionFailure(kind: 'last_staff'),
+        '42501' => const InstitutionFailure(kind: 'forbidden'),
+        '23505' => const InstitutionFailure(kind: 'duplicate'),
+        _ => InstitutionFailure(detail: error.message),
+      };
     }
-    if (text.contains('آخر موظف')) {
-      return const InstitutionFailure(kind: 'last_staff');
-    }
-    if (text.contains('42501') || text.contains('صلاحية')) {
-      return const InstitutionFailure(kind: 'forbidden');
-    }
-    return InstitutionFailure(detail: text);
+    return InstitutionFailure(detail: error.toString());
   }
 
   @override
@@ -108,7 +108,9 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
           .eq('institution_id', institutionId)
           .order('name');
       return rows
-          .map((row) => InstitutionBranch.fromMap(Map<String, dynamic>.from(row)))
+          .map(
+            (row) => InstitutionBranch.fromMap(Map<String, dynamic>.from(row)),
+          )
           .toList(growable: false);
     } catch (error) {
       throw _failure(error);
@@ -206,11 +208,15 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
     try {
       final rows = await _client
           .from('institution_shifts')
-          .select('id, profile_id, starts_at, ends_at, note, is_cancelled, profile:profiles(full_name)')
+          .select(
+            'id, profile_id, starts_at, ends_at, note, is_cancelled, profile:profiles(full_name)',
+          )
           .eq('institution_id', institutionId)
           .order('starts_at');
       return rows
-          .map((row) => InstitutionShift.fromMap(Map<String, dynamic>.from(row)))
+          .map(
+            (row) => InstitutionShift.fromMap(Map<String, dynamic>.from(row)),
+          )
           .toList(growable: false);
     } catch (error) {
       throw _failure(error);
@@ -255,7 +261,9 @@ class SupabaseInstitutionRepository implements InstitutionRepository {
     try {
       final rows = await _client
           .from('institution_service_requests')
-          .select('id, status, created_at, notes, preferred_at, assigned_provider_id, patient:profiles(full_name), service:services(name_ar)')
+          .select(
+            'id, status, created_at, notes, preferred_at, assigned_provider_id, patient:profiles(full_name), service:services(name_ar)',
+          )
           .eq('institution_id', institutionId)
           .order('created_at', ascending: false);
       return rows

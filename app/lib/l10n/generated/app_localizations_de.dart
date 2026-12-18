@@ -684,4 +684,53 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get credentialDocumentFailed =>
       'Dokument konnte nicht angehängt werden';
+
+  @override
+  String get institutionRegisterTitle => 'Einrichtung registrieren';
+
+  @override
+  String get institutionRegisterIntro =>
+      'Fülle die Daten deiner Einrichtung aus. Sie bleibt ausstehend, bis ein Admin sie freigibt.';
+
+  @override
+  String get institutionName => 'Name der Einrichtung';
+
+  @override
+  String get institutionType => 'Typ';
+
+  @override
+  String get institutionTypeAgency => 'Pflegeagentur';
+
+  @override
+  String get institutionTypeHospital => 'Krankenhaus';
+
+  @override
+  String get institutionContactEmail => 'Kontakt-E-Mail';
+
+  @override
+  String get institutionContactPhone => 'Kontakttelefon';
+
+  @override
+  String get institutionCity => 'Stadt';
+
+  @override
+  String get institutionAddress => 'Adresse';
+
+  @override
+  String get institutionRegistered =>
+      'Registrierung gesendet, wartet auf Freigabe';
+
+  @override
+  String get institutionEntryNone =>
+      'Dein Konto ist noch keiner Einrichtung zugeordnet';
+
+  @override
+  String get institutionProfileTitle => 'Einrichtungsprofil';
+
+  @override
+  String get institutionStatusPending =>
+      'Wartet auf Freigabe durch die Verwaltung';
+
+  @override
+  String get institutionStatusActive => 'Freigegeben';
 }

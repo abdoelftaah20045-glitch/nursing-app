@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/theme_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../institution/institution_entry_card.dart';
 import '../shell/app_scaffold.dart';
 
 /// الشاشة الوحيدة في هذه المرحلة: تثبت أن الثيم والتعريب والحالات تعمل.
@@ -38,6 +39,7 @@ class PlaceholderHomePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const InstitutionEntryCard(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

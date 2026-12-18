@@ -226,5 +226,20 @@
   "weekdaySaturday": "Samedi",
   "credentialDocument": "Joindre une photo du document",
   "credentialDocumentReady": "Photo du document sélectionnée",
-  "credentialDocumentFailed": "Impossible de joindre le document"
+  "credentialDocumentFailed": "Impossible de joindre le document",
+  "institutionRegisterTitle": "Enregistrer un établissement",
+  "institutionRegisterIntro": "Remplis les informations de ton établissement. Il reste en attente jusqu'à validation par un administrateur.",
+  "institutionName": "Nom de l'établissement",
+  "institutionType": "Type",
+  "institutionTypeAgency": "Agence de soins",
+  "institutionTypeHospital": "Hôpital",
+  "institutionContactEmail": "E-mail de contact",
+  "institutionContactPhone": "Téléphone de contact",
+  "institutionCity": "Ville",
+  "institutionAddress": "Adresse",
+  "institutionRegistered": "Inscription envoyée, en attente de validation",
+  "institutionEntryNone": "Ton compte n'est pas encore lié à un établissement",
+  "institutionProfileTitle": "Profil de l'établissement",
+  "institutionStatusPending": "En attente de validation par l'administration",
+  "institutionStatusActive": "Validé"
 }
