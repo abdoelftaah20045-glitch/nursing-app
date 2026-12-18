@@ -249,6 +249,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeHealthTipTitle => 'Health tip';
 
   @override
+  String get homePopularServices => 'Popular services';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String homeFromPrice(Object price) {
+    return 'From $price';
+  }
+
+  @override
+  String get homeTrustedInstitutions => 'Verified institutions';
+
+  @override
+  String get homeInstitutionsEmpty =>
+      'No verified institutions in the directory yet.';
+
+  @override
+  String homeNursesCount(Object count) {
+    return '$count nurses';
+  }
+
+  @override
+  String get homeHealthFileReady => 'Your health file is ready';
+
+  @override
+  String get homeHealthFileReadyHint =>
+      'The treating nurse sees the key fields only after accepting the booking.';
+
+  @override
+  String get homeHealthFileMissing => 'Complete your health file';
+
+  @override
+  String get homeHealthFileMissingHint =>
+      'Blood type and allergies help the nurse make a safer decision.';
+
+  @override
   String get homeHealthTipBody =>
       'Drink enough water through the day, walk 30 minutes, and measure your blood pressure and sugar at the same time each time so the numbers are comparable.';
 

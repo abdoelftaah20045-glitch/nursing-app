@@ -12,7 +12,13 @@ import 'package:nursing_app/data/models/user_role.dart';
 import 'fakes/fake_auth_repository.dart';
 import 'fakes/fake_bookings_repository.dart';
 import 'fakes/fake_matching_repository.dart';
+import 'fakes/fake_catalog_repository.dart';
+import 'fakes/fake_directory_repository.dart';
+import 'fakes/fake_patient_repository.dart';
 import 'fakes/fake_profile_repository.dart';
+import 'package:nursing_app/data/models/institution_directory.dart';
+import 'package:nursing_app/data/models/patient_profile.dart';
+import 'package:nursing_app/data/models/service_catalog.dart';
 import 'support/pump_app.dart';
 
 const String userId = 'user-1';
@@ -84,6 +90,75 @@ void main() {
         tester,
         auth: auth,
         profiles: patientRepo(),
+        catalog: FakeCatalogRepository(
+          services: const [
+            CatalogService(
+              id: 'svc-1',
+              categoryId: 'cat-1',
+              nameAr: 'تمريض منزلي',
+              nameEn: 'Home nursing',
+              minPriceMinor: 20000,
+              providerCount: 12,
+            ),
+            CatalogService(
+              id: 'svc-2',
+              categoryId: 'cat-1',
+              nameAr: 'حقن ومحاليل',
+              nameEn: 'Injections',
+              minPriceMinor: 12000,
+              providerCount: 9,
+            ),
+            CatalogService(
+              id: 'svc-3',
+              categoryId: 'cat-1',
+              nameAr: 'غيار جروح',
+              nameEn: 'Wound dressing',
+              minPriceMinor: 18000,
+              providerCount: 7,
+            ),
+          ],
+        ),
+        directory: FakeDirectoryRepository(
+          institutions: const [
+            DirectoryInstitution(
+              id: 'inst-1',
+              name: 'وكالة النور للتمريض',
+              type: 'agency',
+              city: 'الإسكندرية',
+              nursesCount: 14,
+            ),
+            DirectoryInstitution(
+              id: 'inst-2',
+              name: 'مستشفى الرحمة',
+              type: 'hospital',
+              city: 'القاهرة',
+              nursesCount: 38,
+            ),
+          ],
+        ),
+        patient: FakePatientRepository(
+          profile: const PatientProfile(
+            profileId: userId,
+            bloodType: 'O+',
+            allergies: 'بنسلين',
+            chronicConditions: 'لا يوجد',
+          ),
+        ),
+        bookings: FakeBookingsRepository(
+          bookings: [
+            BookingSummary(
+              id: 'b1',
+              bookingNumber: 'BK-1001',
+              status: 'confirmed',
+              bookingType: 'scheduled',
+              priceMinor: 25000,
+              currency: 'EGP',
+              scheduledStart: DateTime(2026, 12, 20, 10, 30),
+              serviceName: 'تغيير ضماد',
+              providerName: 'ممرضة أمل حسن',
+            ),
+          ],
+        ),
         preferences: {'app_theme_mode': mode},
       );
       await shoot(tester, '${mode}_home');

@@ -252,6 +252,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeHealthTipTitle => 'Consejo de salud';
 
   @override
+  String get homePopularServices => 'Servicios populares';
+
+  @override
+  String get homeSeeAll => 'Ver todo';
+
+  @override
+  String homeFromPrice(Object price) {
+    return 'Desde $price';
+  }
+
+  @override
+  String get homeTrustedInstitutions => 'Instituciones verificadas';
+
+  @override
+  String get homeInstitutionsEmpty =>
+      'Aún no hay instituciones verificadas en el directorio.';
+
+  @override
+  String homeNursesCount(Object count) {
+    return '$count enfermeros';
+  }
+
+  @override
+  String get homeHealthFileReady => 'Tu historial de salud está listo';
+
+  @override
+  String get homeHealthFileReadyHint =>
+      'El enfermero ve los datos clave solo tras aceptar la reserva.';
+
+  @override
+  String get homeHealthFileMissing => 'Completa tu historial de salud';
+
+  @override
+  String get homeHealthFileMissingHint =>
+      'El grupo sanguíneo y las alergias ayudan al enfermero a decidir con más seguridad.';
+
+  @override
   String get homeHealthTipBody =>
       'Bebe suficiente agua durante el día, camina 30 minutos y mide tu presión y azúcar siempre a la misma hora para poder comparar bien.';
 

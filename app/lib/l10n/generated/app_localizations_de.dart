@@ -251,6 +251,43 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homeHealthTipTitle => 'Gesundheitstipp';
 
   @override
+  String get homePopularServices => 'Beliebte Leistungen';
+
+  @override
+  String get homeSeeAll => 'Alle';
+
+  @override
+  String homeFromPrice(Object price) {
+    return 'ab $price';
+  }
+
+  @override
+  String get homeTrustedInstitutions => 'Geprüfte Einrichtungen';
+
+  @override
+  String get homeInstitutionsEmpty =>
+      'Noch keine geprüften Einrichtungen im Verzeichnis.';
+
+  @override
+  String homeNursesCount(Object count) {
+    return '$count Pflegekräfte';
+  }
+
+  @override
+  String get homeHealthFileReady => 'Deine Gesundheitsakte ist bereit';
+
+  @override
+  String get homeHealthFileReadyHint =>
+      'Die Pflegekraft sieht die wichtigen Felder erst nach Annahme der Buchung.';
+
+  @override
+  String get homeHealthFileMissing => 'Vervollständige deine Gesundheitsakte';
+
+  @override
+  String get homeHealthFileMissingHint =>
+      'Blutgruppe und Allergien helfen der Pflegekraft bei einer sichereren Entscheidung.';
+
+  @override
   String get homeHealthTipBody =>
       'Trink über den Tag genug Wasser, geh 30 Minuten spazieren und miss Blutdruck und Zucker immer zur gleichen Zeit, damit die Werte vergleichbar sind.';
 

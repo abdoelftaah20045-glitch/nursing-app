@@ -551,6 +551,66 @@ abstract class AppLocalizations {
   /// **'نصيحة صحية'**
   String get homeHealthTipTitle;
 
+  /// No description provided for @homePopularServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات شائعة'**
+  String get homePopularServices;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get homeSeeAll;
+
+  /// No description provided for @homeFromPrice.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {price}'**
+  String homeFromPrice(Object price);
+
+  /// No description provided for @homeTrustedInstitutions.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤسسات معتمدة'**
+  String get homeTrustedInstitutions;
+
+  /// No description provided for @homeInstitutionsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش مؤسسات معتمدة في الدليل لسه.'**
+  String get homeInstitutionsEmpty;
+
+  /// No description provided for @homeNursesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} ممرض'**
+  String homeNursesCount(Object count);
+
+  /// No description provided for @homeHealthFileReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفك الصحي جاهز'**
+  String get homeHealthFileReady;
+
+  /// No description provided for @homeHealthFileReadyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الممرض المعالج يشوف الحقول المهمة بعد قبول الحجز فقط.'**
+  String get homeHealthFileReadyHint;
+
+  /// No description provided for @homeHealthFileMissing.
+  ///
+  /// In ar, this message translates to:
+  /// **'كمّل ملفك الصحي'**
+  String get homeHealthFileMissing;
+
+  /// No description provided for @homeHealthFileMissingHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'فصيلة الدم والحساسية بتساعد الممرض ياخد قرار أأمن.'**
+  String get homeHealthFileMissingHint;
+
   /// No description provided for @homeHealthTipBody.
   ///
   /// In ar, this message translates to:

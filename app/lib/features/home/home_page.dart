@@ -8,6 +8,9 @@ import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/account.dart';
 import '../../data/models/booking_summary.dart';
+import '../../data/models/institution_directory.dart';
+import '../../data/models/patient_profile.dart';
+import '../../data/models/service_catalog.dart';
 import '../../data/models/user_role.dart';
 import '../../data/repositories/profile_repository.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -128,6 +131,12 @@ class _RoleBody extends StatelessWidget {
           const _ServiceShortcuts(),
           const SizedBox(height: 16),
           const _NextVisitCard(),
+          const SizedBox(height: 20),
+          const _PopularServices(),
+          const SizedBox(height: 20),
+          const _TrustedInstitutions(),
+          const SizedBox(height: 20),
+          const _HealthFileCard(),
           const SizedBox(height: 16),
           const _HealthTipCard(),
           const SizedBox(height: 12),
@@ -326,7 +335,7 @@ class _EmergencyCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         gradient: LinearGradient(
@@ -648,6 +657,349 @@ class _HealthTipCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// «خدمات شائعة»: صف أفقي من الكتالوج الحقيقي، كل كارت يفتح الخدمة نفسها.
+class _PopularServices extends ConsumerStatefulWidget {
+  const _PopularServices();
+
+  @override
+  ConsumerState<_PopularServices> createState() => _PopularServicesState();
+}
+
+class _PopularServicesState extends ConsumerState<_PopularServices> {
+  Future<List<CatalogService>>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = ref.read(catalogRepositoryProvider).fetchServices(limit: 6);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return FutureBuilder<List<CatalogService>>(
+      future: _future,
+      builder: (context, snapshot) {
+        final services = snapshot.data ?? const <CatalogService>[];
+        if (snapshot.connectionState == ConnectionState.done &&
+            services.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SectionHeader(
+              title: l10n.homePopularServices,
+              actionLabel: l10n.homeSeeAll,
+              onAction: () => context.push(Routes.catalog),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 132,
+              child: snapshot.connectionState != ConnectionState.done
+                  ? const Center(child: CircularProgressIndicator())
+                  : ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: services.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 10),
+                      itemBuilder: (context, index) {
+                        final service = services[index];
+                        return SizedBox(
+                          width: 148,
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(18),
+                            onTap: () =>
+                                context.push('${Routes.catalog}/${service.id}'),
+                            child: Container(
+                              padding: const EdgeInsets.all(14),
+                              decoration: BoxDecoration(
+                                color: theme.cardColor,
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(
+                                  color: theme.colorScheme.outlineVariant,
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(9),
+                                    decoration: BoxDecoration(
+                                      color: theme.colorScheme.primaryContainer,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Icon(
+                                      Icons.medical_services_outlined,
+                                      size: 20,
+                                      color:
+                                          theme.colorScheme.onPrimaryContainer,
+                                    ),
+                                  ),
+                                  const Spacer(),
+                                  Text(
+                                    service.nameAr,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                  if (service.minPriceMinor != null) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      l10n.homeFromPrice(
+                                        formatMinor(
+                                          service.minPriceMinor!,
+                                          service.currency,
+                                        ),
+                                      ),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme.colorScheme.primary,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// «مؤسسات معتمدة»: من دليل المؤسسات الحقيقي، وحالة فاضية لطيفة لو مفيش.
+class _TrustedInstitutions extends ConsumerStatefulWidget {
+  const _TrustedInstitutions();
+
+  @override
+  ConsumerState<_TrustedInstitutions> createState() =>
+      _TrustedInstitutionsState();
+}
+
+class _TrustedInstitutionsState extends ConsumerState<_TrustedInstitutions> {
+  Future<List<DirectoryInstitution>>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = ref.read(directoryRepositoryProvider).list();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return FutureBuilder<List<DirectoryInstitution>>(
+      future: _future,
+      builder: (context, snapshot) {
+        final institutions = snapshot.data ?? const <DirectoryInstitution>[];
+        final loading = snapshot.connectionState != ConnectionState.done;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SectionHeader(
+              title: l10n.homeTrustedInstitutions,
+              actionLabel: l10n.homeSeeAll,
+              onAction: () => context.push(Routes.directory),
+            ),
+            const SizedBox(height: 10),
+            if (loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (institutions.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.apartment_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.homeInstitutionsEmpty,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 10),
+                      OutlinedButton(
+                        onPressed: () => context.push(Routes.directory),
+                        child: Text(l10n.directoryTitle),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              SizedBox(
+                height: 108,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: institutions.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 10),
+                  itemBuilder: (context, index) {
+                    final institution = institutions[index];
+                    return SizedBox(
+                      width: 210,
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: theme.cardColor,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: theme.colorScheme.outlineVariant,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Icon(
+                                  institution.isAgency
+                                      ? Icons.groups_2_outlined
+                                      : Icons.local_hospital_outlined,
+                                  size: 20,
+                                  color: theme.colorScheme.primary,
+                                ),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    institution.name,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Spacer(),
+                            Text(
+                              [
+                                institution.isAgency
+                                    ? l10n.institutionTypeAgency
+                                    : l10n.institutionTypeHospital,
+                                if (institution.city != null) institution.city!,
+                                l10n.homeNursesCount(institution.nursesCount),
+                              ].join(' • '),
+                              maxLines: 2,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// كارت صغير لحالة الملف الصحي: مكتمل أو ناقص.
+class _HealthFileCard extends ConsumerStatefulWidget {
+  const _HealthFileCard();
+
+  @override
+  ConsumerState<_HealthFileCard> createState() => _HealthFileCardState();
+}
+
+class _HealthFileCardState extends ConsumerState<_HealthFileCard> {
+  Future<PatientProfile?>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    final userId = ref.read(sessionProvider).value?.session?.userId;
+    _future = userId == null
+        ? Future.value(null)
+        : ref.read(patientRepositoryProvider).fetchMedicalProfile(userId);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final status = AppStatusColors.of(context);
+
+    return FutureBuilder<PatientProfile?>(
+      future: _future,
+      builder: (context, snapshot) {
+        final profile = snapshot.data;
+        final complete =
+            profile != null &&
+            (profile.bloodType ?? '').isNotEmpty &&
+            (profile.allergies ?? '').isNotEmpty;
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const SizedBox.shrink();
+        }
+        return Card(
+          child: ListTile(
+            leading: Icon(
+              complete
+                  ? Icons.verified_user_outlined
+                  : Icons.health_and_safety_outlined,
+              color: complete ? status.success : theme.colorScheme.primary,
+            ),
+            title: Text(
+              complete ? l10n.homeHealthFileReady : l10n.homeHealthFileMissing,
+            ),
+            subtitle: Text(
+              complete
+                  ? l10n.homeHealthFileReadyHint
+                  : l10n.homeHealthFileMissingHint,
+            ),
+            trailing: const Icon(Icons.chevron_left),
+            onTap: () => context.go(Routes.patientProfile),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// عنوان قسم مع رابط «الكل».
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({
+    required this.title,
+    required this.actionLabel,
+    required this.onAction,
+  });
+
+  final String title;
+  final String actionLabel;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+        TextButton(onPressed: onAction, child: Text(actionLabel)),
+      ],
     );
   }
 }

@@ -245,6 +245,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeHealthTipTitle => 'نصيحة صحية';
 
   @override
+  String get homePopularServices => 'خدمات شائعة';
+
+  @override
+  String get homeSeeAll => 'الكل';
+
+  @override
+  String homeFromPrice(Object price) {
+    return 'من $price';
+  }
+
+  @override
+  String get homeTrustedInstitutions => 'مؤسسات معتمدة';
+
+  @override
+  String get homeInstitutionsEmpty => 'مفيش مؤسسات معتمدة في الدليل لسه.';
+
+  @override
+  String homeNursesCount(Object count) {
+    return '$count ممرض';
+  }
+
+  @override
+  String get homeHealthFileReady => 'ملفك الصحي جاهز';
+
+  @override
+  String get homeHealthFileReadyHint =>
+      'الممرض المعالج يشوف الحقول المهمة بعد قبول الحجز فقط.';
+
+  @override
+  String get homeHealthFileMissing => 'كمّل ملفك الصحي';
+
+  @override
+  String get homeHealthFileMissingHint =>
+      'فصيلة الدم والحساسية بتساعد الممرض ياخد قرار أأمن.';
+
+  @override
   String get homeHealthTipBody =>
       'اشرب مية كفاية على مدار اليوم، وامشي ٣٠ دقيقة، وخُد ضغطك وسكرك في نفس الوقت كل مرة عشان تقدر تقارن الأرقام صح.';
 
