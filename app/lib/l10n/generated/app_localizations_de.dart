@@ -1092,6 +1092,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get searchBookAction => 'Besuch buchen';
 
   @override
+  String searchResultsCount(Object count) {
+    return '$count Pflegekräfte verfügbar';
+  }
+
+  @override
+  String get searchViewProfile => 'Vollständiges Profil';
+
+  @override
   String get nursePublicTitle => 'Pflegekraft-Profil';
 
   @override

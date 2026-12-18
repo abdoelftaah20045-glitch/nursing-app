@@ -275,7 +275,6 @@ class _ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final initial = name.trim().isEmpty ? '•' : name.trim().characters.first;
 
     return Column(
       children: [
@@ -303,12 +302,10 @@ class _ProfileHeader extends StatelessWidget {
                 child: CircleAvatar(
                   radius: 38,
                   backgroundColor: theme.colorScheme.primaryContainer,
-                  child: Text(
-                    initial,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: theme.colorScheme.onPrimaryContainer,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  child: Icon(
+                    Icons.person_rounded,
+                    size: 44,
+                    color: theme.colorScheme.onPrimaryContainer,
                   ),
                 ),
               ),

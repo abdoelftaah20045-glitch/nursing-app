@@ -352,6 +352,8 @@
   "reasonVerified": "موثّق",
   "reasonAvailability": "لديه أوقات متاحة",
   "searchBookAction": "احجز الزيارة",
+  "searchResultsCount": "{count} ممرض متاح",
+  "searchViewProfile": "عرض الملف الكامل",
   "nursePublicTitle": "بروفايل الممرض",
   "nursePublicBook": "احجز زيارة",
   "nursePublicMissing": "مقدّم الخدمة ده مش متاح",

@@ -223,11 +223,10 @@ class _Header extends StatelessWidget {
                 child: CircleAvatar(
                   radius: AppSizes.avatarLarge / 2,
                   backgroundColor: theme.colorScheme.primaryContainer,
-                  child: Text(
-                    profile.name.isEmpty ? '•' : profile.name.characters.first,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: theme.colorScheme.onPrimaryContainer,
-                    ),
+                  child: Icon(
+                    Icons.person_rounded,
+                    size: 44,
+                    color: theme.colorScheme.onPrimaryContainer,
                   ),
                 ),
               ),

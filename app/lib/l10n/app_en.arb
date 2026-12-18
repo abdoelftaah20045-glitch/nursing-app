@@ -352,6 +352,8 @@
   "reasonVerified": "Verified",
   "reasonAvailability": "Has available hours",
   "searchBookAction": "Book the visit",
+  "searchResultsCount": "{count} nurses available",
+  "searchViewProfile": "View full profile",
   "nursePublicTitle": "Nurse profile",
   "nursePublicBook": "Book a visit",
   "nursePublicMissing": "This provider is not available",

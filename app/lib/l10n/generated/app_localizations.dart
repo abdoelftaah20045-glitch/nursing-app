@@ -2147,6 +2147,18 @@ abstract class AppLocalizations {
   /// **'احجز الزيارة'**
   String get searchBookAction;
 
+  /// No description provided for @searchResultsCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} ممرض متاح'**
+  String searchResultsCount(Object count);
+
+  /// No description provided for @searchViewProfile.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الملف الكامل'**
+  String get searchViewProfile;
+
   /// No description provided for @nursePublicTitle.
   ///
   /// In ar, this message translates to:

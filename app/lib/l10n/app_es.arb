@@ -352,6 +352,8 @@
   "reasonVerified": "Verificado",
   "reasonAvailability": "Tiene horarios disponibles",
   "searchBookAction": "Reservar la visita",
+  "searchResultsCount": "{count} enfermeros disponibles",
+  "searchViewProfile": "Ver perfil completo",
   "nursePublicTitle": "Perfil del enfermero",
   "nursePublicBook": "Reservar una visita",
   "nursePublicMissing": "Este proveedor no está disponible",

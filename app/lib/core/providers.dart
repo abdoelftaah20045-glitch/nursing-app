@@ -39,6 +39,7 @@ import '../data/repositories/supabase_institution_repository.dart';
 import '../data/repositories/storage_repository.dart';
 import '../data/repositories/supabase_documents_repository.dart';
 import '../data/repositories/supabase_storage_repository.dart';
+import '../features/session/session_controller.dart';
 import 'connectivity/connectivity_service.dart';
 import 'services/location_service.dart';
 import 'services/media_picker.dart';
@@ -71,6 +72,20 @@ final profileRepositoryProvider = Provider<ProfileRepository>(
       ? DemoBackend.instance.profiles
       : SupabaseProfileRepository(ref.watch(supabaseClientProvider)),
 );
+
+/// عدد الإشعارات غير المقروءة للحساب الحالي — للشارة على جرس الرئيسية.
+final unreadNotificationsProvider = FutureProvider.autoDispose<int>((
+  ref,
+) async {
+  final userId = ref.watch(
+    sessionProvider.select((value) => value.value?.session?.userId),
+  );
+  if (userId == null) return 0;
+  final items = await ref
+      .watch(notificationsRepositoryProvider)
+      .fetchForUser(userId);
+  return items.where((item) => item.readAt == null).length;
+});
 
 final sharedPreferencesProvider = FutureProvider<SharedPreferences>(
   (ref) => SharedPreferences.getInstance(),

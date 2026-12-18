@@ -1092,6 +1092,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchBookAction => 'Reservar la visita';
 
   @override
+  String searchResultsCount(Object count) {
+    return '$count enfermeros disponibles';
+  }
+
+  @override
+  String get searchViewProfile => 'Ver perfil completo';
+
+  @override
   String get nursePublicTitle => 'Perfil del enfermero';
 
   @override

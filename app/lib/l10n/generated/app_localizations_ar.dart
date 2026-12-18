@@ -1072,6 +1072,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searchBookAction => 'احجز الزيارة';
 
   @override
+  String searchResultsCount(Object count) {
+    return '$count ممرض متاح';
+  }
+
+  @override
+  String get searchViewProfile => 'عرض الملف الكامل';
+
+  @override
   String get nursePublicTitle => 'بروفايل الممرض';
 
   @override

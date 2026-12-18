@@ -6,6 +6,7 @@ import '../../core/localization/l10n_messages.dart';
 import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/design_tokens.dart';
 import '../../data/models/account.dart';
 import '../../data/models/booking_summary.dart';
 import '../../data/models/institution_directory.dart';
@@ -75,7 +76,9 @@ class HomePage extends ConsumerWidget {
           actions: [
             IconButton(
               tooltip: l10n.notificationsTitle,
-              icon: const Icon(Icons.notifications_none),
+              icon: _NotificationsBell(
+                unread: ref.watch(unreadNotificationsProvider).value ?? 0,
+              ),
               onPressed: () => context.go(Routes.notifications),
             ),
             IconButton(
@@ -1104,14 +1107,10 @@ class _AvailableNursesState extends ConsumerState<_AvailableNurses> {
                                   radius: 16,
                                   backgroundColor:
                                       theme.colorScheme.primaryContainer,
-                                  child: Text(
-                                    match.displayName.isEmpty
-                                        ? '•'
-                                        : match.displayName.characters.first,
-                                    style: theme.textTheme.labelLarge?.copyWith(
-                                      color:
-                                          theme.colorScheme.onPrimaryContainer,
-                                    ),
+                                  child: Icon(
+                                    Icons.person_rounded,
+                                    size: AppSizes.icon,
+                                    color: theme.colorScheme.onPrimaryContainer,
                                   ),
                                 ),
                                 const SizedBox(width: 8),
@@ -1278,5 +1277,19 @@ class _RepeatBookingsState extends ConsumerState<_RepeatBookings> {
         );
       },
     );
+  }
+}
+
+/// جرس الإشعارات مع شارة عدد غير المقروء.
+class _NotificationsBell extends StatelessWidget {
+  const _NotificationsBell({required this.unread});
+
+  final int unread;
+
+  @override
+  Widget build(BuildContext context) {
+    const icon = Icon(Icons.notifications_none);
+    if (unread <= 0) return icon;
+    return Badge(label: Text(unread > 9 ? '+9' : '$unread'), child: icon);
   }
 }

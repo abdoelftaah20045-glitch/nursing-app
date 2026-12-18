@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
-import '../../core/theme/app_theme.dart';
+import '../../core/theme/design_tokens.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/provider_match.dart';
@@ -167,11 +167,20 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                   }
 
                   return ListView.separated(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: matches.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 8),
+                    padding: AppSpacing.screen,
+                    itemCount: matches.length + 1,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: AppSpacing.s),
                     itemBuilder: (context, index) {
-                      final match = matches[index];
+                      if (index == 0) {
+                        return Text(
+                          l10n.searchResultsCount(matches.length),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        );
+                      }
+                      final match = matches[index - 1];
                       return Card(
                         clipBehavior: Clip.antiAlias,
                         child: InkWell(
@@ -190,20 +199,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                                       radius: 22,
                                       backgroundColor:
                                           theme.colorScheme.primaryContainer,
-                                      child: Text(
-                                        match.displayName.isEmpty
-                                            ? '•'
-                                            : match
-                                                  .displayName
-                                                  .characters
-                                                  .first,
-                                        style: theme.textTheme.titleMedium
-                                            ?.copyWith(
-                                              fontFamily: AppTheme.fontFamily,
-                                              color: theme
-                                                  .colorScheme
-                                                  .onPrimaryContainer,
-                                            ),
+                                      child: Icon(
+                                        Icons.person_rounded,
+                                        size: AppSizes.iconLarge,
+                                        color: theme
+                                            .colorScheme
+                                            .onPrimaryContainer,
                                       ),
                                     ),
                                     const SizedBox(width: 12),
@@ -299,10 +300,34 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                                       ),
                                   ],
                                 ),
-                                const SizedBox(height: 10),
+                                const SizedBox(height: AppSpacing.s),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.person_outline_rounded,
+                                      size: AppSizes.icon,
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                    const SizedBox(width: AppSpacing.xs),
+                                    Text(
+                                      l10n.searchViewProfile,
+                                      style: theme.textTheme.labelMedium
+                                          ?.copyWith(
+                                            color: theme.colorScheme.primary,
+                                          ),
+                                    ),
+                                    const Spacer(),
+                                    Icon(
+                                      Icons.chevron_left,
+                                      size: AppSizes.icon,
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: AppSpacing.s),
                                 SizedBox(
                                   width: double.infinity,
-                                  child: FilledButton.tonal(
+                                  child: FilledButton(
                                     onPressed: () => context.push(
                                       '${Routes.searchBooking}?provider=${match.providerId}',
                                     ),

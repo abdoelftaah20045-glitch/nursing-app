@@ -1081,6 +1081,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchBookAction => 'Book the visit';
 
   @override
+  String searchResultsCount(Object count) {
+    return '$count nurses available';
+  }
+
+  @override
+  String get searchViewProfile => 'View full profile';
+
+  @override
   String get nursePublicTitle => 'Nurse profile';
 
   @override

@@ -352,6 +352,8 @@
   "reasonVerified": "Verifiziert",
   "reasonAvailability": "Hat verfügbare Zeiten",
   "searchBookAction": "Besuch buchen",
+  "searchResultsCount": "{count} Pflegekräfte verfügbar",
+  "searchViewProfile": "Vollständiges Profil",
   "nursePublicTitle": "Pflegekraft-Profil",
   "nursePublicBook": "Besuch buchen",
   "nursePublicMissing": "Dieser Anbieter ist nicht verfügbar",
