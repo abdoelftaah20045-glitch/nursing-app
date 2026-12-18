@@ -45,6 +45,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authTagline => 'رعاية تمريض موثوقة في بيتك';
 
   @override
+  String get demoModeBanner => 'نسخة تجريبية — بيانات وهمية للعرض فقط';
+
+  @override
   String get authTermsNote =>
       'بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.';
 

@@ -15,6 +15,7 @@
   "commonOfflineAction": "Prüfe die Verbindung und versuche es erneut",
   "authSignInTitle": "Anmelden",
   "authTagline": "Vertrauensvolle Pflege zu Hause",
+  "demoModeBanner": "Demo-Version — nur Beispieldaten",
   "authTermsNote": "Wenn du fortfährst, stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.",
   "authSignInSubtitle": "Mit E-Mail und Passwort",
   "authEmailLabel": "E-Mail",

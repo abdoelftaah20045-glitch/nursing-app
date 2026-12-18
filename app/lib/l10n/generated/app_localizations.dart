@@ -173,6 +173,12 @@ abstract class AppLocalizations {
   /// **'رعاية تمريض موثوقة في بيتك'**
   String get authTagline;
 
+  /// No description provided for @demoModeBanner.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة تجريبية — بيانات وهمية للعرض فقط'**
+  String get demoModeBanner;
+
   /// No description provided for @authTermsNote.
   ///
   /// In ar, this message translates to:

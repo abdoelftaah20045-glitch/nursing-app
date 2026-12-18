@@ -15,6 +15,7 @@
   "commonOfflineAction": "تحقق من الاتصال وأعد المحاولة",
   "authSignInTitle": "تسجيل الدخول",
   "authTagline": "رعاية تمريض موثوقة في بيتك",
+  "demoModeBanner": "نسخة تجريبية — بيانات وهمية للعرض فقط",
   "authTermsNote": "بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.",
   "authSignInSubtitle": "بالبريد الإلكتروني وكلمة المرور",
   "authEmailLabel": "البريد الإلكتروني",

@@ -16,6 +16,7 @@ import '../data/repositories/supabase_notifications_repository.dart';
 import '../data/repositories/profile_repository.dart';
 import '../data/repositories/supabase_auth_repository.dart';
 import '../data/repositories/supabase_profile_repository.dart';
+import '../data/demo/demo_backend.dart';
 import 'config/app_environment.dart';
 import '../data/repositories/catalog_admin_repository.dart';
 import '../data/repositories/catalog_repository.dart';
@@ -46,6 +47,10 @@ final appEnvironmentProvider = Provider<AppEnvironment>(
   ),
 );
 
+/// وضع العرض التجريبي: بيانات محلية في الذاكرة بدل Supabase.
+/// يُفعّل تلقائيًا لما إعدادات الخادم مش موجودة، ويرجع لحاله بمجرد ضبطها.
+final demoModeProvider = Provider<bool>((ref) => false);
+
 /// عميل Supabase الوحيد في التطبيق. تُستبدل في الاختبارات ببديل محلي.
 final supabaseClientProvider = Provider<SupabaseClient>(
   (ref) =>
@@ -53,11 +58,15 @@ final supabaseClientProvider = Provider<SupabaseClient>(
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => SupabaseAuthRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.auth
+      : SupabaseAuthRepository(ref.watch(supabaseClientProvider)),
 );
 
 final profileRepositoryProvider = Provider<ProfileRepository>(
-  (ref) => SupabaseProfileRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.profiles
+      : SupabaseProfileRepository(ref.watch(supabaseClientProvider)),
 );
 
 final sharedPreferencesProvider = FutureProvider<SharedPreferences>(
@@ -69,27 +78,39 @@ final connectivityServiceProvider = Provider<ConnectivityService>(
 );
 
 final notificationsRepositoryProvider = Provider<NotificationsRepository>(
-  (ref) => SupabaseNotificationsRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.notifications
+      : SupabaseNotificationsRepository(ref.watch(supabaseClientProvider)),
 );
 
 final complaintsRepositoryProvider = Provider<ComplaintsRepository>(
-  (ref) => SupabaseComplaintsRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.complaints
+      : SupabaseComplaintsRepository(ref.watch(supabaseClientProvider)),
 );
 
 final patientRepositoryProvider = Provider<PatientRepository>(
-  (ref) => SupabasePatientRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.patient
+      : SupabasePatientRepository(ref.watch(supabaseClientProvider)),
 );
 
 final bookingsRepositoryProvider = Provider<BookingsRepository>(
-  (ref) => SupabaseBookingsRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.bookings
+      : SupabaseBookingsRepository(ref.watch(supabaseClientProvider)),
 );
 
 final nurseRepositoryProvider = Provider<NurseRepository>(
-  (ref) => SupabaseNurseRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.nurse
+      : SupabaseNurseRepository(ref.watch(supabaseClientProvider)),
 );
 
 final storageRepositoryProvider = Provider<StorageRepository>(
-  (ref) => SupabaseStorageRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.storage
+      : SupabaseStorageRepository(ref.watch(supabaseClientProvider)),
 );
 
 final documentsRepositoryProvider = Provider<DocumentsRepository>(
@@ -104,23 +125,33 @@ final mediaPickerProvider = Provider<MediaPicker>(
 );
 
 final institutionRepositoryProvider = Provider<InstitutionRepository>(
-  (ref) => SupabaseInstitutionRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.institution
+      : SupabaseInstitutionRepository(ref.watch(supabaseClientProvider)),
 );
 
 final catalogRepositoryProvider = Provider<CatalogRepository>(
-  (ref) => SupabaseCatalogRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.catalog
+      : SupabaseCatalogRepository(ref.watch(supabaseClientProvider)),
 );
 
 final matchingRepositoryProvider = Provider<MatchingRepository>(
-  (ref) => SupabaseMatchingRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.matching
+      : SupabaseMatchingRepository(ref.watch(supabaseClientProvider)),
 );
 
 final commissionRepositoryProvider = Provider<CommissionRepository>(
-  (ref) => SupabaseCommissionRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.commission
+      : SupabaseCommissionRepository(ref.watch(supabaseClientProvider)),
 );
 
 final directoryRepositoryProvider = Provider<DirectoryRepository>(
-  (ref) => SupabaseDirectoryRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.directory
+      : SupabaseDirectoryRepository(ref.watch(supabaseClientProvider)),
 );
 
 final locationServiceProvider = Provider<LocationService>(
@@ -128,9 +159,13 @@ final locationServiceProvider = Provider<LocationService>(
 );
 
 final reviewsRepositoryProvider = Provider<ReviewsRepository>(
-  (ref) => SupabaseReviewsRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.reviews
+      : SupabaseReviewsRepository(ref.watch(supabaseClientProvider)),
 );
 
 final catalogAdminRepositoryProvider = Provider<CatalogAdminRepository>(
-  (ref) => SupabaseCatalogAdminRepository(ref.watch(supabaseClientProvider)),
+  (ref) => ref.watch(demoModeProvider)
+      ? DemoBackend.instance.catalogAdmin
+      : SupabaseCatalogAdminRepository(ref.watch(supabaseClientProvider)),
 );

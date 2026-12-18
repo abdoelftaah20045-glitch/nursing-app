@@ -705,7 +705,7 @@ class _PopularServicesState extends ConsumerState<_PopularServices> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 132,
+              height: 176,
               child: snapshot.connectionState != ConnectionState.done
                   ? const Center(child: CircularProgressIndicator())
                   : ListView.separated(

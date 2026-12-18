@@ -6,7 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// الاستثناء الوحيد: أسماء اللغات بلغتها (endonyms) في ملف واحد معروف.
 void main() {
   test('لا نصوص عربية مكتوبة داخل الكود خارج ملفات الترجمة', () {
+    // أسماء اللغات، وبيانات العرض التجريبي: محتوى بيانات لا نصوص واجهة.
     final allowed = <String>{'lib/core/localization/language_names.dart'};
+    const demoDataDir = 'lib/data/demo/';
 
     final arabicInQuotes = RegExp(
       "(['\"])[^'\"\\n]*[\\u0600-\\u06FF][^'\"\\n]*\\1",
@@ -14,6 +16,7 @@ void main() {
     final offenders = <String>[];
 
     for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity.path.startsWith(demoDataDir)) continue;
       if (entity is! File || !entity.path.endsWith('.dart')) continue;
       final path = entity.path.replaceAll('\\', '/');
       if (path.contains('/l10n/')) continue;

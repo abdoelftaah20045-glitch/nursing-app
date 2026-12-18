@@ -15,6 +15,7 @@
   "commonOfflineAction": "Check your connection and try again",
   "authSignInTitle": "Sign in",
   "authTagline": "Trusted nursing care at home",
+  "demoModeBanner": "Demo build — sample data only",
   "authTermsNote": "By continuing you agree to the terms of use and privacy policy.",
   "authSignInSubtitle": "With your email and password",
   "authEmailLabel": "Email",

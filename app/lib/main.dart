@@ -14,9 +14,14 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final environment = AppEnvironment.fromEnvironment();
-  final overrides = [appEnvironmentProvider.overrideWithValue(environment)];
+  // من غير إعدادات خادم: وضع العرض التجريبي ببيانات محلية في الذاكرة.
+  final demoMode = !environment.hasSupabase;
+  final overrides = [
+    appEnvironmentProvider.overrideWithValue(environment),
+    demoModeProvider.overrideWithValue(demoMode),
+  ];
 
-  if (environment.isValid) {
+  if (!demoMode && environment.isValid) {
     await Supabase.initialize(
       url: environment.supabaseUrl,
       anonKey: environment.supabaseAnonKey,

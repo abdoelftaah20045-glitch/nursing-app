@@ -14,7 +14,8 @@ class NursingApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final environment = ref.watch(appEnvironmentProvider);
-    if (!environment.isValid) {
+    final demoMode = ref.watch(demoModeProvider);
+    if (!environment.isValid && !demoMode) {
       return _MissingConfigApp(reason: environment.validationError ?? '');
     }
 
@@ -32,6 +33,9 @@ class NursingApp extends ConsumerWidget {
       supportedLocales: supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: router,
+      builder: (context, child) => demoMode
+          ? DemoModeBanner(child: child ?? const SizedBox.shrink())
+          : child ?? const SizedBox.shrink(),
     );
   }
 }
@@ -83,6 +87,61 @@ class _MissingConfigApp extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// شريط رقيق يقول بوضوح إن البيانات وهمية — يختفي تلقائيًا مع إعدادات الخادم.
+class DemoModeBanner extends StatelessWidget {
+  const DemoModeBanner({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final status = AppStatusColors.of(context);
+    return Material(
+      color: theme.scaffoldBackgroundColor,
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: status.warningSurface,
+            padding: EdgeInsets.fromLTRB(
+              12,
+              MediaQuery.paddingOf(context).top + 4,
+              12,
+              4,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.science_outlined, size: 15, color: status.warning),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    l10n.demoModeBanner,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: status.warning,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: MediaQuery.removePadding(
+              context: context,
+              removeTop: true,
+              child: child,
+            ),
+          ),
+        ],
       ),
     );
   }

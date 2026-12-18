@@ -46,6 +46,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authTagline => 'Vertrauensvolle Pflege zu Hause';
 
   @override
+  String get demoModeBanner => 'Demo-Version — nur Beispieldaten';
+
+  @override
   String get authTermsNote =>
       'Wenn du fortfährst, stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu.';
 

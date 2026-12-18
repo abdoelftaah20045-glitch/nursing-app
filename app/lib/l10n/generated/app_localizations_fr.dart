@@ -45,6 +45,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authTagline => 'Des soins infirmiers de confiance à domicile';
 
   @override
+  String get demoModeBanner => 'Version de démonstration — données fictives';
+
+  @override
   String get authTermsNote =>
       'En continuant, tu acceptes les conditions d\'utilisation et la politique de confidentialité.';
 

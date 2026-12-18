@@ -15,6 +15,7 @@
   "commonOfflineAction": "Comprueba tu conexión e inténtalo de nuevo",
   "authSignInTitle": "Iniciar sesión",
   "authTagline": "Cuidado de enfermería de confianza en casa",
+  "demoModeBanner": "Versión de demostración: solo datos de ejemplo",
   "authTermsNote": "Al continuar aceptas los términos de uso y la política de privacidad.",
   "authSignInSubtitle": "Con tu correo y contraseña",
   "authEmailLabel": "Correo electrónico",

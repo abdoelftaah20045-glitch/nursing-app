@@ -45,6 +45,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authTagline => 'Trusted nursing care at home';
 
   @override
+  String get demoModeBanner => 'Demo build — sample data only';
+
+  @override
   String get authTermsNote =>
       'By continuing you agree to the terms of use and privacy policy.';
 
