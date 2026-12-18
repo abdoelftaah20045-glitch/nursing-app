@@ -128,3 +128,37 @@ class AdminInstitutionRow {
         status: (map['status'] as String?) ?? 'pending',
       );
 }
+
+/// تذكرة دعم كما يراها الأدمن.
+class AdminTicketRow {
+  const AdminTicketRow({
+    required this.id,
+    required this.subject,
+    required this.category,
+    required this.status,
+    required this.openedByName,
+    required this.createdAt,
+  });
+
+  final String id;
+  final String subject;
+  final String category;
+  final String status;
+  final String openedByName;
+  final DateTime createdAt;
+
+  factory AdminTicketRow.fromMap(Map<String, dynamic> map) {
+    final opened = map['opened_by_profile'];
+    final openedMap = opened is Map ? Map<String, dynamic>.from(opened) : null;
+    return AdminTicketRow(
+      id: map['id'] as String,
+      subject: (map['subject'] as String?) ?? '—',
+      category: (map['category'] as String?) ?? 'other',
+      status: (map['status'] as String?) ?? 'open',
+      openedByName: (openedMap?['full_name'] as String?) ?? '—',
+      createdAt:
+          DateTime.tryParse((map['created_at'] as String?) ?? '')?.toLocal() ??
+          DateTime.fromMillisecondsSinceEpoch(0),
+    );
+  }
+}

@@ -6,6 +6,7 @@ import 'package:nursing_app/data/demo/demo_admin_console_repository.dart';
 import 'package:nursing_app/data/models/admin_console.dart';
 import 'package:nursing_app/features/admin/admin_overview_page.dart';
 import 'package:nursing_app/features/admin/admin_institutions_page.dart';
+import 'package:nursing_app/features/admin/admin_tickets_page.dart';
 import 'package:nursing_app/features/admin/admin_providers_page.dart';
 import 'package:nursing_app/l10n/generated/app_localizations.dart';
 
@@ -181,5 +182,27 @@ void main() {
 
     expect(find.text(l10n.adminInstitutionUpdated), findsOneWidget);
     expect(find.text(l10n.adminInstitutionsEmpty), findsOneWidget);
+  });
+
+  testWidgets('إغلاق تذكرة دعم يزيلها من قائمة المفتوحة', (tester) async {
+    tester.view.physicalSize = const Size(412, 892);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(_wrap(const AdminTicketsPage()));
+    await tester.pumpAndSettle();
+
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(AdminTicketsPage)),
+    );
+
+    expect(find.text('الحجز اتأخر'), findsOneWidget);
+
+    await tester.tap(find.text(l10n.adminCloseTicket));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.adminTicketClosed), findsOneWidget);
+    expect(find.text(l10n.adminTicketsEmpty), findsOneWidget);
   });
 }

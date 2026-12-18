@@ -512,5 +512,16 @@
   "adminInstitutionStatusSuspended": "موقوفة",
   "adminInstitutionStatusClosed": "مغلقة",
   "adminInstitutionReason": "سبب التعليق",
-  "adminInstitutionUpdated": "تم تحديث حالة المؤسسة"
+  "adminInstitutionUpdated": "تم تحديث حالة المؤسسة",
+  "adminTicketsTitle": "تذاكر الدعم",
+  "adminTicketsEmpty": "لا توجد تذاكر في هذه الحالة",
+  "adminTicketStatusOpen": "مفتوحة",
+  "adminTicketStatusInReview": "قيد المراجعة",
+  "adminTicketStatusResolved": "تم الحل",
+  "adminTicketStatusClosed": "مغلقة",
+  "adminReply": "رد",
+  "adminInternalNote": "ملاحظة داخلية",
+  "adminReplySent": "تم إرسال الرد",
+  "adminCloseTicket": "إغلاق التذكرة",
+  "adminTicketClosed": "تم إغلاق التذكرة"
 }

@@ -3112,6 +3112,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تم تحديث حالة المؤسسة'**
   String get adminInstitutionUpdated;
+
+  /// No description provided for @adminTicketsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذاكر الدعم'**
+  String get adminTicketsTitle;
+
+  /// No description provided for @adminTicketsEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تذاكر في هذه الحالة'**
+  String get adminTicketsEmpty;
+
+  /// No description provided for @adminTicketStatusOpen.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوحة'**
+  String get adminTicketStatusOpen;
+
+  /// No description provided for @adminTicketStatusInReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get adminTicketStatusInReview;
+
+  /// No description provided for @adminTicketStatusResolved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحل'**
+  String get adminTicketStatusResolved;
+
+  /// No description provided for @adminTicketStatusClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة'**
+  String get adminTicketStatusClosed;
+
+  /// No description provided for @adminReply.
+  ///
+  /// In ar, this message translates to:
+  /// **'رد'**
+  String get adminReply;
+
+  /// No description provided for @adminInternalNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة داخلية'**
+  String get adminInternalNote;
+
+  /// No description provided for @adminReplySent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرسال الرد'**
+  String get adminReplySent;
+
+  /// No description provided for @adminCloseTicket.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق التذكرة'**
+  String get adminCloseTicket;
+
+  /// No description provided for @adminTicketClosed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إغلاق التذكرة'**
+  String get adminTicketClosed;
 }
 
 class _AppLocalizationsDelegate

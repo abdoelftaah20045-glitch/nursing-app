@@ -27,6 +27,7 @@ abstract final class Routes {
   static const String adminOverview = '/admin';
   static const String adminProviders = '/admin/providers';
   static const String adminInstitutions = '/admin/institutions';
+  static const String adminTickets = '/admin/tickets';
   static const String commissionRules = '/admin/commission-rules';
   static const String directory = '/institutions';
   static const String adminCatalog = '/admin/catalog';

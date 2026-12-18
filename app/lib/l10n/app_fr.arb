@@ -512,5 +512,16 @@
   "adminInstitutionStatusSuspended": "Suspendu",
   "adminInstitutionStatusClosed": "Fermé",
   "adminInstitutionReason": "Motif",
-  "adminInstitutionUpdated": "Établissement mis à jour"
+  "adminInstitutionUpdated": "Établissement mis à jour",
+  "adminTicketsTitle": "Tickets de support",
+  "adminTicketsEmpty": "Aucun ticket dans cet état",
+  "adminTicketStatusOpen": "Ouvert",
+  "adminTicketStatusInReview": "En cours",
+  "adminTicketStatusResolved": "Résolu",
+  "adminTicketStatusClosed": "Fermé",
+  "adminReply": "Répondre",
+  "adminInternalNote": "Note interne",
+  "adminReplySent": "Réponse envoyée",
+  "adminCloseTicket": "Fermer le ticket",
+  "adminTicketClosed": "Ticket fermé"
 }

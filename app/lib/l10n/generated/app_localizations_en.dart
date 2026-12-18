@@ -1587,4 +1587,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminInstitutionUpdated => 'Institution updated';
+
+  @override
+  String get adminTicketsTitle => 'Support tickets';
+
+  @override
+  String get adminTicketsEmpty => 'No tickets in this state';
+
+  @override
+  String get adminTicketStatusOpen => 'Open';
+
+  @override
+  String get adminTicketStatusInReview => 'In review';
+
+  @override
+  String get adminTicketStatusResolved => 'Resolved';
+
+  @override
+  String get adminTicketStatusClosed => 'Closed';
+
+  @override
+  String get adminReply => 'Reply';
+
+  @override
+  String get adminInternalNote => 'Internal note';
+
+  @override
+  String get adminReplySent => 'Reply sent';
+
+  @override
+  String get adminCloseTicket => 'Close ticket';
+
+  @override
+  String get adminTicketClosed => 'Ticket closed';
 }

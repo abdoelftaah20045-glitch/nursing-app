@@ -1576,4 +1576,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get adminInstitutionUpdated => 'تم تحديث حالة المؤسسة';
+
+  @override
+  String get adminTicketsTitle => 'تذاكر الدعم';
+
+  @override
+  String get adminTicketsEmpty => 'لا توجد تذاكر في هذه الحالة';
+
+  @override
+  String get adminTicketStatusOpen => 'مفتوحة';
+
+  @override
+  String get adminTicketStatusInReview => 'قيد المراجعة';
+
+  @override
+  String get adminTicketStatusResolved => 'تم الحل';
+
+  @override
+  String get adminTicketStatusClosed => 'مغلقة';
+
+  @override
+  String get adminReply => 'رد';
+
+  @override
+  String get adminInternalNote => 'ملاحظة داخلية';
+
+  @override
+  String get adminReplySent => 'تم إرسال الرد';
+
+  @override
+  String get adminCloseTicket => 'إغلاق التذكرة';
+
+  @override
+  String get adminTicketClosed => 'تم إغلاق التذكرة';
 }

@@ -512,5 +512,16 @@
   "adminInstitutionStatusSuspended": "Suspended",
   "adminInstitutionStatusClosed": "Closed",
   "adminInstitutionReason": "Reason",
-  "adminInstitutionUpdated": "Institution updated"
+  "adminInstitutionUpdated": "Institution updated",
+  "adminTicketsTitle": "Support tickets",
+  "adminTicketsEmpty": "No tickets in this state",
+  "adminTicketStatusOpen": "Open",
+  "adminTicketStatusInReview": "In review",
+  "adminTicketStatusResolved": "Resolved",
+  "adminTicketStatusClosed": "Closed",
+  "adminReply": "Reply",
+  "adminInternalNote": "Internal note",
+  "adminReplySent": "Reply sent",
+  "adminCloseTicket": "Close ticket",
+  "adminTicketClosed": "Ticket closed"
 }

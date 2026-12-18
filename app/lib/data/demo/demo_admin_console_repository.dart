@@ -98,6 +98,48 @@ class DemoAdminConsoleRepository implements AdminConsoleRepository {
     );
   }
 
+  final List<AdminTicketRow> _tickets = [
+    AdminTicketRow(
+      id: 't1',
+      subject: 'الحجز اتأخر',
+      category: 'booking',
+      status: 'open',
+      openedByName: 'منى عبد الرحمن',
+      createdAt: DateTime.utc(2026, 12, 18, 8, 15),
+    ),
+  ];
+
+  @override
+  Future<List<AdminTicketRow>> fetchTickets({String? status}) async =>
+      List.unmodifiable(
+        status == null ? _tickets : _tickets.where((t) => t.status == status),
+      );
+
+  @override
+  Future<void> replyToTicket({
+    required String ticketId,
+    required String body,
+    bool internal = false,
+  }) async {}
+
+  @override
+  Future<void> updateTicket({
+    required String ticketId,
+    required String status,
+  }) async {
+    final index = _tickets.indexWhere((t) => t.id == ticketId);
+    if (index == -1) return;
+    final current = _tickets[index];
+    _tickets[index] = AdminTicketRow(
+      id: current.id,
+      subject: current.subject,
+      category: current.category,
+      status: status,
+      openedByName: current.openedByName,
+      createdAt: current.createdAt,
+    );
+  }
+
   final List<AdminInstitutionRow> _institutions = [
     const AdminInstitutionRow(
       id: 'i1',

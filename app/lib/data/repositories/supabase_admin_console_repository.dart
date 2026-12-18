@@ -125,6 +125,67 @@ class SupabaseAdminConsoleRepository implements AdminConsoleRepository {
   }
 
   @override
+  Future<List<AdminTicketRow>> fetchTickets({String? status}) async {
+    try {
+      var query = _client
+          .from('support_tickets')
+          .select(
+            'id, subject, category, status, created_at, opened_by_profile:profiles!support_tickets_opened_by_fkey(full_name)',
+          );
+      if (status != null) {
+        query = query.eq('status', status);
+      }
+      final rows = await query.order('created_at', ascending: false).limit(200);
+      return rows
+          .map(
+            (row) =>
+                AdminTicketRow.fromMap(Map<String, dynamic>.from(row as Map)),
+          )
+          .toList(growable: false);
+    } catch (error) {
+      throw AdminConsoleFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> replyToTicket({
+    required String ticketId,
+    required String body,
+    bool internal = false,
+  }) async {
+    try {
+      final userId = _client.auth.currentUser?.id;
+      if (userId == null) {
+        throw const AdminConsoleFailure(detail: 'no session');
+      }
+      await _client.from('support_ticket_messages').insert({
+        'ticket_id': ticketId,
+        'author_profile_id': userId,
+        'body': body,
+        'is_internal': internal,
+      });
+    } catch (error) {
+      if (error is AdminConsoleFailure) rethrow;
+      throw AdminConsoleFailure(detail: error.toString());
+    }
+  }
+
+  @override
+  Future<void> updateTicket({
+    required String ticketId,
+    required String status,
+  }) async {
+    try {
+      await _client.rpc(
+        'admin_update_ticket',
+        params: {'p_ticket_id': ticketId, 'p_status': status},
+      );
+    } catch (error) {
+      throw AdminConsoleFailure(detail: error.toString());
+    }
+  }
+
+  @override
   Future<void> setInstitutionStatus({
     required String institutionId,
     required String status,

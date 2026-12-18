@@ -228,6 +228,16 @@ class _RoleBody extends StatelessWidget {
           const SizedBox(height: 12),
           Card(
             child: ListTile(
+              leading: const Icon(Icons.support_agent_outlined),
+              title: Text(l10n.adminTicketsTitle),
+              subtitle: Text(l10n.adminTicketStatusOpen),
+              trailing: const Icon(Icons.chevron_left),
+              onTap: () => context.push(Routes.adminTickets),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
               leading: const Icon(Icons.category_outlined),
               title: Text(l10n.adminCatalogTitle),
               subtitle: Text(l10n.adminAddService),
