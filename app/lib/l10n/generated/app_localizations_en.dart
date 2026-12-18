@@ -600,6 +600,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nurseProfileTitle => 'My professional profile';
 
   @override
+  String get nurseVerifiedBadge => 'Verified';
+
+  @override
+  String get nursePendingBadge => 'Verification pending';
+
+  @override
+  String get nurseStatYears => 'Years of experience';
+
+  @override
+  String get nurseStatServices => 'Services';
+
+  @override
+  String get nurseStatCredentials => 'Credentials';
+
+  @override
   String get nurseNoProviderTitle => 'No professional profile yet';
 
   @override

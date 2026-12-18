@@ -603,6 +603,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nurseProfileTitle => 'Mon profil professionnel';
 
   @override
+  String get nurseVerifiedBadge => 'Vérifié';
+
+  @override
+  String get nursePendingBadge => 'Vérification en cours';
+
+  @override
+  String get nurseStatYears => 'Années d\'expérience';
+
+  @override
+  String get nurseStatServices => 'Services';
+
+  @override
+  String get nurseStatCredentials => 'Diplômes';
+
+  @override
   String get nurseNoProviderTitle => 'Pas encore de profil professionnel';
 
   @override

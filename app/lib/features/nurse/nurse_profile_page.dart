@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../core/services/media_picker.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/nurse_profile.dart';
 import '../../data/repositories/documents_repository.dart';
@@ -392,18 +393,16 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Center(
-                        child: Stack(
-                          alignment: AlignmentDirectional.bottomEnd,
-                          children: [
-                            _avatar(context),
-                            IconButton.filledTonal(
-                              tooltip: l10n.nurseAvatarChange,
-                              onPressed: () => _pickAvatar(bundle.providerId!),
-                              icon: const Icon(Icons.photo_camera_outlined),
-                            ),
-                          ],
-                        ),
+                      _NurseHeader(
+                        avatar: _avatar(context),
+                        name:
+                            ref.watch(sessionProvider).value?.displayName ?? '',
+                        verified: verified,
+                        yearsExperience: bundle.profile?.yearsExperience ?? 0,
+                        servicesCount: bundle.credentials.length,
+                        credentialsCount: bundle.credentials.length,
+                        onChangeAvatar: () => _pickAvatar(bundle.providerId!),
+                        changeAvatarTooltip: l10n.nurseAvatarChange,
                       ),
                       const SizedBox(height: 16),
                       Card(
@@ -559,6 +558,157 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// رأس الملف المهني: غلاف أزرق + صورة + شارة التحقق + صف أرقام حقيقية.
+class _NurseHeader extends StatelessWidget {
+  const _NurseHeader({
+    required this.avatar,
+    required this.name,
+    required this.verified,
+    required this.yearsExperience,
+    required this.servicesCount,
+    required this.credentialsCount,
+    required this.onChangeAvatar,
+    required this.changeAvatarTooltip,
+  });
+
+  final Widget avatar;
+  final String name;
+  final bool verified;
+  final int yearsExperience;
+  final int servicesCount;
+  final int credentialsCount;
+  final VoidCallback onChangeAvatar;
+  final String changeAvatarTooltip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final status = AppStatusColors.of(context);
+
+    return Column(
+      children: [
+        Container(
+          height: 104,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.topStart,
+              end: AlignmentDirectional.bottomEnd,
+              colors: [theme.colorScheme.primary, AppColors.brandDark],
+            ),
+          ),
+        ),
+        Transform.translate(
+          offset: const Offset(0, -38),
+          child: Column(
+            children: [
+              Stack(
+                alignment: AlignmentDirectional.bottomEnd,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      color: theme.scaffoldBackgroundColor,
+                      shape: BoxShape.circle,
+                    ),
+                    child: avatar,
+                  ),
+                  IconButton.filledTonal(
+                    tooltip: changeAvatarTooltip,
+                    onPressed: onChangeAvatar,
+                    icon: const Icon(Icons.photo_camera_outlined),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(name, style: theme.textTheme.titleLarge),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: verified
+                      ? status.successSurface
+                      : status.warningSurface,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  verified ? l10n.nurseVerifiedBadge : l10n.nursePendingBadge,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: verified ? status.success : status.warning,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                decoration: BoxDecoration(
+                  color: theme.cardColor,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: theme.colorScheme.outlineVariant),
+                ),
+                child: Row(
+                  children: [
+                    _Stat(
+                      value: '$yearsExperience',
+                      label: l10n.nurseStatYears,
+                    ),
+                    _Stat(
+                      value: '$servicesCount',
+                      label: l10n.nurseStatServices,
+                    ),
+                    _Stat(
+                      value: '$credentialsCount',
+                      label: l10n.nurseStatCredentials,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// رقم وتسميته داخل صف الأرقام.
+class _Stat extends StatelessWidget {
+  const _Stat({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: theme.colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
       ),
     );
   }

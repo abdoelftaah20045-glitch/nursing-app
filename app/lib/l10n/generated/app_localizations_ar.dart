@@ -592,6 +592,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nurseProfileTitle => 'ملفي المهني';
 
   @override
+  String get nurseVerifiedBadge => 'موثّق';
+
+  @override
+  String get nursePendingBadge => 'قيد التوثيق';
+
+  @override
+  String get nurseStatYears => 'سنوات الخبرة';
+
+  @override
+  String get nurseStatServices => 'خدمات';
+
+  @override
+  String get nurseStatCredentials => 'مؤهلات';
+
+  @override
   String get nurseNoProviderTitle => 'لا يوجد ملف مهني بعد';
 
   @override

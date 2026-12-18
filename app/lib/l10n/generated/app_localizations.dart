@@ -1217,6 +1217,36 @@ abstract class AppLocalizations {
   /// **'ملفي المهني'**
   String get nurseProfileTitle;
 
+  /// No description provided for @nurseVerifiedBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'موثّق'**
+  String get nurseVerifiedBadge;
+
+  /// No description provided for @nursePendingBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التوثيق'**
+  String get nursePendingBadge;
+
+  /// No description provided for @nurseStatYears.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنوات الخبرة'**
+  String get nurseStatYears;
+
+  /// No description provided for @nurseStatServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'خدمات'**
+  String get nurseStatServices;
+
+  /// No description provided for @nurseStatCredentials.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤهلات'**
+  String get nurseStatCredentials;
+
   /// No description provided for @nurseNoProviderTitle.
   ///
   /// In ar, this message translates to:
