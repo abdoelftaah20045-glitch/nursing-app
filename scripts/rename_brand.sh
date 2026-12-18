@@ -5,6 +5,7 @@
 # الاستخدام:
 #   ./scripts/rename_brand.sh "سترنا" "Setrna"
 #   ./scripts/rename_brand.sh "سترنا" "Setrna" --logo path/to/logo.png
+#   ./scripts/rename_brand.sh "اسم مؤقت" "Temp" --de "..." --es "..." --fr "..."  (لاسم وصفي مترجم)
 #
 # ماذا يغيّر:
 #   - appTitle في ملفات الترجمة الخمسة (ar بالاسم العربي، والباقي بالاسم اللاتيني)
@@ -26,9 +27,13 @@ EN_NAME="$2"
 shift 2
 
 LOGO=""
+DE_NAME=""; ES_NAME=""; FR_NAME=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --logo) LOGO="${2:-}"; shift 2 ;;
+    --de) DE_NAME="${2:-}"; shift 2 ;;
+    --es) ES_NAME="${2:-}"; shift 2 ;;
+    --fr) FR_NAME="${2:-}"; shift 2 ;;
     *) echo "خيار غير معروف: $1" >&2; exit 2 ;;
   esac
 done
@@ -37,11 +42,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="$ROOT/app"
 
 echo "== تحديث ملفات الترجمة =="
-python3 - "$APP" "$AR_NAME" "$EN_NAME" <<'PY'
+python3 - "$APP" "$AR_NAME" "$EN_NAME" "${DE_NAME:-$EN_NAME}" "${ES_NAME:-$EN_NAME}" "${FR_NAME:-$EN_NAME}" <<'PY'
 import json, sys, collections, pathlib
 
-app, ar_name, en_name = sys.argv[1], sys.argv[2], sys.argv[3]
-values = {'ar': ar_name, 'en': en_name, 'de': en_name, 'es': en_name, 'fr': en_name}
+app, ar_name, en_name, de_name, es_name, fr_name = sys.argv[1:7]
+values = {'ar': ar_name, 'en': en_name, 'de': de_name, 'es': es_name, 'fr': fr_name}
 for lang, name in values.items():
     path = pathlib.Path(app) / 'lib' / 'l10n' / f'app_{lang}.arb'
     data = json.loads(path.read_text(), object_pairs_hook=collections.OrderedDict)
