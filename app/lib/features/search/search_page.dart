@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/state_views.dart';
 import '../../data/models/provider_match.dart';
@@ -190,6 +191,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                                           : match.displayName.characters.first,
                                       style: theme.textTheme.titleMedium
                                           ?.copyWith(
+                                            fontFamily: AppTheme.fontFamily,
                                             color: theme
                                                 .colorScheme
                                                 .onPrimaryContainer,

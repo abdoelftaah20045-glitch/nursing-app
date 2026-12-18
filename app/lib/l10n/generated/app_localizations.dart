@@ -557,6 +557,24 @@ abstract class AppLocalizations {
   /// **'خدمات شائعة'**
   String get homePopularServices;
 
+  /// No description provided for @homeAvailableNurses.
+  ///
+  /// In ar, this message translates to:
+  /// **'ممرضون متاحون الآن'**
+  String get homeAvailableNurses;
+
+  /// No description provided for @homeAvailableNursesEmpty.
+  ///
+  /// In ar, this message translates to:
+  /// **'مفيش ممرض متاح للحجز دلوقتي — جرّب البحث بعد شوية.'**
+  String get homeAvailableNursesEmpty;
+
+  /// No description provided for @homeRepeatBookings.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز زيارة سابقة تاني'**
+  String get homeRepeatBookings;
+
   /// No description provided for @homeSeeAll.
   ///
   /// In ar, this message translates to:

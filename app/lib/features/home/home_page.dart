@@ -10,6 +10,7 @@ import '../../data/models/account.dart';
 import '../../data/models/booking_summary.dart';
 import '../../data/models/institution_directory.dart';
 import '../../data/models/patient_profile.dart';
+import '../../data/models/provider_match.dart';
 import '../../data/models/service_catalog.dart';
 import '../../data/models/user_role.dart';
 import '../../data/repositories/profile_repository.dart';
@@ -135,6 +136,9 @@ class _RoleBody extends StatelessWidget {
           const _PopularServices(),
           const SizedBox(height: 20),
           const _TrustedInstitutions(),
+          const SizedBox(height: 20),
+          const _AvailableNurses(),
+          const _RepeatBookings(),
           const SizedBox(height: 20),
           const _HealthFileCard(),
           const SizedBox(height: 16),
@@ -1000,6 +1004,259 @@ class _SectionHeader extends StatelessWidget {
         Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
         TextButton(onPressed: onAction, child: Text(actionLabel)),
       ],
+    );
+  }
+}
+
+/// «ممرضون متاحون الآن»: من البحث الحقيقي، وحالة فاضية مفيدة لو مفيش.
+class _AvailableNurses extends ConsumerStatefulWidget {
+  const _AvailableNurses();
+
+  @override
+  ConsumerState<_AvailableNurses> createState() => _AvailableNursesState();
+}
+
+class _AvailableNursesState extends ConsumerState<_AvailableNurses> {
+  Future<List<ProviderMatch>>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = ref.read(matchingRepositoryProvider).search(limit: 6);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return FutureBuilder<List<ProviderMatch>>(
+      future: _future,
+      builder: (context, snapshot) {
+        final matches = snapshot.data ?? const <ProviderMatch>[];
+        final loading = snapshot.connectionState != ConnectionState.done;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _SectionHeader(
+              title: l10n.homeAvailableNurses,
+              actionLabel: l10n.homeSeeAll,
+              onAction: () => context.push(Routes.search),
+            ),
+            const SizedBox(height: 10),
+            if (loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (matches.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      Icon(
+                        Icons.person_search_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.homeAvailableNursesEmpty,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      const SizedBox(height: 10),
+                      OutlinedButton(
+                        onPressed: () => context.push(Routes.search),
+                        child: Text(l10n.searchTitle),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              SizedBox(
+                height: 128,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: matches.length,
+                  separatorBuilder: (_, _) => const SizedBox(width: 10),
+                  itemBuilder: (context, index) {
+                    final match = matches[index];
+                    return SizedBox(
+                      width: 190,
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: theme.cardColor,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: theme.colorScheme.outlineVariant,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 16,
+                                  backgroundColor:
+                                      theme.colorScheme.primaryContainer,
+                                  child: Text(
+                                    match.displayName.isEmpty
+                                        ? '•'
+                                        : match.displayName.characters.first,
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      color:
+                                          theme.colorScheme.onPrimaryContainer,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    match.displayName,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const Spacer(),
+                            Text(
+                              [
+                                if (match.rating > 0)
+                                  '★ ${match.rating.toStringAsFixed(1)}',
+                                if (match.distanceBand != null)
+                                  l10n.searchDistanceBand(match.distanceBand!),
+                              ].join(' • '),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            if (match.priceMinor != null)
+                              Text(
+                                formatMinor(match.priceMinor!, match.currency),
+                                style: theme.textTheme.titleSmall?.copyWith(
+                                  color: theme.colorScheme.primary,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// «احجز زيارة سابقة تاني»: من الحجوزات المكتملة فعليًا.
+class _RepeatBookings extends ConsumerStatefulWidget {
+  const _RepeatBookings();
+
+  @override
+  ConsumerState<_RepeatBookings> createState() => _RepeatBookingsState();
+}
+
+class _RepeatBookingsState extends ConsumerState<_RepeatBookings> {
+  Future<List<BookingSummary>>? _future;
+
+  @override
+  void initState() {
+    super.initState();
+    final userId = ref.read(sessionProvider).value?.session?.userId;
+    _future = userId == null
+        ? Future.value(const <BookingSummary>[])
+        : ref.read(bookingsRepositoryProvider).fetchForPatient(userId);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+
+    return FutureBuilder<List<BookingSummary>>(
+      future: _future,
+      builder: (context, snapshot) {
+        final done = (snapshot.data ?? const <BookingSummary>[])
+            .where((booking) => booking.status == 'completed')
+            .toList(growable: false);
+        if (snapshot.connectionState != ConnectionState.done || done.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 20),
+            _SectionHeader(
+              title: l10n.homeRepeatBookings,
+              actionLabel: l10n.homeSeeAll,
+              onAction: () => context.go(Routes.bookings),
+            ),
+            const SizedBox(height: 10),
+            SizedBox(
+              height: 96,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: done.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  final booking = done[index];
+                  return SizedBox(
+                    width: 200,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(18),
+                      onTap: () => context.go(Routes.bookings),
+                      child: Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: theme.cardColor,
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border.all(
+                            color: theme.colorScheme.outlineVariant,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              booking.serviceName ?? booking.bookingNumber,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleSmall,
+                            ),
+                            const Spacer(),
+                            if (booking.providerName != null)
+                              Text(
+                                booking.providerName!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

@@ -248,6 +248,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homePopularServices => 'خدمات شائعة';
 
   @override
+  String get homeAvailableNurses => 'ممرضون متاحون الآن';
+
+  @override
+  String get homeAvailableNursesEmpty =>
+      'مفيش ممرض متاح للحجز دلوقتي — جرّب البحث بعد شوية.';
+
+  @override
+  String get homeRepeatBookings => 'احجز زيارة سابقة تاني';
+
+  @override
   String get homeSeeAll => 'الكل';
 
   @override

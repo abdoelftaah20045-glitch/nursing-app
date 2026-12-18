@@ -204,7 +204,7 @@ void main() {
         ),
         preferences: {'app_theme_mode': mode},
       );
-      await tester.tap(find.text('ابحث عن ممرض').first);
+      await tester.tap(find.text('اطلب ممرض الآن'));
       await shoot(tester, '${mode}_search');
     });
 

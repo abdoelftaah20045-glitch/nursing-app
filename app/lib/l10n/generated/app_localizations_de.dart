@@ -254,6 +254,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homePopularServices => 'Beliebte Leistungen';
 
   @override
+  String get homeAvailableNurses => 'Jetzt verfügbare Pflegekräfte';
+
+  @override
+  String get homeAvailableNursesEmpty =>
+      'Derzeit ist keine Pflegekraft buchbar. Versuch es später über die Suche.';
+
+  @override
+  String get homeRepeatBookings => 'Vergangenen Besuch erneut buchen';
+
+  @override
   String get homeSeeAll => 'Alle';
 
   @override

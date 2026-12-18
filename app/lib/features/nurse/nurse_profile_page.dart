@@ -404,22 +404,48 @@ class _NurseProfilePageState extends ConsumerState<NurseProfilePage> {
                         changeAvatarTooltip: l10n.nurseAvatarChange,
                       ),
                       const SizedBox(height: 16),
-                      Card(
-                        child: ListTile(
-                          leading: Icon(
-                            verified
-                                ? Icons.verified_user
-                                : Icons.hourglass_bottom,
-                            color: verified
-                                ? theme.colorScheme.primary
-                                : theme.colorScheme.outline,
-                          ),
-                          title: Text(
-                            verified
-                                ? l10n.verificationVerified
-                                : l10n.verificationPending,
-                          ),
-                          subtitle: Text(l10n.verificationHint),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: verified
+                              ? AppStatusColors.of(context).successSurface
+                              : AppStatusColors.of(context).warningSurface,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              verified
+                                  ? Icons.verified_user_outlined
+                                  : Icons.hourglass_bottom,
+                              color: verified
+                                  ? AppStatusColors.of(context).success
+                                  : AppStatusColors.of(context).warning,
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    verified
+                                        ? l10n.verificationVerified
+                                        : l10n.verificationPending,
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      color: verified
+                                          ? AppStatusColors.of(context).success
+                                          : AppStatusColors.of(context).warning,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    l10n.verificationHint,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 16),

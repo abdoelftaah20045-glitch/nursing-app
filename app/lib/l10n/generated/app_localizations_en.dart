@@ -252,6 +252,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePopularServices => 'Popular services';
 
   @override
+  String get homeAvailableNurses => 'Nurses available now';
+
+  @override
+  String get homeAvailableNursesEmpty =>
+      'No nurse is open for booking right now. Try the search in a bit.';
+
+  @override
+  String get homeRepeatBookings => 'Book a past visit again';
+
+  @override
   String get homeSeeAll => 'See all';
 
   @override
