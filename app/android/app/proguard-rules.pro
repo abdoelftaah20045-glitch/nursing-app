@@ -15,3 +15,9 @@
 # لا تكسر أسماء الأنواع عند قراءة الأخطاء من الإصدار
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
+
+# Flutter's deferred-components manager references Play Core classes that are
+# not on the classpath in a normal APK build. We do not use deferred
+# components, so the missing references are warnings, not errors.
+-dontwarn com.google.android.play.core.**
+-dontwarn io.flutter.embedding.engine.deferredcomponents.**
