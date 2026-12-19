@@ -35,7 +35,7 @@ jobs:
         run: flutter test --reporter expanded
 
   build:
-    name: Build debug APK
+    name: Build release APK
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -61,7 +61,30 @@ jobs:
         run: flutter pub get
       - working-directory: app
         run: flutter gen-l10n
-      - name: Build debug APK
+      - name: Release signing
+        working-directory: app/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "لا يوجد مفتاح إصدار في الأسرار — البناء بمفتاح التطوير."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          {
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "storeFile=release.keystore"
+          } > key.properties
+
+      # نسخة الإصدار نفسها اللي بتوصل للمستخدم (R8 + ضغط المكتبات)، مش نسخة
+      # تطوير: التغليف بيختلف بينهم، والاختبار لازم يكون على اللي هيتسلّم.
+      # معمارية المحاكي x86_64، فنبني نسخة إصدار لها وحدها.
+      - name: Build release APK (x86_64, for emulators)
         working-directory: app
         env:
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
@@ -70,16 +93,19 @@ jobs:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
         run: |
-          flutter build apk --debug \
+          flutter build apk --release \
+            --target-platform android-x64 \
+            --obfuscate --split-debug-info=build/debug-info \
             --dart-define=APP_FLAVOR=production \
             --dart-define=API_BASE_URL="${API_BASE_URL:-}" \
             --dart-define=SUPABASE_URL="${SUPABASE_URL:-}" \
             --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:-}"
           echo "supabase configured: $([ -n "${SUPABASE_URL:-}" ] && echo yes || echo no)"
+          python3 ../scripts/apk_cert.py build/app/outputs/flutter-apk/app-release.apk
       - uses: actions/upload-artifact@v6
         with:
-          name: nursing-debug-apk
-          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          name: nursing-test-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 3
 
@@ -104,7 +130,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v5
         with:
-          name: nursing-debug-apk
+          name: nursing-test-apk
           path: apk
 
       - name: Enable KVM for the emulator
@@ -123,7 +149,7 @@ jobs:
           disable-animations: true
           script: |
             mkdir -p artifacts/api-${{ matrix.api }}-${{ matrix.slug }}
-            adb install -r apk/app-debug.apk
+            adb install -r apk/app-release.apk
             adb logcat -c || true
             adb shell monkey -p com.nursingapp.nursing_app -c android.intent.category.LAUNCHER 1 || true
             sleep 20
