@@ -49,7 +49,7 @@
   "errorEmailNotConfirmed": "E-mail non confirmé. Ouvrez d'abord le lien de confirmation.",
   "errorEmailInUse": "Cet e-mail est déjà enregistré",
   "errorWeakPassword": "Mot de passe faible. Utilisez au moins 8 caractères.",
-  "errorRateLimited": "Trop de tentatives. Attendez un instant.",
+  "errorRateLimited": "Trop de tentatives pour le moment, la demande n'a pas abouti. Réessayez dans un instant.",
   "errorNetwork": "Impossible de joindre le serveur. Vérifiez la connexion.",
   "errorUnexpected": "Une erreur est survenue",
   "errorNoRole": "Aucun rôle n'est encore lié à votre compte",

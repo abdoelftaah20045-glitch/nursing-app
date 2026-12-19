@@ -153,7 +153,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorWeakPassword => 'كلمة المرور ضعيفة. استخدم ٨ أحرف على الأقل.';
 
   @override
-  String get errorRateLimited => 'محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.';
+  String get errorRateLimited =>
+      'عدد المحاولات كبير الآن، فلم يُنفَّذ الطلب. أعد المحاولة بعد قليل.';
 
   @override
   String get errorNetwork => 'تعذّر الوصول إلى الخادم. تحقق من الاتصال.';

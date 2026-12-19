@@ -1,36 +1,42 @@
 #!/usr/bin/env bash
 # ============================================================================
-# rename_brand.sh — تغيير اسم التطبيق من أمر واحد.
+# rename_brand.sh — تغيير اسم التطبيق وشعاره من أمر واحد.
 #
 # الاستخدام:
-#   ./scripts/rename_brand.sh "سترنا" "Setrna"
-#   ./scripts/rename_brand.sh "سترنا" "Setrna" --logo path/to/logo.png
-#   ./scripts/rename_brand.sh "اسم مؤقت" "Temp" --de "..." --es "..." --fr "..."  (لاسم وصفي مترجم)
+#   ./scripts/rename_brand.sh "دافونا" "Dafona" --icon path/to/icon_1024.png
+#   ./scripts/rename_brand.sh "دافونا" "Dafona" --icon icon.png --mark mark.svg
+#   ./scripts/rename_brand.sh "اسم مؤقت" "Temp" --de "..." --es "..." --fr "..."
 #
 # ماذا يغيّر:
-#   - appTitle في ملفات الترجمة الخمسة (ar بالاسم العربي، والباقي بالاسم اللاتيني)
-#   - android/app/src/main/res/values/strings.xml وvalues-en/strings.xml
+#   - appTitle في ملفات الترجمة الخمسة + الملفات المولّدة منها
+#   - android/app/src/main/res/values{,-en}/strings.xml
 #   - ios/Runner/Info.plist (CFBundleDisplayName)
-#   - logo.png في assets/branding لو مرّر --logo، ثم يولّد أيقونات كل المقاسات
+#   - كل مقاسات أيقونة أندرويد (عادية + تكيّفية) وأيقونة iOS وشاشة الإقلاع
 #
-# ماذا لا يغيّر: applicationId / bundle id (حتى تُثبَّت التحديثات فوق النسخة الحالية).
+# ماذا لا يغيّر: applicationId / bundle id (حتى تُثبَّت التحديثات فوق النسخة
+# الحالية)، ولا الثيم، ولا روابط العودة nursing://auth-callback.
+#
+# العمل الفعلي في scripts/apply_brand.py — بايثون فقط، بلا حاجة إلى Flutter.
 # ============================================================================
 set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
-  echo "الاستخدام: $0 \"الاسم العربي\" \"Latin name\" [--logo path.png]" >&2
+  echo "الاستخدام: $0 \"الاسم العربي\" \"Latin name\" --icon path/to/icon_1024.png [--mark file] [--splash file]" >&2
   exit 2
 fi
 
 AR_NAME="$1"
-EN_NAME="$2"
+LATIN_NAME="$2"
 shift 2
 
-LOGO=""
+ICON=""; MARK=""; SPLASH=""
 DE_NAME=""; ES_NAME=""; FR_NAME=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --logo) LOGO="${2:-}"; shift 2 ;;
+    --icon) ICON="${2:-}"; shift 2 ;;
+    --logo) ICON="${2:-}"; shift 2 ;;   # الاسم القديم، للتوافق
+    --mark) MARK="${2:-}"; shift 2 ;;
+    --splash) SPLASH="${2:-}"; shift 2 ;;
     --de) DE_NAME="${2:-}"; shift 2 ;;
     --es) ES_NAME="${2:-}"; shift 2 ;;
     --fr) FR_NAME="${2:-}"; shift 2 ;;
@@ -39,56 +45,29 @@ while [[ $# -gt 0 ]]; do
 done
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/app"
 
-echo "== تحديث ملفات الترجمة =="
-python3 - "$APP" "$AR_NAME" "$EN_NAME" "${DE_NAME:-$EN_NAME}" "${ES_NAME:-$EN_NAME}" "${FR_NAME:-$EN_NAME}" <<'PY'
-import json, sys, collections, pathlib
+if [[ -z "$ICON" ]]; then
+  echo "لازم --icon: صورة 1024×1024 (نفس الصورة بتولّد كل المقاسات)." >&2
+  exit 2
+fi
+if [[ ! -f "$ICON" ]]; then echo "ملف الأيقونة غير موجود: $ICON" >&2; exit 1; fi
+if [[ -n "$MARK" && ! -f "$MARK" ]]; then echo "ملف العلامة غير موجود: $MARK" >&2; exit 1; fi
+if [[ -n "$SPLASH" && ! -f "$SPLASH" ]]; then echo "ملف شاشة البداية غير موجود: $SPLASH" >&2; exit 1; fi
 
-app, ar_name, en_name, de_name, es_name, fr_name = sys.argv[1:7]
-values = {'ar': ar_name, 'en': en_name, 'de': de_name, 'es': es_name, 'fr': fr_name}
-for lang, name in values.items():
-    path = pathlib.Path(app) / 'lib' / 'l10n' / f'app_{lang}.arb'
-    data = json.loads(path.read_text(), object_pairs_hook=collections.OrderedDict)
-    data['appTitle'] = name
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    print(f"  {path.name}: appTitle = {name}")
-PY
+args=(--ar "$AR_NAME" --latin "$LATIN_NAME" --icon "$ICON")
+[[ -n "$MARK" ]] && args+=(--mark "$MARK")
+[[ -n "$SPLASH" ]] && args+=(--splash "$SPLASH")
+[[ -n "$DE_NAME" ]] && args+=(--de "$DE_NAME")
+[[ -n "$ES_NAME" ]] && args+=(--es "$ES_NAME")
+[[ -n "$FR_NAME" ]] && args+=(--fr "$FR_NAME")
 
-echo "== اسم الأيقونة على أندرويد =="
-python3 - "$APP" "$AR_NAME" "$EN_NAME" <<'PY'
-import sys, pathlib, re
-app, ar_name, en_name = sys.argv[1], sys.argv[2], sys.argv[3]
-base = pathlib.Path(app) / 'android' / 'app' / 'src' / 'main' / 'res'
-for rel, name in (('values/strings.xml', ar_name), ('values-en/strings.xml', en_name)):
-    path = base / rel
-    text = path.read_text()
-    text = re.sub(r'<string name="app_name">.*?</string>',
-                  f'<string name="app_name">{name}</string>', text)
-    path.write_text(text)
-    print(f"  {rel}: {name}")
-PY
+python3 "$ROOT/scripts/apply_brand.py" "${args[@]}"
 
-echo "== اسم التطبيق على iOS =="
-python3 - "$APP" "$EN_NAME" <<'PY'
-import sys, pathlib, re
-app, name = sys.argv[1], sys.argv[2]
-path = pathlib.Path(app) / 'ios' / 'Runner' / 'Info.plist'
-text = path.read_text()
-text = re.sub(r'(<key>CFBundleDisplayName</key>\s*<string>).*?(</string>)',
-              rf'\g<1>{name}\g<2>', text, flags=re.S)
-path.write_text(text)
-print(f"  Info.plist CFBundleDisplayName: {name}")
-PY
-
-if [[ -n "$LOGO" ]]; then
-  if [[ ! -f "$LOGO" ]]; then echo "ملف الشعار غير موجود: $LOGO" >&2; exit 1; fi
-  echo "== استبدال الشعار وتوليد الأيقونات =="
-  cp "$LOGO" "$APP/assets/branding/logo.png"
-  ( cd "$APP" && dart run flutter_launcher_icons )
+echo "== تحقق محلي (لو Flutter متاح) =="
+if command -v flutter >/dev/null 2>&1; then
+  ( cd "$ROOT/app" && flutter gen-l10n >/dev/null && dart format lib >/dev/null && flutter analyze )
+else
+  echo "  Flutter غير مثبّت هنا — التحليل والاختبارات بيتولّاهم CI على كل دفعة."
 fi
 
-echo "== إعادة توليد الترجمة والتحقق =="
-( cd "$APP" && "${FLUTTER:-flutter}" gen-l10n >/dev/null && "${DART:-dart}" format lib >/dev/null && "${FLUTTER:-flutter}" analyze )
-
-echo "تم. الاسم الآن: $AR_NAME / $EN_NAME"
+echo "تم. الاسم الآن: $AR_NAME / $LATIN_NAME"

@@ -156,7 +156,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Mot de passe faible. Utilisez au moins 8 caractères.';
 
   @override
-  String get errorRateLimited => 'Trop de tentatives. Attendez un instant.';
+  String get errorRateLimited =>
+      'Trop de tentatives pour le moment, la demande n\'a pas abouti. Réessayez dans un instant.';
 
   @override
   String get errorNetwork =>

@@ -155,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorRateLimited =>
-      'Too many attempts. Wait a moment and try again.';
+      'Too many attempts right now, so the request didn\'t go through. Try again shortly.';
 
   @override
   String get errorNetwork =>

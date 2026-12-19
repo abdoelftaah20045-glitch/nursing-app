@@ -49,7 +49,7 @@
   "errorEmailNotConfirmed": "Email not confirmed. Open the confirmation link first.",
   "errorEmailInUse": "This email is already registered",
   "errorWeakPassword": "Weak password. Use at least 8 characters.",
-  "errorRateLimited": "Too many attempts. Wait a moment and try again.",
+  "errorRateLimited": "Too many attempts right now, so the request didn't go through. Try again shortly.",
   "errorNetwork": "Could not reach the server. Check your connection.",
   "errorUnexpected": "Something went wrong",
   "errorNoRole": "No role is linked to your account yet",

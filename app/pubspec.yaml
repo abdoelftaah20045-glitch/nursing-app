@@ -1,7 +1,7 @@
 name: nursing_app
 description: تطبيق خدمات التمريض المنزلية — واجهة المريض والممرض والمؤسسات.
 publish_to: "none"
-version: 0.1.0+1
+version: 0.1.0+2
 
 environment:
   sdk: ^3.12.0
@@ -38,11 +38,15 @@ flutter:
         - asset: assets/fonts/NotoSansArabic.ttf
 
 # أيقونة التطبيق: صورة واحدة في assets/branding/logo.png تولّد كل المقاسات.
-# تُشغَّل بعد استبدال الصورة: dart run flutter_launcher_icons
+# التوليد الفعلي في scripts/apply_brand.py (لا يحتاج Flutter)، وهذا الإعداد
+# مطابق له حتى يخرج نفس الناتج لو شُغّل `dart run flutter_launcher_icons`.
 flutter_launcher_icons:
   android: true
   ios: true
   image_path: assets/branding/logo.png
-  adaptive_icon_background: "#0B4F9E"
-  adaptive_icon_foreground: assets/branding/logo.png
+  # الأيقونة التكيّفية: العلامة وحدها على خلفية زرقاء مسطّحة.
+  # لا تستخدم logo.png هنا: هي بلاطة كاملة، فتطلع بلاطة جوه بلاطة بخط باين.
+  adaptive_icon_foreground: assets/branding/logo_mark.png
+  adaptive_icon_background: "#0B5FD9"
+  adaptive_icon_foreground_inset: 0
   remove_alpha_ios: true

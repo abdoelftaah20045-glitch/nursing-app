@@ -49,7 +49,7 @@
   "errorEmailNotConfirmed": "E-Mail nicht bestätigt. Öffne zuerst den Link.",
   "errorEmailInUse": "Diese E-Mail ist bereits registriert",
   "errorWeakPassword": "Schwaches Passwort. Nutze mindestens 8 Zeichen.",
-  "errorRateLimited": "Zu viele Versuche. Warte einen Moment.",
+  "errorRateLimited": "Zu viele Versuche gerade, die Anfrage wurde nicht ausgeführt. Versuche es gleich noch einmal.",
   "errorNetwork": "Server nicht erreichbar. Prüfe die Verbindung.",
   "errorUnexpected": "Etwas ist schiefgelaufen",
   "errorNoRole": "Deinem Konto ist noch keine Rolle zugeordnet",

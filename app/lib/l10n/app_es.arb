@@ -49,7 +49,7 @@
   "errorEmailNotConfirmed": "Correo no confirmado. Abre primero el enlace.",
   "errorEmailInUse": "Este correo ya está registrado",
   "errorWeakPassword": "Contraseña débil. Usa al menos 8 caracteres.",
-  "errorRateLimited": "Demasiados intentos. Espera un momento.",
+  "errorRateLimited": "Demasiados intentos ahora mismo, la solicitud no se completó. Inténtalo de nuevo en un momento.",
   "errorNetwork": "No se pudo contactar con el servidor. Comprueba la conexión.",
   "errorUnexpected": "Algo salió mal",
   "errorNoRole": "Aún no hay un rol vinculado a tu cuenta",

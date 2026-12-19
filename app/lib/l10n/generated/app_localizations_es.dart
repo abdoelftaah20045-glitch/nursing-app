@@ -157,7 +157,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Contraseña débil. Usa al menos 8 caracteres.';
 
   @override
-  String get errorRateLimited => 'Demasiados intentos. Espera un momento.';
+  String get errorRateLimited =>
+      'Demasiados intentos ahora mismo, la solicitud no se completó. Inténtalo de nuevo en un momento.';
 
   @override
   String get errorNetwork =>

@@ -17,3 +17,7 @@ app/ios/Pods/
 **/*.iml
 .idea/
 .DS_Store
+
+# مخلفات بايثون
+__pycache__/
+*.pyc

@@ -65,10 +65,17 @@ jobs:
         working-directory: app
         env:
           API_BASE_URL: ${{ secrets.API_BASE_URL }}
-        run: >-
-          flutter build apk --debug
-          --dart-define=APP_FLAVOR=production
-          --dart-define=API_BASE_URL="$API_BASE_URL"
+          # نفس مشروع Supabase الحقيقي: الاختبار لازم يشوف التطبيق زي ما هو
+          # على جهاز المستخدم، مش نسخة بلا خادم.
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          flutter build apk --debug \
+            --dart-define=APP_FLAVOR=production \
+            --dart-define=API_BASE_URL="${API_BASE_URL:-}" \
+            --dart-define=SUPABASE_URL="${SUPABASE_URL:-}" \
+            --dart-define=SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:-}"
+          echo "supabase configured: $([ -n "${SUPABASE_URL:-}" ] && echo yes || echo no)"
       - uses: actions/upload-artifact@v6
         with:
           name: nursing-debug-apk
@@ -121,6 +128,12 @@ jobs:
             adb shell monkey -p com.nursingapp.nursing_app -c android.intent.category.LAUNCHER 1 || true
             sleep 20
             adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/01-after-20-seconds.png
+            # الأيقونة كما يرسمها النظام فعليًا (بالقناع التكيّفي) من صفحة معلومات التطبيق.
+            adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.nursingapp.nursing_app || true
+            sleep 6
+            adb exec-out screencap -p > artifacts/api-${{ matrix.api }}-${{ matrix.slug }}/04-app-icon.png
+            adb shell am start -n com.nursingapp.nursing_app/.MainActivity || true
+            sleep 8
             # Monkey نفسه قد يخرج بكود غير صفري لو تطبيق نظام آخر (مثل بحث جوجل) علّق.
             # الفشل الحقيقي هو انهيار تطبيقنا، وده بنفحصه من pidof ومن الـlogcat.
             adb shell monkey -p com.nursingapp.nursing_app --throttle 100 ${{ inputs.monkey_events }} || echo "monkey exit: $?"

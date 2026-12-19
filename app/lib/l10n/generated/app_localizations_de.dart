@@ -157,7 +157,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schwaches Passwort. Nutze mindestens 8 Zeichen.';
 
   @override
-  String get errorRateLimited => 'Zu viele Versuche. Warte einen Moment.';
+  String get errorRateLimited =>
+      'Zu viele Versuche gerade, die Anfrage wurde nicht ausgeführt. Versuche es gleich noch einmal.';
 
   @override
   String get errorNetwork => 'Server nicht erreichbar. Prüfe die Verbindung.';
