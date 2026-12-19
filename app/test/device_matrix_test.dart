@@ -267,4 +267,39 @@ void main() {
       );
     }
   }
+
+  // شاشة الترحيب مع شريط حالة حقيقي: الاختبارات بلا insets، فالجهاز الحقيقي
+  // كان بيسحب من مساحة المحتوى بكسلات تسبب overflow ما بيظهرش في الاختبار.
+  for (final screen in screens.entries) {
+    for (final scale in textScales) {
+      testWidgets(
+        '${screen.key} • نص ×$scale — شاشة الترحيب بشريط حالة بلا overflow',
+        (tester) async {
+          tester.view.physicalSize = screen.value;
+          tester.view.devicePixelRatio = 1.0;
+          tester.view.padding = const FakeViewPadding(top: 24, bottom: 24);
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.view.resetPadding);
+          await applyScale(tester, scale);
+
+          final auth = FakeAuthRepository();
+          addTearDown(auth.dispose);
+          await pumpApp(
+            tester,
+            auth: auth,
+            profiles: patientRepo(),
+            preferences: const {'welcome_seen': false},
+          );
+          await tester.pumpAndSettle();
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '${screen.key} الترحيب ×$scale',
+          );
+          expect(find.text('يلا نبدأ'), findsOneWidget);
+        },
+      );
+    }
+  }
 }

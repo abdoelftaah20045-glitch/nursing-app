@@ -22,7 +22,10 @@ class WelcomePage extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final screenHeight = MediaQuery.sizeOf(context).height;
-    final headerHeight = (screenHeight * 0.38).clamp(220.0, 420.0);
+    // ارتفاع مساحة الهوية + شريط الحالة: الحشو العلوي بياخد مساحة من جوه
+    // المساحة، فمن غير إضافته كان المحتوى بيتجاوزها بكسلات على الشاشات الصغيرة.
+    final topInset = MediaQuery.paddingOf(context).top;
+    final headerHeight = (screenHeight * 0.38).clamp(220.0, 420.0) + topInset;
 
     final points = <(IconData, String, String)>[
       (
