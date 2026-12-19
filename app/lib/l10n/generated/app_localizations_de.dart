@@ -9,7 +9,7 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
-  String get appTitle => 'Pflegedienstleistungen';
+  String get appTitle => 'Dafona';
 
   @override
   String get commonLoading => 'Wird geladen…';
