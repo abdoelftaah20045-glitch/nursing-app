@@ -3,11 +3,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nursing_app/core/config/branding.dart';
 import 'package:nursing_app/data/models/account.dart';
 import 'package:nursing_app/data/models/booking_summary.dart';
 import 'package:nursing_app/data/models/profile.dart';
 import 'package:nursing_app/data/models/provider_match.dart';
 import 'package:nursing_app/data/models/user_role.dart';
+import 'package:nursing_app/features/onboarding/welcome_page.dart';
 
 import 'fakes/fake_auth_repository.dart';
 import 'fakes/fake_bookings_repository.dart';
@@ -438,6 +440,14 @@ void main() {
     );
     // مقاس تليفون حقيقي (412×892) حتى تعكس اللقطة شكل الجهاز الفعلي.
     tester.view.physicalSize = const Size(412, 892);
+    await tester.pumpAndSettle();
+    // شعار الترحيب صورة أصلية: لازم تُفكّ وتُجهَّز قبل اللقطة، وإلا تظهر فاضية.
+    await tester.runAsync(() async {
+      await precacheImage(
+        const AssetImage(Branding.logoAsset),
+        tester.element(find.byType(WelcomePage)),
+      );
+    });
     await tester.pumpAndSettle();
     await shoot(tester, 'welcome');
   });

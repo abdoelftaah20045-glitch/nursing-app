@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/config/branding.dart';
 import '../../core/providers.dart';
 import '../../core/router/routes.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -78,10 +79,15 @@ class WelcomePage extends ConsumerWidget {
                             ),
                           ],
                         ),
-                        child: Icon(
-                          Icons.shield_outlined,
-                          size: 64,
-                          color: theme.colorScheme.primary,
+                        // الشعار الحقيقي (نفس صورة الأيقونة) بدل أيقونة درع مؤقتة.
+                        child: ClipOval(
+                          child: Image.asset(
+                            Branding.logoAsset,
+                            width: 120,
+                            height: 120,
+                            fit: BoxFit.cover,
+                            semanticLabel: l10n.appTitle,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 20),

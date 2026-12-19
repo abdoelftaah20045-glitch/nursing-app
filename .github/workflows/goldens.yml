@@ -1,0 +1,41 @@
+name: Update goldens
+
+# يدوي عن قصد: يعيد توليد لقطات الشاشة المرجعية (goldens) بعد أي تغيير مقصود
+# في الشكل. شغّله من تبويب Actions، نزّل الـartifact، وضع الملفات في
+# app/test/goldens ثم ادفعها.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  goldens:
+    name: Regenerate screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - working-directory: app
+        run: flutter pub get
+
+      - working-directory: app
+        run: flutter gen-l10n
+
+      - name: Update the golden screenshots
+        working-directory: app
+        run: flutter test test/theme_screenshots_test.dart --update-goldens
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: goldens
+          path: app/test/goldens/
+          if-no-files-found: error
+          retention-days: 7
