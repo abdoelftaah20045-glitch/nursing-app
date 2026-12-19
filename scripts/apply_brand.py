@@ -211,12 +211,23 @@ def build_icons(icon_path: Path, mark_path: Path | None) -> None:
     (res / "values" / "colors.xml").write_text(
         '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
         f'    <color name="ic_launcher_background">{BRAND_BLUE}</color>\n'
-        '    <color name="brand_background">#FFFFFF</color>\n'
         '    <color name="brand_splash">#0B5FD9</color>\n'
         "</resources>\n",
         encoding="utf-8",
     )
     print(f"  values/colors.xml: ic_launcher_background = {BRAND_BLUE}")
+
+    # ملف الأيقونة التكيّفية نفسه: بلا inset إضافي، لأن العلامة مضبوطة
+    # الحجم بالفعل (أي هامش زائد هنا يخلي الأيقونة أصغر من اللازم).
+    (res / "mipmap-anydpi-v26" / "ic_launcher.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '  <background android:drawable="@color/ic_launcher_background"/>\n'
+        '  <foreground android:drawable="@drawable/ic_launcher_foreground"/>\n'
+        "</adaptive-icon>\n",
+        encoding="utf-8",
+    )
+    print("  mipmap-anydpi-v26/ic_launcher.xml: بلا inset")
 
     # 5) شعار شاشة الإقلاع (أندرويد 12+ وأقل)
     for density, side in SPLASH.items():
