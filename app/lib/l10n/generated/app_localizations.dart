@@ -104,7 +104,7 @@ abstract class AppLocalizations {
   /// اسم التطبيق كما يظهر في شاشة النظام
   ///
   /// In ar, this message translates to:
-  /// **'خدمات التمريض'**
+  /// **'دافونا'**
   String get appTitle;
 
   /// No description provided for @commonLoading.

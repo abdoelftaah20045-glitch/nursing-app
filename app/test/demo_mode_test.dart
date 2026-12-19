@@ -95,7 +95,7 @@ void main() {
 
     // شريط النسخة التجريبية + شاشة الدخول.
     expect(find.textContaining('نسخة تجريبية'), findsOneWidget);
-    expect(find.text('خدمات التمريض'), findsWidgets);
+    expect(find.text('دافونا'), findsWidgets);
 
     await tester.enterText(
       find.byType(TextFormField).at(0),
