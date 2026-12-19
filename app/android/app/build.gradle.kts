@@ -59,6 +59,15 @@ android {
         }
     }
 
+    // تصغير الحجم: تصغير الكود والموارد (R8) وضغط مكتبات المعالج في الـAPK.
+    // مكتبات Flutter الأصلية (libflutter/libapp) بتتخزن غير مضغوطة افتراضيًا،
+    // وضغطها هو أكبر مكسب في الحجم. التطبيق بيستخرجها وقت التثبيت.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         release {
             // مفتاح الإصدار لو الأسرار موجودة، وإلا مفتاح التطوير (للتجربة المحلية).
@@ -67,6 +76,12 @@ android {
             } else {
                 signingConfigs.getByName("debug")
             }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

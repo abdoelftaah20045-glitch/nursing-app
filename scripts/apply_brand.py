@@ -15,7 +15,8 @@ apply_brand.py — يطبّق الاسم والشعار على التطبيق ك
 - --icon: صورة 1024×1024 كاملة (أيقونة iOS وأندرويد القديمة).
 - --mark: العلامة على خلفية شفافة (اختياري). لو لم تُمرَّر تُشتق من --icon
   بجعل لون البلاطة شفافًا، فتبدو الأيقونة التكيّفية مطابقة للأصل.
-- --splash: صورة شاشة البداية للمتجر (اختياري، تُحفظ في assets/branding).
+- --splash: صورة شاشة البداية للمتجر (اختياري، تُحفظ في docs/brand ولا تُحزم
+  داخل التطبيق: شاشة الإقلاع الحقيقية مرسومة من splash_mark + لون العلامة).
 
 ما لا يلمسه: applicationId / bundle id، ولا الثيم، ولا روابط العودة.
 """
@@ -304,7 +305,8 @@ def main() -> None:
         splash = Path(args.splash).expanduser()
         if not splash.is_file():
             fail(f"ملف شاشة البداية غير موجود: {splash}")
-        dest = APP / "assets" / "branding" / "splash.png"
+        dest = ROOT / "docs" / "brand" / "splash_1284x2778.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(splash, dest)
         print(f"  {dest.relative_to(ROOT)}")
 
