@@ -88,11 +88,12 @@ jobs:
           done
 
       - name: Print the signing certificate
-        working-directory: app
         run: |
-          for apk in build/app/outputs/flutter-apk/*.apk; do
+          # النسخ موقّعة بمخطط v2/v3 فقط، وkeytool -printcert -jarfile بيطلع فاضي
+          # معاها، فبنقرأ كتلة التوقيع مباشرة.
+          for apk in app/build/app/outputs/flutter-apk/*.apk; do
             echo "== $apk"
-            keytool -printcert -jarfile "$apk" | grep -E "Owner:|SHA256:" || true
+            python3 scripts/apk_cert.py "$apk"
           done
 
       - name: Upload the APK
